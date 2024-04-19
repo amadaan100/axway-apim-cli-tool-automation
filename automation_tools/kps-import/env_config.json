@@ -1,0 +1,27 @@
+{
+    "table_alias":"kps",
+    "env":{
+        "ssg-dev":{
+            "anm_kps_baseurl":"https://anm.axway-dev.apps.ocp4.ipolicedev.int/",
+            "anm_topology_url":"https://anm.axway-dev.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway" 
+        },
+         "ssg-dev01":{
+            "anm_kps_baseurl":"https://anm.apigateway-dev01.apps.ocp4.ipolicedev.int/",
+            "anm_topology_url":"https://anm.apigateway-dev01.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway" 
+        },
+        "nrms04":{
+            "anm_kps_baseurl":"https://ipl1dev01axgw01.ipolicedev.int:8090/",
+            "anm_topology_url":"https://ipl1dev01axgw01.ipolicedev.int:8090/api/topology?serviceType=gateway"
+        },
+      
+        "dri-dev":{
+            "anm_kps_baseurl":"https://anm.apigateway-dev.apps.iplnonprod.pol.be/",
+            "anm_topology_url":"https://anm.apigateway-dev.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"
+        },
+        "dri-tst":{
+            "anm_kps_baseurl":"https://anm.apigateway-tst.apps.iplnonprod.pol.be/",
+            "anm_topology_url":"https://anm.apigateway-tst.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"
+        }
+        
+    }
+}

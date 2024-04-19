@@ -1,0 +1,290 @@
+	[
+		{
+			"id": "72459768-c386-42cc-9e2e-8db490d12158",
+			"organizationId": "60d3a6cf-fe32-4514-9554-13657c8fb874",
+			"apiId": "543fa9bf-1029-4035-87c0-a3352d64e5f0",
+			"name": "schengenform-v3.3.3",
+			"version": null,
+			"apiRoutingKey": null,
+			"vhost": null,
+			"path": "/schengenform",
+			"descriptionType": "original",
+			"descriptionManual": null,
+			"descriptionMarkdown": null,
+			"descriptionUrl": null,
+			"summary": null,
+			"retired": false,
+			"expired": false,
+			"image": null,
+			"retirementDate": 0,
+			"deprecated": false,
+			"state": "unpublished",
+			"createdOn": 1685363657533,
+			"createdBy": "9dbbba5a-a868-40b5-9bee-954e1f12af53",
+			"corsProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"origins": [
+						"*"
+					],
+					"allowedHeaders": [],
+					"exposedHeaders": [
+						"X-CorrelationID"
+					],
+					"supportCredentials": false,
+					"maxAgeSeconds": 0
+				}
+			],
+			"securityProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"devices": [
+						{
+							"name": "API Key",
+							"type": "apiKey",
+							"order": 1,
+							"properties": {
+								"apiKeyFieldName": "x-api-key",
+								"takeFrom": "HEADER",
+								"removeCredentialsOnSuccess": "true"
+							}
+						}
+					]
+				}
+			],
+			"authenticationProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"parameters": {
+						"_id_": 0
+					},
+					"type": "none"
+				}
+			],
+			"inboundProfiles": {
+				"_default": {
+					"securityProfile": "_default",
+					"corsProfile": "_default",
+					"monitorAPI": true,
+					"queryStringPassThrough": false,
+					"monitorSubject": "authentication.subject.id"
+				}
+			},
+			"outboundProfiles": {
+				"_default": {
+					"authenticationProfile": "_default",
+					"routeType": "policy",
+					"requestPolicy": null,
+					"responsePolicy": null,
+					"routePolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Schengen'/><key type='CircuitContainer'><id field='name' value='Routing'/><key type='FilterCircuit'><id field='name' value='SchengenRouting'/></key></key></key></key></key>",
+					"faultHandlerPolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Schengen'/><key type='CircuitContainer'><id field='name' value='Common'/><key type='FilterCircuit'><id field='name' value='genericFaultHandler'/></key></key></key></key></key>",
+					"apiId": "543fa9bf-1029-4035-87c0-a3352d64e5f0",
+					"apiMethodId": null,
+					"parameters": []
+				}
+			},
+			"serviceProfiles": {
+				"_default": {
+					"apiId": "543fa9bf-1029-4035-87c0-a3352d64e5f0",
+					"basePath": "http://ipl1dev01axgw01.ipolicedev.int:8080"
+				}
+			},
+			"caCerts": [],
+			"tags": {}
+		},
+		{
+			"id": "ce09d419-5cab-4197-989e-a97026b971a7",
+			"organizationId": "e3df6984-e671-4a7a-b3be-75942e223a08",
+			"apiId": "a632a212-1f12-4a90-adfe-d27a6723f783",
+			"name": "ClearCache",
+			"version": "1.0",
+			"apiRoutingKey": null,
+			"vhost": null,
+			"path": "/cache/clear",
+			"descriptionType": "original",
+			"descriptionManual": null,
+			"descriptionMarkdown": null,
+			"descriptionUrl": null,
+			"summary": "Clear Cache Entries by Name",
+			"retired": false,
+			"expired": false,
+			"image": null,
+			"retirementDate": 0,
+			"deprecated": false,
+			"state": "unpublished",
+			"createdOn": 1685445443259,
+			"createdBy": "9dbbba5a-a868-40b5-9bee-954e1f12af53",
+			"corsProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"origins": [
+						"*"
+					],
+					"allowedHeaders": [],
+					"exposedHeaders": [
+						"X-CorrelationID"
+					],
+					"supportCredentials": false,
+					"maxAgeSeconds": 0
+				}
+			],
+			"securityProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"devices": [
+						{
+							"name": "API Key",
+							"type": "apiKey",
+							"order": 1,
+							"properties": {
+								"apiKeyFieldName": "x-api-key",
+								"takeFrom": "HEADER",
+								"removeCredentialsOnSuccess": "true"
+							}
+						}
+					]
+				}
+			],
+			"authenticationProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"parameters": {
+						"_id_": 0
+					},
+					"type": "none"
+				}
+			],
+			"inboundProfiles": {
+				"_default": {
+					"securityProfile": "_default",
+					"corsProfile": "_default",
+					"monitorAPI": true,
+					"queryStringPassThrough": false,
+					"monitorSubject": "authentication.subject.id"
+				}
+			},
+			"outboundProfiles": {
+				"_default": {
+					"authenticationProfile": "_default",
+					"routeType": "proxy",
+					"requestPolicy": null,
+					"responsePolicy": null,
+					"routePolicy": null,
+					"faultHandlerPolicy": null,
+					"apiId": null,
+					"apiMethodId": null,
+					"parameters": []
+				}
+			},
+			"serviceProfiles": {
+				"_default": {
+					"apiId": "a632a212-1f12-4a90-adfe-d27a6723f783",
+					"basePath": "http://localhost:8080"
+				}
+			},
+			"caCerts": [],
+			"tags": {}
+		},
+		{
+			"id": "92d0f6bd-541e-4d0b-847e-62d4d4cb6bbe",
+			"organizationId": "60d3a6cf-fe32-4514-9554-13657c8fb874",
+			"apiId": "cff37a42-44ab-42fe-85dd-4e34f47f31c6",
+			"name": "schengenalert-v3.3.3",
+			"version": null,
+			"apiRoutingKey": null,
+			"vhost": null,
+			"path": "/schengenalert",
+			"descriptionType": "original",
+			"descriptionManual": null,
+			"descriptionMarkdown": null,
+			"descriptionUrl": null,
+			"summary": null,
+			"retired": false,
+			"expired": false,
+			"image": null,
+			"retirementDate": 0,
+			"deprecated": false,
+			"state": "unpublished",
+			"createdOn": 1685363620260,
+			"createdBy": "9dbbba5a-a868-40b5-9bee-954e1f12af53",
+			"corsProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"origins": [
+						"*"
+					],
+					"allowedHeaders": [],
+					"exposedHeaders": [
+						"X-CorrelationID"
+					],
+					"supportCredentials": false,
+					"maxAgeSeconds": 0
+				}
+			],
+			"securityProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"devices": [
+						{
+							"name": "API Key",
+							"type": "apiKey",
+							"order": 1,
+							"properties": {
+								"apiKeyFieldName": "x-api-key",
+								"takeFrom": "HEADER",
+								"removeCredentialsOnSuccess": "true"
+							}
+						}
+					]
+				}
+			],
+			"authenticationProfiles": [
+				{
+					"name": "_default",
+					"isDefault": true,
+					"parameters": {
+						"_id_": 0
+					},
+					"type": "none"
+				}
+			],
+			"inboundProfiles": {
+				"_default": {
+					"securityProfile": "_default",
+					"corsProfile": "_default",
+					"monitorAPI": true,
+					"queryStringPassThrough": false,
+					"monitorSubject": "authentication.subject.id"
+				}
+			},
+			"outboundProfiles": {
+				"_default": {
+					"authenticationProfile": "_default",
+					"routeType": "policy",
+					"requestPolicy": null,
+					"responsePolicy": null,
+					"routePolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Schengen'/><key type='CircuitContainer'><id field='name' value='Routing'/><key type='FilterCircuit'><id field='name' value='SchengenRouting'/></key></key></key></key></key>",
+					"faultHandlerPolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Schengen'/><key type='CircuitContainer'><id field='name' value='Common'/><key type='FilterCircuit'><id field='name' value='genericFaultHandler'/></key></key></key></key></key>",
+					"apiId": "cff37a42-44ab-42fe-85dd-4e34f47f31c6",
+					"apiMethodId": null,
+					"parameters": []
+				}
+			},
+			"serviceProfiles": {
+				"_default": {
+					"apiId": "cff37a42-44ab-42fe-85dd-4e34f47f31c6",
+					"basePath": "http://ipl1dev01axgw01.ipolicedev.int:8080"
+				}
+			},
+			"caCerts": [],
+			"tags": {}
+		}
+	]

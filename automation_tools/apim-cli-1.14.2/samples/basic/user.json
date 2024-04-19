@@ -1,0 +1,11 @@
+{
+  "name" : "Aditya Madaan",
+  "loginName" : "aditya",
+  "email" : "amadaan@axway.com",
+  "role" : "user",
+  "organization" : "CaMS",
+  "type" : "external",
+  "state" : "approved",
+  "enabled" : true,
+  "description" : "Aditya is the Developer"
+}
