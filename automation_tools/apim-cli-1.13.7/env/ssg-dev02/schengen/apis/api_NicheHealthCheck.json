@@ -1,0 +1,83 @@
+{
+        
+        "organization": "AxwayAdmin",
+        "name": "NicheHealthCheck",
+        "version": "1.0",
+        "vhost": "apitraffic-schengen.apigateway-dev02.apps.ocp4.ipolicedev.int",
+        "path": "/niche",
+        "descriptionType": "original",
+        "state": "published",
+       
+        "corsProfiles": [
+            {
+                "name": "_default",
+                "isDefault": true,
+                "origins": [
+                    "*"
+                ],
+                "allowedHeaders": [],
+                "exposedHeaders": [
+                    "X-CorrelationID"
+                ],
+                "supportCredentials": false,
+                "maxAgeSeconds": 0
+            }
+        ],
+        "securityProfiles": [
+            {
+                "name": "_default",
+                "isDefault": true,
+                "devices": [
+                    {
+                        "name": "Pass Through",
+                        "type": "passThrough",
+                        "order": 1,
+                        "properties": {
+                            "subjectIdFieldName": "Pass Through",
+                            "removeCredentialsOnSuccess": "true"
+                        }
+                    }
+                ]
+            }
+        ],
+        "authenticationProfiles": [
+            {
+                "name": "_default",
+                "isDefault": true,
+                "parameters": {
+                    "_id_": 0
+                },
+                "type": "none"
+            }
+        ],
+        "inboundProfiles": {
+            "_default": {
+                "securityProfile": "_default",
+                "corsProfile": "_default",
+                "monitorAPI": true,
+                "queryStringPassThrough": false,
+                "monitorSubject": "authentication.subject.id"
+            }
+        },
+        "outboundProfiles": {
+            "_default": {
+                "authenticationProfile": "_default",
+                "routeType": "proxy",
+                "requestPolicy": null,
+                "responsePolicy": null,
+                "routePolicy": null,
+                "faultHandlerPolicy":"<key type='CircuitContainer'><id field='name' value='Generated Policies'/><key type='CircuitContainer'><id field='name' value='REST API&apos;s'/><key type='CircuitContainer'><id field='name' value='Templates'/><key type='FilterCircuit'><id field='name' value='Default Fault Handler'/></key></key></key></key>",
+                "apiId": null,
+                "apiMethodId": null,
+                "parameters": []
+            }
+        },
+        "serviceProfiles": {
+            "_default": {
+                
+                "basePath": "http://localhost:8080" 
+            }
+        },
+        "caCerts": [],
+        "tags": {}
+    },

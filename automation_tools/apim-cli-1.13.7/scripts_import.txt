@@ -1,0 +1,59 @@
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_AxwayAdmin.json
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_CaMS.json
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_NicheRMS.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_InterpolInfoex.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_InterpolAlert.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s nrms04-interpol -c /env/nrms04/interpol/apps/application_NicheRMS.json
+apim app import -s nrms04-interpol -c /env/nrms04/interpol/apps/application_SystemApp.json
+
+
+apim org import -s nrms04-schengen -c /env/nrms04/schengen/orgs/organization_AxwayAdmin.json
+apim org import -s nrms04-schengen -c /env/nrms04/schengen/orgs/organization_CaMS.json
+apim org import -s nrms04-schengen -c /env/nrms04/schengen/orgs/organization_NicheRMS.json
+apim api import -s nrms04-schengen -c /env/nrms04/schengen/apis/api_SchengenAlert.json
+apim api import -s nrms04-schengen -c /env/nrms04/schengen/apis/api_SchengenForm.json
+apim api import -s nrms04-schengen -c /env/nrms04/schengen/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s nrms04-schengen -c /env/nrms04/schengen/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s nrms04-schengen -c /env/nrms04/schengen/apps/application_NicheRMS.json
+apim app import -s nrms04-schengen -c /env/nrms04/schengen/apps/application_SystemApp.json
+
+
+
+apim org import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/orgs/organization_AxwayAdmin.json
+apim org import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/orgs/organization_CaMS.json
+apim org import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/orgs/organization_NicheRMS.json
+apim org import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/orgs/organization_NicheRMS.json
+apim api import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/apis/api_SchengenAlert.json
+apim api import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/apis/api_SchengenForm.json
+apim api import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim api import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim app import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/apps/application_NicheRMS.json
+apim app import -s nrms03-schengen-axwaydev -c /env/nrms03-apigateway-dev/schengen/apps/application_SystemApp.json
+
+
+
+
+apim org import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/orgs/organization_AxwayAdmin.json
+apim org import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/orgs/organization_CaMS.json
+apim org import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/orgs/organization_NicheRMS.json
+apim api import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/apis/api_InterpolInfoex.json
+apim api import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/apis/api_InterpolAlert.json
+apim api import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/apps/application_NicheRMS.json
+apim app import -s nrms03-interpol-axwaydev -c /env/nrms03-apigateway-dev/interpol/apps/application_SystemApp.json
+
+
+apim org import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/orgs/organization_AxwayAdmin.json
+apim org import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/orgs/organization_CaMS.json
+apim org import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/orgs/organization_NicheRMS.json
+apim org import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/orgs/organization_NicheRMS.json
+apim api import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apis/api_SchengenAlert.json
+apim api import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apis/api_SchengenForm.json
+apim api import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim api import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim app import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apps/application_NicheRMS.json
+apim app import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apps/application_SystemApp.json
+

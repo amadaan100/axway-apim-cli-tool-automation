@@ -1,0 +1,36 @@
+{
+	"name": "SystemApp",
+	"state": "approved",
+	"organization": "AxwayAdmin",
+	"description":"Admin Application to consume system APIs ",
+	"enabled": true,
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "a6047a1b-69db-4297-a1c2-9e982d39195e",
+		"corsOrigins": ["*"],
+		"apiKey": "3b23e86e-853e-45d9-80ed-2fb2add94b15"
+	}],
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "ClearCache"
+	},{
+		"apiName": "NicheHealthCheck"
+	}],
+	"permissions": []
+
+
+
+}
