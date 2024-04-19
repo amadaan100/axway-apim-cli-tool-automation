@@ -1,0 +1,140 @@
+stages:
+    - automation
+    
+.automation_kps_scripts_template:
+  stage: automation
+  environment: ${RUN_JOB}
+  script:
+    - ls
+    - cd automation_tools/kps-import
+    - python3 load_kps_config_entries.py -e ${RUN_JOB} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - python3 load_kps_config_entries.py -e ${RUN_JOB} -g ${GRP_IPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - python3 load_kps_config_entries.py -e ${RUN_JOB} -g ${GRP_EPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+
+.automation_apim_scripts_template:
+  stage: automation
+  environment: ${RUN_JOB}
+  script:
+    - echo $JAVA_HOME
+    - ls automation_tools/apim-cli-1.13.7
+    - export AXWAY_APIM_CLI_HOME=/builds/axway-ps/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    - echo $AXWAY_APIM_CLI_HOME
+    - cd automation_tools/apim-cli-1.13.7/scripts
+    - bash +x apim.sh api delete -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -force
+    - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443  -force
+    - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -force
+    - bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -force
+    - bash +x apim.sh settings import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/settings/apimanager-sgn-config.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/orgs/organization_AxwayAdmin.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/orgs/organization_CaMS.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/orgs/organization_NicheRMS.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/apis/api_SchengenAlert.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/apis/api_SchengenForm.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/apis/api_ClearCache.json -a ../env/${RUN_JOB}/schengen/specs/ClearCache.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/apis/api_NicheHealthCheck.json -a ../env/${RUN_JOB}/schengen/specs/NicheHealthCheck.json
+    - bash +x apim.sh app import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/apps/application_NicheRMS.json
+    - bash +x apim.sh app import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_SGN_HOST -port 443 -c ../env/${RUN_JOB}/schengen/apps/application_SystemApp.json
+    
+    
+    - bash +x apim.sh settings import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/settings/apimanager-ipl-config.json
+    - bash +x apim.sh api delete -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/orgs/organization_AxwayAdmin.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/orgs/organization_CaMS.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/orgs/organization_NicheRMS.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apis/api_InterpolAlert.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apis/api_InterpolInfoex.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apis/api_ClearCache.json -a ../env/${RUN_JOB}/interpol/specs/ClearCache.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apis/api_NicheHealthCheck.json -a ../env/${RUN_JOB}/interpol/specs/NicheHealthCheck.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apis/api_InterpolPersonAlert.json
+    - bash +x apim.sh app import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apps/application_NicheRMS.json
+    - bash +x apim.sh app import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_IPL_HOST -port 443 -c ../env/${RUN_JOB}/interpol/apps/application_SystemApp.json
+  
+    - bash +x apim.sh api delete -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443  -force
+    - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -force
+    - bash +x apim.sh settings import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/settings/apimanager-epl-config.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/orgs/organization_AxwayAdmin.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/orgs/organization_CaMS.json
+    - bash +x apim.sh org import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/orgs/organization_NicheRMS.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/apis/api_EuropolInfoEx.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/apis/api_ClearCache.json -a ../env/${RUN_JOB}/europol/specs/ClearCache.json
+    - bash +x apim.sh api import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/apis/api_NicheHealthCheck.json -a ../env/${RUN_JOB}/europol/specs/NicheHealthCheck.json
+    - bash +x apim.sh app import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/apps/application_NicheRMS.json
+    - bash +x apim.sh app import -u $APIM_USERNAME -p $APIM_PASS -h $APIM_EPL_HOST -port 443 -c ../env/${RUN_JOB}/europol/apps/application_SystemApp.json
+
+
+import_kps:
+  image: nexus3-docker-repository.k3s.ipolicedev.int/python-emt-build:3.9.17
+  before_script:
+    - python3 --version
+  extends: .automation_kps_scripts_template
+  # Automated job launch if branch is default branch
+  rules:
+    - if: $RUN_JOB == "ssg-dev"
+      variables:
+        GRP_SGN: apigw-schengen
+        GRP_IPL: apigw-interpol
+        GRP_EPL: apigw-europol
+    - if: $RUN_JOB == "ssg-dev01"
+      variables:
+        GRP_SGN: apigw-schengen
+        GRP_IPL: apigw-interpol
+        GRP_EPL: apigw-europol
+    - if: $RUN_JOB == "ssg-dev02"
+      variables:
+        GRP_SGN: apigw-schengen
+        GRP_IPL: apigw-interpol
+        GRP_EPL: apigw-europol
+    - if: $RUN_JOB == "dri-dev"
+      variables:
+        GRP_SGN: apigw-schengen
+        GRP_IPL: apigw-interpol
+        GRP_EPL: apigw-europol
+    - if: $RUN_JOB == "dri-tst"
+      variables:
+        GRP_SGN: apigw-schengen
+        GRP_IPL: apigw-interpol
+        GRP_EPL: apigw-europol
+
+import_apimconfig:
+  image: nexus3-docker-repository.k3s.ipolicedev.int/rh-pipeline/ubi8/openjdk-17:1.15-1.1682053058
+  before_script:
+    - java --version
+  extends: .automation_apim_scripts_template
+  
+  # Automated job launch if branch is default branch
+  rules:
+    - if: $RUN_JOB == "ssg-dev"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.axway-dev.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.axway-dev.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.axway-dev.apps.ocp4.ipolicedev.int
+    
+    - if: $RUN_JOB == "ssg-dev01"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-dev01.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.apigateway-dev01.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.apigateway-dev01.apps.ocp4.ipolicedev.int
+    - if: $RUN_JOB == "ssg-dev02"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-dev02.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.apigateway-dev02.apps.ocp4.ipolicedev.int
+        
+    - if: $RUN_JOB == "dri-dev"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-dev.apps.iplnonprod.pol.be
+        APIM_IPL_HOST: apimgr-interpol.apigateway-dev.apps.iplnonprod.pol.be
+        APIM_EPL_HOST: apimgr-europol.apigateway-dev.apps.iplnonprod.pol.be
+    
+    - if: $RUN_JOB == "dri-tst"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-tst.apps.iplnonprod.pol.be 
+        APIM_IPL_HOST: apimgr-interpol.apigateway-tst.apps.iplnonprod.pol.be
+        APIM_EPL_HOST: apimgr-europol.apigateway-tst.apps.iplnonprod.pol.be
+
+
