@@ -32,12 +32,23 @@ variables:
 stages:
     - deploy 
 
-vault:
-  - curl $VAULT_CLI_URL -o /usr/local/bin/vault
-  - chmod +x /usr/local/bin/vault
-  - APIM_PASS_SCHENGEN=$(vault kv get kv/DEV02/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
-  - APIM_PASS_INTERPOL=$(vault kv get kv/DEV02/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
-  - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
+default:
+  image: $DOCKER_REGISTRY/executors/ubi9-ansible:1.1
+  tags:
+    - ocp
+  before_script:
+    - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
+    - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
+    - update-ca-trust enable
+    - update-ca-trust extract
+    - curl $VAULT_CLI_URL -o /usr/local/bin/vault
+    - chmod +x /usr/local/bin/vault
+    - APIM_PASS_SCHENGEN=$(vault kv get kv/DEV02/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
+    - APIM_PASS_INTERPOL=$(vault kv get kv/DEV02/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
+    - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
+
+
+
 
 .automation_kps_scripts_template:
   stage: automation
