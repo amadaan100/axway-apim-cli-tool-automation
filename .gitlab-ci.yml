@@ -73,6 +73,7 @@ default:
     - export AXWAY_APIM_CLI_HOME=/builds/axway-ps/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
+    - sleep 10000
     - ls /builds/axway-ps/cams-configuration-import/automation_tools/
     - bash +x apim.sh api delete -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -force
     - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
