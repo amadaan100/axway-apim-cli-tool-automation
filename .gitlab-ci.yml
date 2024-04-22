@@ -39,7 +39,8 @@ default:
   before_script:
     # to be done through dockerfile
     ####
-    - dnf install ca-certificates
+    - cat /etc/os-release
+    - yum install ca-certificates
     - ls /etc/pki/ca-trust/source/anchors/
     - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
