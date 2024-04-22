@@ -115,6 +115,7 @@ default:
     - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
 
 import_kps:
+  stage: deploy
   image: nexus3-docker-repository.k3s.ipolicedev.int/python-emt-build:3.9.17
   before_script:
     - python3 --version
