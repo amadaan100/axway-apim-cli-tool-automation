@@ -48,13 +48,10 @@ default:
     - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
 
 
-
-
 .automation_kps_scripts_template:
   stage: automation
   environment: ${OCP_NAMESPACE}
   script:
-    - ls
     - cd automation_tools/kps-import
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
@@ -116,6 +113,7 @@ default:
 
 import_kps:
   stage: deploy
+  when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/python-emt-build:3.9.17
   before_script:
     - python3 --version
@@ -123,6 +121,8 @@ import_kps:
   # Automated job launch if branch is default branch
 
 import_apimconfig:
+  stage: deploy
+  when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/rh-pipeline/ubi8/openjdk-17:1.15-1.1682053058
   before_script:
     - java --version
