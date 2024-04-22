@@ -16,14 +16,29 @@ variables:
       - "apigateway-acc"
       - "apigateway-prd"
     description: "openshift target namespace"
-
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
+  APIM_USERNAME_SCHENGEN:
+    value: apiadmin  
+    description: username
+  APIM_USERNAME_INTERPOL:
+    value: apiadmin  
+    description: username
+  APIM_USERNAME_EUROPOL:
+    value: apiadmin  
+    description: username  
   
 stages:
     - deploy 
-    
+
+vault:
+  - curl $VAULT_CLI_URL -o /usr/local/bin/vault
+  - chmod +x /usr/local/bin/vault
+  - APIM_PASS_SCHENGEN=$(vault kv get kv/DEV02/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
+  - APIM_PASS_INTERPOL=$(vault kv get kv/DEV02/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
+  - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
+
 .automation_kps_scripts_template:
   stage: automation
   environment: ${OCP_NAMESPACE}
