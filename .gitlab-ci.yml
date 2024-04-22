@@ -39,10 +39,10 @@ default:
   before_script:
     # to be done through dockerfile
     ####
-    - cat /etc/os-release
-    - yum install ca-certificates
-    - ls /etc/pki/ca-trust/source/anchors/
-    - mkdir -p /etc/pki/ca-trust/source/anchors/
+  #  - cat /etc/os-release
+  #  - yum install ca-certificates
+  #  - ls /etc/pki/ca-trust/source/anchors/
+  #  - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
