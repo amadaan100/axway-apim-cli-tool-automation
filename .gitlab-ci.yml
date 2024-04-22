@@ -6,6 +6,7 @@ variables:
   OCP_NAMESPACE:
     value: "apigateway-dev01"
     options:
+      - "axway-dev"
       - "apigateway-dev01"
       - "apigateway-dev02"
       - "apigateway-dev03"
@@ -120,7 +121,16 @@ import_apimconfig:
         APIM_SGN_HOST: apimgr-schengen.apigateway-dev02.apps.ocp4.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.apigateway-dev02.apps.ocp4.ipolicedev.int
-        
+    - if: $OCP_NAMESPACE == "apigateway-dev03"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-dev03.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.apigateway-dev03.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.apigateway-dev03.apps.ocp4.ipolicedev.int
+    - if: $OCP_NAMESPACE == "apigateway-int01"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-int01.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.apigateway-int01.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.apigateway-int01.apps.ocp4.ipolicedev.int
     - if: $OCP_NAMESPACE == "apigateway-dev"
       variables:
         APIM_SGN_HOST: apimgr-schengen.apigateway-dev.apps.iplnonprod.pol.be
