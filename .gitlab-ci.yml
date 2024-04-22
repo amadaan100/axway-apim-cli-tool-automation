@@ -32,18 +32,26 @@ variables:
 stages:
     - deploy 
 
-vault:
-  - curl $VAULT_CLI_URL -o /usr/local/bin/vault
-  - chmod +x /usr/local/bin/vault
-  - APIM_PASS_SCHENGEN=$(vault kv get kv/DEV02/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
-  - APIM_PASS_INTERPOL=$(vault kv get kv/DEV02/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
-  - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
+default:
+  image: $DOCKER_REGISTRY/executors/ubi9-ansible:1.1
+  tags:
+    - ocp
+  before_script:
+    - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
+    - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
+    - update-ca-trust enable
+    - update-ca-trust extract
+    - curl $VAULT_CLI_URL -o /usr/local/bin/vault
+    - chmod +x /usr/local/bin/vault
+    - APIM_PASS_SCHENGEN=$(vault kv get kv/DEV02/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
+    - APIM_PASS_INTERPOL=$(vault kv get kv/DEV02/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
+    - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
+
 
 .automation_kps_scripts_template:
   stage: automation
   environment: ${OCP_NAMESPACE}
   script:
-    - ls
     - cd automation_tools/kps-import
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
@@ -104,6 +112,8 @@ vault:
     - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
 
 import_kps:
+  stage: deploy
+  when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/python-emt-build:3.9.17
   before_script:
     - python3 --version
@@ -111,6 +121,8 @@ import_kps:
   # Automated job launch if branch is default branch
 
 import_apimconfig:
+  stage: deploy
+  when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/rh-pipeline/ubi8/openjdk-17:1.15-1.1682053058
   before_script:
     - java --version
