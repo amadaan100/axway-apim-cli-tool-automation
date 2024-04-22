@@ -15,8 +15,8 @@ def main():
         start_time = time()
         # Update Manually the environment variable from "DEV", "TEST", "SIT", "QA", "PROD"
         parser = argparse.ArgumentParser()
-        parser.add_argument('-e', help='Environment name[nrms04,ssg-dev,ssg-dev-01,ssg-dev02,dri-dev,dri-test]')
-        parser.add_argument('-g', help='Group name[DEV-SGN/DEV-IPL for nrms04/(apigw-interpol/apigw-schengen) for ssg-dev]')
+        parser.add_argument('-e', help='Environment name[nrms04,apigateway-dev,apigateway-dev-01,apigateway-dev02,apigateway-dev,apigateway-test]')
+        parser.add_argument('-g', help='Group name[DEV-SGN/DEV-IPL for nrms04/(apigw-interpol/apigw-schengen) for apigateway-dev]')
         parser.add_argument('-u', help='username')
         parser.add_argument('-p', help='password')
         sys_args=sys.argv
@@ -106,48 +106,45 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
     print(f'Total Entries in the KPS to be made in {env}', len(data_from_sit))
     try:
         # Edit the base url for the environment update needs to be done.
-        if env == "nrms04":
-            #Get the instance name from topology
-            topology_url = config_settings["env"]["nrms04"]["anm_topology_url"]
-            print(topology_url)
-            instance_id = fetch_instance(topology_url, config_settings,group)
-            if instance_id:
-                post_anm_kps_url = config_settings["env"]["nrms04"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
-                get_anm_kps_url = post_anm_kps_url
-        elif env == "ssg-dev":
+        # sandbox ssg
+        if env == "axway-dev":
              #Get the instance name from topology
-            topology_url = config_settings["env"]["ssg-dev"]["anm_topology_url"]
+            topology_url = config_settings["env"]["axway-dev"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
-                post_anm_kps_url = config_settings["env"]["ssg-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                post_anm_kps_url = config_settings["env"]["axway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
-        elif env == "ssg-dev01":
+        # dev01 ssg
+        elif env == "apigateway-dev01":
               #Get the instance name from topology
-            topology_url = config_settings["env"]["ssg-dev01"]["anm_topology_url"]
+            topology_url = config_settings["env"]["apigateway-dev01"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
-                post_anm_kps_url = config_settings["env"]["ssg-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                post_anm_kps_url = config_settings["env"]["apigateway-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
-        elif env == "ssg-dev02":
+        # dev02 ssg
+        elif env == "apigateway-dev02":
               #Get the instance name from topology
-            topology_url = config_settings["env"]["ssg-dev02"]["anm_topology_url"]
+            topology_url = config_settings["env"]["apigateway-dev02"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
-                post_anm_kps_url = config_settings["env"]["ssg-dev02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                post_anm_kps_url = config_settings["env"]["apigateway-dev02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url       
-        elif env == "dri-dev":
+        # dri dev
+        elif env == "apigateway-dev":
               #Get the instance name from topology
-            topology_url = config_settings["env"]["dri-dev"]["anm_topology_url"]
+            topology_url = config_settings["env"]["apigateway-dev"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
-                post_anm_kps_url = config_settings["env"]["dri-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                post_anm_kps_url = config_settings["env"]["apigateway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
-        elif env == "dri-tst":
+        # dri tst
+        elif env == "apigateway-tst":
               #Get the instance name from topology
-            topology_url = config_settings["env"]["dri-tst"]["anm_topology_url"]
+            topology_url = config_settings["env"]["apigateway-tst"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
-                post_anm_kps_url = config_settings["env"]["dri-test"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                post_anm_kps_url = config_settings["env"]["apigateway-test"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
         else:
             print("No environment has been choosen for KPS update.")
         # Get the KPS Data and update it if it doesn't exist
