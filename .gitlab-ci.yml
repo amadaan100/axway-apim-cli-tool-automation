@@ -37,6 +37,8 @@ default:
   tags:
     - ocp
   before_script:
+    - ls /etc/gitlab-runner/certs/
+    - mkdir /etc/pki/ca-trust/source/anchors/
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
     - update-ca-trust enable
