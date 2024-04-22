@@ -115,8 +115,6 @@ import_kps:
   stage: deploy
   when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/python-emt-build:3.9.17
-  before_script:
-    - python3 --version
   extends: .automation_kps_scripts_template
   # Automated job launch if branch is default branch
 
@@ -124,8 +122,6 @@ import_apimconfig:
   stage: deploy
   when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/rh-pipeline/ubi8/openjdk-17:1.15-1.1682053058
-  before_script:
-    - java --version
   extends: .automation_apim_scripts_template
   
   # Automated job launch if branch is default branch
