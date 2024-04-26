@@ -6,7 +6,7 @@
     "isApiPortalConfigured" : false,
     "registrationEnabled" : true,
     "resetPasswordEnabled" : true,
-    "changePasswordOnFirstLogin" : true,
+    "changePasswordOnFirstLogin" : false,
     "passwordExpiryEnabled" : true,
     "passwordLifetimeDays" : 90,
     "minimumPasswordLength" : 6,
