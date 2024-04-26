@@ -14,8 +14,20 @@ variables:
       - "apigateway-dev"
       - "apigateway-tst"
       - "apigateway-acc"
-      - "apigateway-prd"
+      - "apigateway-prd"      
     description: "openshift target namespace"
+  ENV_NAME:
+    value: "DEV01"
+    options:
+      - "DEV01"
+      - "DEV02"
+      - "INT01"
+      - "DRI_DEV"
+      - "DRI_TST"
+      - "DRI_ACC"
+      - "DRI_PRD"
+    description: "target Environment (used in vault path)"
+
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
@@ -50,15 +62,14 @@ default:
     - update-ca-trust extract
     - curl $VAULT_CLI_URL -o /usr/local/bin/vault
     - chmod +x /usr/local/bin/vault
-    - APIM_PASS_SCHENGEN=$(vault kv get kv/DEV02/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
-    - APIM_PASS_INTERPOL=$(vault kv get kv/DEV02/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
-    - APIM_PASS_EUROPOL=$(vault kv get kv/DEV02/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
 
 
 .automation_kps_scripts_template:
   stage: automation
   environment: ${OCP_NAMESPACE}
   script:
+    - export KPS_USERNAME=$(vault kv get kv/$ENV_NAME/apigateway/kps | grep user | awk '{print $2}')
+    - export KPS_PASSWORD=$(vault kv get kv/$ENV_NAME/apigateway/kps | grep password | awk '{print $2}')     
     - cd automation_tools/kps-import
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
@@ -68,8 +79,9 @@ default:
   stage: deploy
   environment: ${OCP_NAMESPACE}
   script:
-    - echo $JAVA_HOME
-    - ls automation_tools/apim-cli-1.13.7
+    - export APIM_PASS_SCHENGEN=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
+    - export APIM_PASS_INTERPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
+    - export APIM_PASS_EUROPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')    
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
@@ -98,6 +110,7 @@ default:
     - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
     - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
     - bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
     - bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_AxwayAdmin.json
     - bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_CaMS.json
     - bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_NicheRMS.json
@@ -134,7 +147,7 @@ default:
 import_kps:
   stage: deploy
   when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/python-emt-build:3.9.17
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-kps:1.0.1
   extends: .automation_kps_scripts_template
   # Automated job launch if branch is default branch
 
