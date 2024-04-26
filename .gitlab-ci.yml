@@ -85,8 +85,6 @@ default:
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
-    - apim.sh app delete -n NicheApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
-    - apim.sh app delete -n SystemApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
     - bash +x apim.sh api delete -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -force
     - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
     - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -force
@@ -103,8 +101,6 @@ default:
     - bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_SystemApp.json
 
     
-    - apim.sh app delete -n NicheApp -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443  -force
-    - apim.sh app delete -n SystemApp -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443  -force
     - bash +x apim.sh api delete -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
     - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
     - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
@@ -121,10 +117,6 @@ default:
     - bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_NicheRMS.json
     - bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
   
-
-    - apim.sh app delete -n NicheApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
-    - apim.sh app delete -n SystemApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
-    - apim.sh app delete -n AAIMWebApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
     - bash +x apim.sh api delete -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
     - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
     - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
@@ -136,7 +128,6 @@ default:
     - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_EuropolInfoEx.json
     - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/europol/specs/ClearCache.json
     - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/europol/specs/NicheHealthCheck.json
-    - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_AAIMToken.json -a ../env/${OCP_NAMESPACE}/europol/specs/AAIMToken.json
     - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_NicheRMS.json
     - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
 
