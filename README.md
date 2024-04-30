@@ -36,6 +36,8 @@ Once you have your login token, here are the commands you would need to run to r
 ```bash
 #Login
 oc login --token=MY_TOKEN --server=https://OCP_API_URL:6443
+# Change context if needed 
+oc project TARGET_NAMESPACE
 # RSH into ANM pod
 oc rsh $(oc get pods| grep anm | awk '{print $1}')
 # Reset password to 'changeme'
