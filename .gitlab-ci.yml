@@ -105,7 +105,7 @@ default:
     - echo $NICHE_APP_ID
     - echo "$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys"
     - | 
-      curl -k -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" \       
+      curl -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" \       
       --header "Content-Type: application/json" \       
       --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=" \       
       --data @data.json | \       
