@@ -101,7 +101,7 @@ default:
     - bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/schengen/specs/NicheHealthCheck.json
     - bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_NicheRMS.json
     - export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
-   
+    - echo $NICHE_APP_ID
     - | 
       curl -k -X POST --location "${APIM_SGN_HOST}/api/portal/v1.4/applications/${NICHE_APP_ID}/apikeys" \       
       --header "Content-Type: application/json" \       
@@ -109,7 +109,6 @@ default:
       --data @data.json | \       
       grep -Po '"id": *\K"[^"]*"' | \       
       awk '{print $0}' 
-    - echo $NICHE_APP_ID
     - sleep 300000
 
     - bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_SystemApp.json
