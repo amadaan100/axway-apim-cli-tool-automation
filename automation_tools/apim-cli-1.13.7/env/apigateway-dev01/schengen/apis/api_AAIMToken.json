@@ -6,7 +6,7 @@
 	    "name": "AAIMToken",
         "version": "1.0.0",
         "apiRoutingKey": null,
-        "vhost": "apitraffic-europol.apigateway-dev.apps.iplnonprod.pol.be",
+        "vhost": "apitraffic-schengen.apigateway-dev01.apps.ocp4.ipolicedev.int",
         "path": "/api/v1",
         "descriptionType": "original",
         "summary": "Get and Set AAIM Token",
