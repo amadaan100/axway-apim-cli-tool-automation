@@ -79,7 +79,7 @@ default:
   stage: deploy
   environment: ${OCP_NAMESPACE}
   script:
-    - systemctl
+    - cat /etc/os-release
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')    
