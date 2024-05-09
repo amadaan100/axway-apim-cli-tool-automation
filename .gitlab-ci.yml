@@ -104,7 +104,7 @@ default:
     - echo $NICHE_APP_ID
     - echo "$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys"
     - 'curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - export api_key=python3 -c 'import json, sys; print(json.load(output.json)["id"])'
+    - export api_key=$(python3 -c 'import json, sys; print(json.load(output.json)["id"])')
     - echo $api_key
     - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g' 
     - sleep 30000
