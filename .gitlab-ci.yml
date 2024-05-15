@@ -180,7 +180,7 @@ import_kps:
 import_apimconfig:
   stage: deploy
   when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/rh-pipeline/ubi8/openjdk-17:1.15-1.1682053058
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.0
   extends: .automation_apim_scripts_template
   
   # Automated job launch if branch is default branch
