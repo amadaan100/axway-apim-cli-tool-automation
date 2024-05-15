@@ -108,11 +108,11 @@ default:
     - bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_SystemApp.json
     - export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
     - 'curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g'
+    - export SYSTEM_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
     - bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_AAIMWebApp.json
     - export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n AAIMWebApp | grep AAIMWebApp | awk '{print $2}')
     - 'curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g'
+    - export AAIM_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
 
 
     - bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
@@ -134,11 +134,11 @@ default:
     - bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_NicheRMS.json
     - export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
     - 'curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g' 
+    - export NICHE_APP_IPL_API_KEY=$(cat output.json | jq -r ".id") 
     - bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
     - export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
     - 'curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g'
+    - export SYSTEM_APP_IPL_API_KEY=$(cat output.json | jq -r ".id") 
 
 
     - bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
@@ -160,11 +160,11 @@ default:
     - echo $NICHE_APP_ID
     - echo "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys"
     - 'curl -k -v -X POST --location "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g' 
+    - export NICHE_APP_EPL_API_KEY=$(cat output.json | jq -r ".id")
     - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
     - export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
     - 'curl -k -v -X POST --location "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
-    - grep -o -P '"id":.*?",' output.json|sed 's/"\|,//g'
+    - export SYSTEM_APP_EPL_API_KEY=$(cat output.json | jq -r ".id")
 
 
 
