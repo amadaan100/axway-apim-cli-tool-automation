@@ -49,9 +49,9 @@ default:
   tags:
     - ocp
   before_script:
-    - sleep 10000
-    - cat /etc/os-release
-    # to be done through dockerfile
+#    - sleep 10000
+#    - cat /etc/os-release
+#    # to be done through dockerfile
     ####
   #  - cat /etc/os-release
   #  - yum install ca-certificates
