@@ -65,7 +65,7 @@ default:
 
 
 .automation_kps_scripts_template:
-  stage: automation
+  stage: deploy
   environment: ${OCP_NAMESPACE}
   script:
     - export KPS_USERNAME=$(vault kv get kv/$ENV_NAME/apigateway/kps | grep user | awk '{print $2}')
@@ -235,3 +235,10 @@ import_apimconfig:
         APIM_SGN_HOST: apimgr-schengen.apigateway-prd.apps.iplprod.pol.be
         APIM_IPL_HOST: apimgr-interpol.apigateway-prd.apps.iplprod.pol.be
         APIM_EPL_HOST: apimgr-europol.apigateway-prd.apps.iplprod.pol.be
+
+reset_apimpass:
+  stage: deploy
+  when: manual
+  image: nexus3-docker-repository.k3s.ipolicedev.int/openshift/openshift-cli:latest
+  script:
+    - oc -version
