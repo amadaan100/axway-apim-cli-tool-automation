@@ -241,4 +241,4 @@ reset_apimpass:
   when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/openshift/openshift-cli:latest
   script:
-    - oc version
+    - cat /etc/os-release
