@@ -49,6 +49,7 @@ default:
   tags:
     - ocp
   before_script:
+    - cat /etc/os-release
     # to be done through dockerfile
     ####
   #  - cat /etc/os-release
