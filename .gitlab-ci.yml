@@ -248,3 +248,4 @@ reset_apimpass:
     - export ANM_POD_ID=$(oc get pods | grep anm | awk '{print $1}')
     - oc rsh $ANM_POD_ID
     - cd opt
+    - ls -l
