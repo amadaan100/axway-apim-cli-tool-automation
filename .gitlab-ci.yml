@@ -248,4 +248,4 @@ reset_apimpass:
     - export ANM_POD_ID=$(oc get pods | grep anm | awk '{print $1}')
     - echo $
     - oc exec --help
-    - oc rsh ${ANM_POD_ID} 'ls /opt/Axway'
+    
