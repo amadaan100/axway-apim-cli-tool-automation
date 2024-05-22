@@ -241,6 +241,7 @@ import_apimconfig:
 reset_apimpass:
   stage: deploy
   when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/openshift/openshift-cli:latest
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.1
   script:
-    - cat /etc/os-release
+    - oc version
+    - oc --help
