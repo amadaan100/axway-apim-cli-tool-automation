@@ -247,4 +247,4 @@ reset_apimpass:
     - oc project ${OCP_NAMESPACE} 
     - export ANM_POD_ID=$(oc get pods | grep anm | awk '{print $1}')
     - oc rsh $ANM_POD_ID
-    - find / -iname setup-apimanager
+    - cd opt
