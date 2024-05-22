@@ -247,4 +247,4 @@ reset_apimpass:
     - oc project ${OCP_NAMESPACE} 
     - export ANM_POD_ID=$(oc get pods | grep anm | awk '{print $1}')
     - echo $ANM_POD_ID
-    - oc rsh ${ANM_POD_ID} '/opt/Axway/apigateway/posix/bin/./setup-apimanager --help'
+    - oc rsh ${ANM_POD_ID} '/opt/Axway/apigateway/posix/bin/setup-apimanager --help'
