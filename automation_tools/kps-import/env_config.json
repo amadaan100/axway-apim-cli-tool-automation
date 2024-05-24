@@ -9,9 +9,9 @@
 			"anm_kps_baseurl": "https://anm.apigateway-dev01.apps.ocp4.ipolicedev.int/",
 			"anm_topology_url": "https://anm.apigateway-dev01.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway"
 		},
-		"apigateway-dev02": {
-			"anm_kps_baseurl": "https://anm.apigateway-dev02.apps.ocp4.ipolicedev.int/",
-			"anm_topology_url": "https://anm.apigateway-dev02.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway"
+		"ipl-apigateway-dev02": {
+			"anm_kps_baseurl": "https://anm.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int/",
+			"anm_topology_url": "https://anm.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway"
 		},
 		"apigateway-dev": {
 			"anm_kps_baseurl": "https://anm.apigateway-dev.apps.iplnonprod.pol.be/",

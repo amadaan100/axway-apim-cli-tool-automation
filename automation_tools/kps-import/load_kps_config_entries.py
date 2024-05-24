@@ -15,7 +15,7 @@ def main():
         start_time = time()
         # Update Manually the environment variable from "DEV", "TEST", "SIT", "QA", "PROD"
         parser = argparse.ArgumentParser()
-        parser.add_argument('-e', help='Environment name[nrms04,apigateway-dev,apigateway-dev-01,apigateway-dev02,apigateway-dev,apigateway-test]')
+        parser.add_argument('-e', help='Environment name[nrms04,apigateway-dev,apigateway-dev-01,ipl-apigateway-dev02,apigateway-dev,apigateway-test]')
         parser.add_argument('-g', help='Group name[DEV-SGN/DEV-IPL for nrms04/(apigw-interpol/apigw-schengen) for apigateway-dev]')
         parser.add_argument('-u', help='username')
         parser.add_argument('-p', help='password')
@@ -123,12 +123,12 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                 post_anm_kps_url = config_settings["env"]["apigateway-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
         # dev02 ssg
-        elif env == "apigateway-dev02":
+        elif env == "ipl-apigateway-dev02":
               #Get the instance name from topology
-            topology_url = config_settings["env"]["apigateway-dev02"]["anm_topology_url"]
+            topology_url = config_settings["env"]["ipl-apigateway-dev02"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
-                post_anm_kps_url = config_settings["env"]["apigateway-dev02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                post_anm_kps_url = config_settings["env"]["ipl-apigateway-dev02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url       
         # dri dev
         elif env == "apigateway-dev":
