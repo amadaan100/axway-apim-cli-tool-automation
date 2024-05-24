@@ -15,7 +15,7 @@ def main():
         start_time = time()
         # Update Manually the environment variable from "DEV", "TEST", "SIT", "QA", "PROD"
         parser = argparse.ArgumentParser()
-        parser.add_argument('-e', help='Environment name[nrms04,apigateway-dev,apigateway-dev-01,apigateway-dev02,apigateway-dev,apigateway-test]')
+        parser.add_argument('-e', help='Environment name[nrms04,apigateway-dev,apigateway-dev-01,ipl-apigateway-dev02,apigateway-dev,apigateway-test]')
         parser.add_argument('-g', help='Group name[DEV-SGN/DEV-IPL for nrms04/(apigw-interpol/apigw-schengen) for apigateway-dev]')
         parser.add_argument('-u', help='username')
         parser.add_argument('-p', help='password')
