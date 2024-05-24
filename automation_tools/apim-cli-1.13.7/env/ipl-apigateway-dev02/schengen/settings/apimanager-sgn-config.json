@@ -16,7 +16,7 @@
     "autoApproveApplications" : true,
     "delegateUserAdministration" : true,
     "delegateApplicationAdministration" : true,
-    "apiDefaultVirtualHost" : "apitraffic-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int:443",
+    "apiDefaultVirtualHost" : "apitraffic-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int:443",
     "globalPoliciesEnabled" : true,
     "globalRequestPolicy" : "readParamsFromKPS",
     "globalResponsePolicy" : null,
@@ -119,4 +119,5 @@
   }
 
 }
+
 

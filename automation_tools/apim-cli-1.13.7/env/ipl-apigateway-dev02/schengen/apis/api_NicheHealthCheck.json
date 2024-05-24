@@ -3,12 +3,9 @@
         "organization": "AxwayAdmin",
         "name": "NicheHealthCheck",
         "version": "1.0",
-        "vhost": "apitraffic-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int",
+        "vhost": "apitraffic-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int",
         "path": "/niche",
         "descriptionType": "original",
-        "retired": false,
-        "expired": false,
-        "deprecated": false,
         "state": "published",
        
         "corsProfiles": [
@@ -78,7 +75,7 @@
         "serviceProfiles": {
             "_default": {
                 
-                "basePath": "http://localhost:8080"
+                "basePath": "http://localhost:8080" 
             }
         },
         "caCerts": [],

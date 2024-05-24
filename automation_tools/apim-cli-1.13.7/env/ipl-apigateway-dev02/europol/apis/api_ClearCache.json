@@ -4,7 +4,7 @@
 	"name": "ClearCache",
 	"version": "1.0",
 	"apiRoutingKey": null,
-	"vhost": "apitraffic-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int",
+	"vhost": "apitraffic-europol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int",
 	"path": "/cache/clear",
 	"descriptionType": "original",
 	"summary": "Clear Cache Entries by Name",
@@ -74,6 +74,5 @@
 		}
 	},
 	"caCerts": [],
-	"tags": {},
-	"type": "rest"
+	"tags": {}
 }

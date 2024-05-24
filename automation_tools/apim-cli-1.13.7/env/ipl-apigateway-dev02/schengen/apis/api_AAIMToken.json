@@ -1,13 +1,17 @@
-{
-        "organization": "CaMS",
-        "name": "InterpolInfoEx",
-        "path": "/interpolinfoex",
-		"state": "published",
-		"vhost": "apitraffic-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int",
-		"clientOrganizations":[
-			"NicheRMS"
-		],
-								  						   
+ {
+	    "organization": "CaMS",
+		 "clientOrganizations": [
+        "NicheRMS"
+        ],
+	    "name": "AAIMToken",
+        "version": "1.0.0",
+        "apiRoutingKey": null,
+        "vhost": "apitraffic-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int",
+        "path": "/api/v1",
+        "descriptionType": "original",
+        "summary": "Get and Set AAIM Token",
+        "deprecated": false,
+        "state": "published",
         "corsProfiles": [
             {
                 "name": "_default",
@@ -33,9 +37,9 @@
                         "type": "apiKey",
                         "order": 1,
                         "properties": {
-                            "apiKeyFieldName":"x-api-key",
-                            "takeFrom":"HEADER",
-                            "removeCredentialsOnSuccess":"true"
+                            "apiKeyFieldName": "x-api-key",
+                            "takeFrom": "HEADER",
+                            "removeCredentialsOnSuccess": "true"
                         }
                     }
                 ]
@@ -63,27 +67,21 @@
         "outboundProfiles": {
             "_default": {
                 "authenticationProfile": "_default",
-                "routeType": "policy",
-				"requestPolicy": null,
-                "responsePolicy": null,					  
-				"routePolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Interpol'/><key type='CircuitContainer'><id field='name' value='Routing'/><key type='FilterCircuit'><id field='name' value='InterpolRouting'/></key></key></key></key></key>",
-                "faultHandlerPolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Interpol'/><key type='CircuitContainer'><id field='name' value='Common'/><key type='FilterCircuit'><id field='name' value='genericFaultHandler'/></key></key></key></key></key>",
+                "routeType": "proxy",
+                "requestPolicy": null,
+                "responsePolicy": null,
+                "routePolicy": null,
+                "faultHandlerPolicy": "",
                 "apiId": null,
                 "apiMethodId": null,
                 "parameters": []
             }
         },
-        
-        "caCerts": [
-		{
-			"certFile": "../certs/ipolice-merged-ca.crt",
-			"useForOutbound": true,
-			"useForInbound": false
-		}
-	],
-        "tags": {},
-		"apiSpecification":{
-		"resource": "https://apitraffic-interpol.apigateway-dev02.apps.ocp4.ipolicedev.int/cams/ws/interpolinfoex?wsdl"
+        "serviceProfiles": {
+            "_default": {
+                "basePath": "http://localhost:8080"  
+            }
+        },
+        "caCerts": [],
+        "tags": {}
     }
-	}
- 

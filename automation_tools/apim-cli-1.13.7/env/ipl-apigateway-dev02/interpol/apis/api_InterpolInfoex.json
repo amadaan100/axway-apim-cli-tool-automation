@@ -1,12 +1,13 @@
 {
         "organization": "CaMS",
-        "name": "SchengenForm",
-        "path": "/schengenform",
-		"vhost": "apitraffic-schengen.apigateway-dev02.apps.ocp4.ipolicedev.int",
+        "name": "InterpolInfoEx",
+        "path": "/interpolinfoex",
+		"state": "published",
+		"vhost": "apitraffic-interpol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int",
 		"clientOrganizations":[
-		"NicheRMS"
+			"NicheRMS"
 		],
-		"state": "published",						  						   
+								  						   
         "corsProfiles": [
             {
                 "name": "_default",
@@ -30,11 +31,11 @@
                     {
                         "name": "API Key",
                         "type": "apiKey",
-                        "order": 0,
+                        "order": 1,
                         "properties": {
                             "apiKeyFieldName":"x-api-key",
                             "takeFrom":"HEADER",
-                            "removeCredentialsOnSuccess":"false"
+                            "removeCredentialsOnSuccess":"true"
                         }
                     }
                 ]
@@ -61,12 +62,12 @@
         },
         "outboundProfiles": {
             "_default": {
-                "authenticationProfile": "_default",         
+                "authenticationProfile": "_default",
+                "routeType": "policy",
 				"requestPolicy": null,
-				"responsePolicy": null,
-				"routeType": "policy",
-                "routePolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Schengen'/><key type='CircuitContainer'><id field='name' value='Routing'/><key type='FilterCircuit'><id field='name' value='SchengenRouting'/></key></key></key></key></key>",
-				"faultHandlerPolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Schengen'/><key type='CircuitContainer'><id field='name' value='Common'/><key type='FilterCircuit'><id field='name' value='genericFaultHandler'/></key></key></key></key></key>",
+                "responsePolicy": null,					  
+				"routePolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Interpol'/><key type='CircuitContainer'><id field='name' value='Routing'/><key type='FilterCircuit'><id field='name' value='InterpolRouting'/></key></key></key></key></key>",
+                "faultHandlerPolicy": "<key type='CircuitContainer'><id field='name' value='iPolice'/><key type='CircuitContainer'><id field='name' value='CaMS'/><key type='CircuitContainer'><id field='name' value='Interpol'/><key type='CircuitContainer'><id field='name' value='Common'/><key type='FilterCircuit'><id field='name' value='genericFaultHandler'/></key></key></key></key></key>",
                 "apiId": null,
                 "apiMethodId": null,
                 "parameters": []
@@ -82,7 +83,7 @@
 	],
         "tags": {},
 		"apiSpecification":{
-		"resource": "https://apitraffic-schengen.apigateway-dev02.apps.ocp4.ipolicedev.int/cams/ws/schengenform?wsdl"
+		"resource": "https://apitraffic-interpol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int/cams/ws/interpolinfoex?wsdl"
     }
 	}
  

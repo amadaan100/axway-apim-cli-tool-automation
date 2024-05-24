@@ -16,13 +16,13 @@
     "autoApproveApplications" : true,
     "delegateUserAdministration" : true,
     "delegateApplicationAdministration" : true,
-    "apiDefaultVirtualHost" : "apitraffic-schengen.apigateway-dev02.apps.ocp4.ipolicedev.int:443",
+    "apiDefaultVirtualHost" : "apitraffic-europol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int:443",
     "globalPoliciesEnabled" : true,
-    "globalRequestPolicy" : "readParamsFromKPS",
-    "globalResponsePolicy" : null,
+    "globalRequestPolicy" : "EUROPOL_RequestPolicy",
+    "globalResponsePolicy" : "EUROPOL_ResponsePolicy",
     "faultHandlersEnabled" : true,
     "globalFaultHandlerPolicy" : "genericFaultHandler",
-    "advisoryBannerText" : "IPOLICEDEV dev02 Axway API Manager Environment",
+    "advisoryBannerText" : "IPOLICEDEV SSG DEV02 Axway API Manager Environment",
     "apiRoutingKeyEnabled" : false,
     "apiRoutingKeyLocation" : null,
     "emailFrom" : "no-reply@axway.com",
@@ -119,5 +119,4 @@
   }
 
 }
-
 
