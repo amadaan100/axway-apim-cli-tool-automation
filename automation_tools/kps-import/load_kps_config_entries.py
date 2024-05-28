@@ -34,12 +34,11 @@ def main():
         else:
             print("CLI Arguments length mismatch")
         # chek whether credential of kpsadmin is correct or not
-        if un !="admin":
+        if un !="admin"or passwd !="changeme":
             print("Please enter the correct username")
             return 0
-        if passwd !="changeme":
-            print("Please enter the correct password")
-            return 0
+        else 
+            pass
         
         #Get the APIs List from the AccessTable from SIT env
         table_data = get_table_data(app_settings, env)
