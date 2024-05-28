@@ -1,0 +1,38 @@
+{
+	"name": "TestingApp",
+	"state": "approved",
+	"organization": "CaMS",
+	"enabled": true,
+	"description":"Application designated for testing purpose",
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "4e594a29-91bc-472a-9094-7a5db034f8e8",
+		"corsOrigins": ["*"],
+		"apiKey": "8f703c1f-ea02-471b-9f34-5bce4e0912d5"
+	}],
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "InterpolAlert"
+	}, {
+		"apiName": "InterpolInfoEx"
+	}, {
+		"apiName": "InterpolPersonAlert"
+	}],
+	"permissions": []
+
+
+
+}

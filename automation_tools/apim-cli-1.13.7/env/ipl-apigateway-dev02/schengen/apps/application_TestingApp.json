@@ -1,0 +1,36 @@
+{
+	"name": "TestingApp",
+	"state": "approved",
+	"organization": "CaMS",
+	"description":"Application designated for testing purpose",
+	"enabled": true,
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "d51be24d-60fb-4169-8854-8c958c36208c",
+		"corsOrigins": ["*"],
+		"apiKey": "5ba21d56-acd0-4078-9820-fc42c8cf5a8d"
+	}],
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "SchengenAlert"
+	}, {
+		"apiName": "SchengenForm"
+	}],
+	"permissions": []
+
+
+
+}
