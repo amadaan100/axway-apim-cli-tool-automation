@@ -35,9 +35,9 @@ def main():
             print("CLI Arguments length mismatch")
         # chek whether credential of kpsadmin is correct or not
         if un !="admin"or passwd !="changeme":
-            print("Please enter the correct username")
+            print("Please enter the correct credentials")
             return 0
-        else 
+        else:
             pass
         
         #Get the APIs List from the AccessTable from SIT env
