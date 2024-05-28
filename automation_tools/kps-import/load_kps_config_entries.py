@@ -36,7 +36,7 @@ def main():
         # chek whether credential of kpsadmin is correct or not
         if un !="admin"or passwd !="changeme":
             print("Please enter the correct credentials")
-            return 0
+            break
         else:
             pass
         
