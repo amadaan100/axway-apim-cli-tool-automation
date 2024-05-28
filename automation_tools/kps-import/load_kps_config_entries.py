@@ -33,13 +33,7 @@ def main():
             app_settings = config(args,env,un,passwd)
         else:
             print("CLI Arguments length mismatch")
-        # chek whether credential of kpsadmin is correct or not
-        if un !="admin"or passwd !="changeme":
-            print("Please enter the correct credentials")
-            break
-        else:
-            pass
-        
+   
         #Get the APIs List from the AccessTable from SIT env
         table_data = get_table_data(app_settings, env)
         print(table_data)
@@ -230,6 +224,7 @@ def fetch_instance(anm_topology_url, config_settings,group):
         password_1=password.rstrip()
         response = requests.get(anm_topology_url, auth=(username_1, password_1), verify=False)
         print(anm_topology_url)
+        print(response.status_code)
         data=response.json()
         if response.status_code == 200:
             jsonpath_expression = parse('$.result.groups')
