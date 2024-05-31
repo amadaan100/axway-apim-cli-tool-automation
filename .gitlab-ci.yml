@@ -69,10 +69,10 @@ default:
 .automation_kps_scripts_template:
   stage: deploy
   environment: ${OCP_NAMESPACE}
-  script:
+  script: 
     - export KPS_USERNAME=$(vault kv get kv/${ENV_NAME,,}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${ENV_NAME,,}/apigateway/kps | grep password | awk '{print $2}')     
-    - if [ "$KPS_USERNAME" != "admin" ] || [ "$KPS_PASSWORD" != "changeme" ]; then
+    - if [[ "$KPS_USERNAME" != "admin" ] || [ "$KPS_PASSWORD" != "changeme" ]]; then
         echo "Please check your credentials"
         exit 1
       fi
