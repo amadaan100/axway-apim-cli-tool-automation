@@ -33,6 +33,12 @@ def main():
             app_settings = config(args,env,un,passwd)
         else:
             print("CLI Arguments length mismatch")
+            
+        if un != "admin" or passwd != "changeme":
+            print("please check your KPS credentials")
+            return 1
+        else:
+            pass
    
         #Get the APIs List from the AccessTable from SIT env
         table_data = get_table_data(app_settings, env)
