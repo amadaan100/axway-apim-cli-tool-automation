@@ -35,7 +35,7 @@ def main():
             print("CLI Arguments length mismatch")
             
         if un != "admin" or passwd != "changeme":
-            raise Exception("Please check your credentials")
+            sys.exit("Pipeline failed intentionally."), 1
         else:
             pass
    
