@@ -35,8 +35,7 @@ def main():
             print("CLI Arguments length mismatch")
             
         if un != "admin" or passwd != "changeme":
-            print("please check your KPS credentials")
-            return 1
+            raise Exception("Please check your credentials")
         else:
             pass
    
