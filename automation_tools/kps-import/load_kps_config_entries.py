@@ -35,7 +35,7 @@ def main():
             print("CLI Arguments length mismatch")
             
         if un != "admin" or passwd != "changeme":
-            raise Exception("Please check your credentials")
+            sys.exit("Please check your credentials"), 1
         else:
             pass
    
@@ -198,12 +198,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                     payload=json.dumps(entry)
                     username=config_settings['username'].rstrip()
                     password=config_settings['password'].rstrip()
-                    print(username,password)
-                    print(post_anm_kps_url)
                     #Rest API call to update kps table
-
                     response = requests.request("POST", post_anm_kps_url, auth=(username,password), json=entry,verify=False)
-                    print(response)
                     entry_count += 1
                     # print(update_response.status_code)
                     if response.status_code not in [201,204,200]:
@@ -228,8 +224,6 @@ def fetch_instance(anm_topology_url, config_settings,group):
         username_1=username.rstrip()
         password_1=password.rstrip()
         response = requests.get(anm_topology_url, auth=(username_1, password_1), verify=False)
-        print(anm_topology_url)
-        print(response.status_code)
         data=response.json()
         if response.status_code == 200:
             jsonpath_expression = parse('$.result.groups')
