@@ -19,6 +19,7 @@ variables:
   ENV_NAME:
     value: "DEV01"
     options:
+      - "AXWAY_DEV"
       - "DEV01"
       - "DEV02"
       - "INT01"
