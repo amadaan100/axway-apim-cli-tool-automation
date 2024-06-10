@@ -95,7 +95,7 @@ default:
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
-    - sh ../../sgn-apim-import.sh
+    - sh ../../apim-import.sh
 
     - sleep 36000
     - bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
