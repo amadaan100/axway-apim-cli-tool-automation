@@ -78,7 +78,7 @@ default:
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
     - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_EPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
 
-.automation_apim_scripts_template:
+.automation_apim_scripts_dri_template:
   stage: deploy
   environment: ${OCP_NAMESPACE}
   script:
@@ -88,7 +88,7 @@ default:
     - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-schengen -adminName cgiadmin --adminPass changeme"
     - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-interpol -adminName cgiadmin --adminPass changeme"
     - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-europol -adminName cgiadmin --adminPass changeme"
-    
+
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')    
@@ -152,6 +152,79 @@ default:
     - export SYSTEM_APP_EPL_API_KEY=$(cat output.json | jq -r ".id")
     - vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_europol apikey_SystemApp=${SYSTEM_APP_EPL_API_KEY}
 
+.automation_apim_scripts_ssg_template:
+  stage: deploy
+  environment: ${OCP_NAMESPACE}
+  script:
+    - oc login --token=eyJhbGciOiJSUzI1NiIsImtpZCI6IlBQRWdlMmdZbWpubDA3NXJDXzlTZm1qRWx1cDdIVEtxbDU3TV9vVXh4aGMifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJheHdheS1kZXYiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlY3JldC5uYW1lIjoiYXh3YXktbm9ucmVncmVzc2lvbi10ZXN0LXRva2VuLWQ4bDd0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImF4d2F5LW5vbnJlZ3Jlc3Npb24tdGVzdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6Ijk4OGRhMDJkLWZhNjktNDEwNC04ZTViLWM2NWRhMmQ2MjBlZiIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpheHdheS1kZXY6YXh3YXktbm9ucmVncmVzc2lvbi10ZXN0In0.dDNtSrbGvHwsErRcuPi6rDczqqVwvMr0R97pBFtZ3y-Nm1kMy8wpMeGP4aqzcId-dd-NcCUaswsAkYXkyWMVhu7CZmQ0c5YzdrHFsH1mNDsyaZiCPzw86pMEe0puAaqOB-XblFpyCau99uQc8BIkZoDnLDri4euWHkjB7DD4pEBg-Dv8rkvMP5GEK0_NCKU5qiMXz8TRE0DroUuDK2B1MAwuTdYMja6DzoRkGJYB-KPy_uqX-dGlVQd6_y7NYWhEdK5c5M1-FYCxg93LfgundNMHI8Wr9aLUQDWHnl4fkpcmcKknFUQDDhNq_I5Gq7U88Jh15UYxnv9Wf-xg_ultuIG8GyfERvAZW3UNR-7sulmoM8vM075GdLuevi8du1zoAZB_PBtTm1hIpWEtqPS72OtZwQVPfCxROKvgqulCkz_nKY_Sjd6Ov_zM-37J-Y3DNiKrUvB9Y1oW2sNt1t_bfJrLJifvJlGUVDJYdO0qrMJ56euQnhZgI2cXwxu24lDFXM1euPYUqE5n6v4zET-Bi5LG_Ye4M-AIsz38U9xHwwyLtNjKMJRXqGAUOq_LFSUllZr55_Rf7kETXK9gnjzVIGdFrUBCJ_Mw66z-Kf7uU8uQ18ToCJ3yMT8LOqLrziBLudA2ep7GXR3wcPj3rWPde_2CsYzW3bUBzpEO76pzDzE --server=https://api.ocp4.ipolicedev.int:6443
+    - oc project ${OCP_NAMESPACE} 
+    - export ANM_POD_ID=$(oc get pods | grep anm | awk '{print $1}')
+    - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-schengen -adminName cgiadmin --adminPass changeme"
+    - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-interpol -adminName cgiadmin --adminPass changeme"
+    - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-europol -adminName cgiadmin --adminPass changeme"
+
+    - export APIM_PASS_SCHENGEN=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
+    - export APIM_PASS_INTERPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
+    - export APIM_PASS_EUROPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')    
+    - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    - echo $AXWAY_APIM_CLI_HOME
+    - cd automation_tools/apim-cli-1.13.7/scripts
+    - sh ../../sgn-apim-ssg-import.sh
+    - sleep 36000
+    - bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
+    - bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443  -force
+    - bash +x apim.sh app delete -n SystemApp -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443  -force
+    - bash +x apim.sh api delete -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -force
+    - bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
+    - bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_AxwayAdmin.json
+    - bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_CaMS.json
+    - bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_NicheRMS.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolAlert.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolInfoex.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/interpol/specs/ClearCache.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/interpol/specs/NicheHealthCheck.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolPersonAlert.json
+    - bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_NicheRMS.json
+    - export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
+    - 'curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
+    - export NICHE_APP_IPL_API_KEY=$(cat output.json | jq -r ".id") 
+    - vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_interpol apikey_NicheApp=${NICHE_APP_IPL_API_KEY}
+    - bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
+    - export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
+    - 'curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
+    - export SYSTEM_APP_IPL_API_KEY=$(cat output.json | jq -r ".id") 
+    - vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_interpol apikey_SystemApp=${SYSTEM_APP_IPL_API_KEY}
+
+    - bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
+    - bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
+    - bash +x apim.sh app delete -n SystemApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
+    - bash +x apim.sh app delete -n AAIMWebApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
+    - bash +x apim.sh api delete -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n AxwayAdmin -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443  -force
+    - bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
+    - bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
+    - bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_AxwayAdmin.json
+    - bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_CaMS.json
+    - bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_NicheRMS.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_EuropolInfoEx.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/europol/specs/ClearCache.json
+    - bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/europol/specs/NicheHealthCheck.json
+    - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_NicheRMS.json
+    - export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
+    - echo $NICHE_APP_ID
+    - echo "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys"
+    - 'curl -k -v -X POST --location "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
+    - export NICHE_APP_EPL_API_KEY=$(cat output.json | jq -r ".id")
+    - vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_europol apikey_NicheApp=${NICHE_APP_EPL_API_KEY}
+    - bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
+    - export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
+    - 'curl -k -v -X POST --location "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json'
+    - export SYSTEM_APP_EPL_API_KEY=$(cat output.json | jq -r ".id")
+    - vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_europol apikey_SystemApp=${SYSTEM_APP_EPL_API_KEY}
+
 import_kps:
   stage: deploy
   when: manual
@@ -159,11 +232,11 @@ import_kps:
   extends: .automation_kps_scripts_template
   # Automated job launch if branch is default branch
 
-import_apimconfig:
+import_apimconfig_ssg:
   stage: deploy
   when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.0
-  extends: .automation_apim_scripts_template
+  extends: .automation_apim_scripts_ssg_template
   
   # Automated job launch if branch is default branch
   rules:
@@ -183,6 +256,15 @@ import_apimconfig:
         APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
+
+import_apimconfig_dri:
+  stage: deploy
+  when: manual
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.0
+  extends: .automation_apim_scripts_dri_template
+  
+  # Automated job launch if branch is default branch
+  rules:
     - if: $OCP_NAMESPACE == "apigateway-dev03"
       variables:
         APIM_SGN_HOST: apimgr-schengen.apigateway-dev03.apps.ocp4.ipolicedev.int
@@ -216,14 +298,3 @@ import_apimconfig:
         APIM_SGN_HOST: apimgr-schengen.apigateway-prd.apps.iplprod.pol.be
         APIM_IPL_HOST: apimgr-interpol.apigateway-prd.apps.iplprod.pol.be
         APIM_EPL_HOST: apimgr-europol.apigateway-prd.apps.iplprod.pol.be
-
-reset_apimpass:
-  stage: deploy
-  when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.1
-  script:
-    - oc login --token=eyJhbGciOiJSUzI1NiIsImtpZCI6IlBQRWdlMmdZbWpubDA3NXJDXzlTZm1qRWx1cDdIVEtxbDU3TV9vVXh4aGMifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJheHdheS1kZXYiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlY3JldC5uYW1lIjoiYXh3YXktbm9ucmVncmVzc2lvbi10ZXN0LXRva2VuLWQ4bDd0Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImF4d2F5LW5vbnJlZ3Jlc3Npb24tdGVzdCIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VydmljZS1hY2NvdW50LnVpZCI6Ijk4OGRhMDJkLWZhNjktNDEwNC04ZTViLWM2NWRhMmQ2MjBlZiIsInN1YiI6InN5c3RlbTpzZXJ2aWNlYWNjb3VudDpheHdheS1kZXY6YXh3YXktbm9ucmVncmVzc2lvbi10ZXN0In0.dDNtSrbGvHwsErRcuPi6rDczqqVwvMr0R97pBFtZ3y-Nm1kMy8wpMeGP4aqzcId-dd-NcCUaswsAkYXkyWMVhu7CZmQ0c5YzdrHFsH1mNDsyaZiCPzw86pMEe0puAaqOB-XblFpyCau99uQc8BIkZoDnLDri4euWHkjB7DD4pEBg-Dv8rkvMP5GEK0_NCKU5qiMXz8TRE0DroUuDK2B1MAwuTdYMja6DzoRkGJYB-KPy_uqX-dGlVQd6_y7NYWhEdK5c5M1-FYCxg93LfgundNMHI8Wr9aLUQDWHnl4fkpcmcKknFUQDDhNq_I5Gq7U88Jh15UYxnv9Wf-xg_ultuIG8GyfERvAZW3UNR-7sulmoM8vM075GdLuevi8du1zoAZB_PBtTm1hIpWEtqPS72OtZwQVPfCxROKvgqulCkz_nKY_Sjd6Ov_zM-37J-Y3DNiKrUvB9Y1oW2sNt1t_bfJrLJifvJlGUVDJYdO0qrMJ56euQnhZgI2cXwxu24lDFXM1euPYUqE5n6v4zET-Bi5LG_Ye4M-AIsz38U9xHwwyLtNjKMJRXqGAUOq_LFSUllZr55_Rf7kETXK9gnjzVIGdFrUBCJ_Mw66z-Kf7uU8uQ18ToCJ3yMT8LOqLrziBLudA2ep7GXR3wcPj3rWPde_2CsYzW3bUBzpEO76pzDzE --server=https://api.ocp4.ipolicedev.int:6443
-    - oc project ${OCP_NAMESPACE} 
-    - export ANM_POD_ID=$(oc get pods | grep anm | awk '{print $1}')
-    - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --help"
-    
