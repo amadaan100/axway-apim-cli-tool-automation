@@ -4,6 +4,13 @@
 	"organization": "CaMS",
 	"description":"Niche Consumer Application for CaMS Interface",
 	"enabled": true,
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "005f0f72-0417-4b68-8257-cbca65615cbe",
+		"corsOrigins": ["*"],
+		"apiKey": "a985dd54-d283-470e-b4f0-3814844d2f07"
+	}],
 	"appQuota": {
 		"restrictions": [{
 			"api": "*",

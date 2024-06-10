@@ -7,9 +7,9 @@
 	"credentials": [{
 		"credentialType": "apikeys",
 		"enabled": true,
-		"secret": "3eed6ce6-efe1-4efe-afef-cc55e58cc770",
+		"secret": "a212a9cd-4d3c-418e-b989-61f52ce9715c",
 		"corsOrigins": ["*"],
-		"apiKey": "43f9ad42-daa2-431a-8e01-3cdd8cb21b2c"
+		"apiKey": "28f935b0-8dd1-4188-b0b2-37fc84d62d65"
 	}],
 	"appQuota": {
 		"restrictions": [{
