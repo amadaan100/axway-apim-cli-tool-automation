@@ -236,7 +236,7 @@ import_kps:
 import_apimconfig_ssg:
   stage: deploy
   when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.0
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.1
   extends: .automation_apim_scripts_ssg_template
   
   # Automated job launch if branch is default branch
@@ -261,7 +261,7 @@ import_apimconfig_ssg:
 import_apimconfig_dri:
   stage: deploy
   when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.0
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.1
   extends: .automation_apim_scripts_dri_template
   
   # Automated job launch if branch is default branch
