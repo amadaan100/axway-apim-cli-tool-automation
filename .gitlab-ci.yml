@@ -19,7 +19,6 @@ variables:
   ENV_NAME:
     value: "DEV01"
     options:
-      - "AXWAY-DEV"
       - "DEV01"
       - "DEV02"
       - "INT01"
@@ -33,13 +32,13 @@ variables:
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
   APIM_USERNAME_SCHENGEN:
-    value: apiadmin  
+    value: cgiadmin  
     description: username
   APIM_USERNAME_INTERPOL:
-    value: apiadmin  
+    value: cgiadmin  
     description: username
   APIM_USERNAME_EUROPOL:
-    value: apiadmin  
+    value: cgiadmin  
     description: username  
   
 stages:
