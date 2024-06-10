@@ -1,7 +1,11 @@
 #!/bin/bash
-bash +x apim.sh --help
-sleep 36000
 bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/settings/apimanager-sgn-config.json
+ApiKey1=$(vault kv get --field=apikey_NicheApp kv/dev01/apigateway/apimanager_europol | grep -vE '^[0-9a-f]{
+8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey2=$(vault kv get --field=apikey_SystemApp kv/dev01/apigateway/apimanager_europol | grep -vE '^[0-9a-f]{
+8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+if [ -z "$ApiKey1" ] || [ -z "$ApiKey2" ]; then
+
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
 bash +x apim.sh api delete -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -force
 bash +x apim.sh app delete -n SystemApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
@@ -31,3 +35,5 @@ export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM
 curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
 export AAIM_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
 vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
+
+fi
