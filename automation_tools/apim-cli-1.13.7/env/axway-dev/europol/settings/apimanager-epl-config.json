@@ -16,7 +16,7 @@
     "autoApproveApplications" : true,
     "delegateUserAdministration" : true,
     "delegateApplicationAdministration" : true,
-    "apiDefaultVirtualHost" : "apitraffic-europol.apigateway-dev.apps.ocp4.ipolicedev.int:443",
+    "apiDefaultVirtualHost" : "apitraffic-europol.axway-dev.apps.ocp4.ipolicedev.int:443",
     "globalPoliciesEnabled" : true,
     "globalRequestPolicy" : "EUROPOL_RequestPolicy",
     "globalResponsePolicy" : "EUROPOL_ResponsePolicy",
