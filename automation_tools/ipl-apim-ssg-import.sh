@@ -27,6 +27,7 @@ bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h 
 # Re-import APIs
 bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolAlert.json
 bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolInfoex.json
+bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolPersonAlert.json
 bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/interpol/specs/ClearCache.json
 bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/interpol/specs/NicheHealthCheck.json
 
