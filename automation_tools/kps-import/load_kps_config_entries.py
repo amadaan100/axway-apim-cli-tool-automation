@@ -150,6 +150,15 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["apigateway-test"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                get_anm_kps_url = post_anm_kps_url
+        # nrms04
+        elif env == "nrms04":
+            #Get the instance name from topology
+            topology_url = config_settings["env"]["nrms04"]["anm_topology_url"]
+            instance_id = fetch_instance(topology_url,config_settings,group)
+            if instance_id:
+                post_anm_kps_url = config_settings["env"]["nrms04"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                get_anm_kps_url = post_anm_kps_url
         else:
             print("No environment has been choosen for KPS update.")
         # Get the KPS Data and update it if it doesn't exist
@@ -158,6 +167,7 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
         password = config_settings['password'].rstrip()
         response_get = requests.request("GET", get_anm_kps_url, auth=(username,password),verify=False)
         data=response_get.json()
+        
         #print the instance ID
         if(len(data)==0):
             print("data doesn't exist")

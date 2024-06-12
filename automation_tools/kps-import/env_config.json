@@ -20,6 +20,10 @@
 		"apigateway-tst": {
 			"anm_kps_baseurl": "https://anm.apigateway-tst.apps.iplnonprod.pol.be/",
 			"anm_topology_url": "https://anm.apigateway-tst.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"
+		},
+		"nrms04": {
+			"anm_kps_baseurl": "https://ipl1dev01axgw01.ipolicedev.int:8090/",
+			"anm_topology_url": "https://ipl1dev01axgw01.ipolicedev.int:8090/api/topology?serviceType=gateway"
 		}
 	}
 }
