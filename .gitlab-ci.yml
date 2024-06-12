@@ -110,7 +110,6 @@ default:
     - echo $ANM_POD_ID
     - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-schengen --adminName cgiadmin --adminPass changeme"
     - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-interpol --adminName cgiadmin --adminPass changeme"
-    - oc exec $ANM_POD_ID -- bash -c "/opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username admin --password changeme -g apigw-europol --adminName cgiadmin --adminPass changeme"
 
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${ENV_NAME,,}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
