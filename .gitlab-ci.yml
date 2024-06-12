@@ -119,7 +119,7 @@ default:
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
     - sh ../../sgn-apim-ipl-import.sh
-    - sh ../../sgn-apim-epl-import.sh
+   
 
 import_kps:
   stage: deploy
