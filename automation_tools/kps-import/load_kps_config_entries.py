@@ -165,7 +165,7 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
         # Rest API call to fetch the KPS data
         username = config_settings['username'].rstrip()
         password = config_settings['password'].rstrip()
-        print(username,password)
+        print(get_anm_kps_url)
         response_get = requests.request("GET", get_anm_kps_url, auth=(username,password),verify=False)
         data=response_get.json()
         
