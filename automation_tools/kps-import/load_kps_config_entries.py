@@ -118,7 +118,9 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["axway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
+                print(post_anm_kps_url)
                 get_anm_kps_url = post_anm_kps_url
+                print(get_anm_kps_url)
         # dev01 ssg
         elif env == "apigateway-dev01":
               #Get the instance name from topology
