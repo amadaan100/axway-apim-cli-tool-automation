@@ -9,7 +9,7 @@
 		"enabled": true,
 		"secret": "0239f7e8-2c97-492d-ae9d-0637a47d6dcc",
 		"corsOrigins": ["*"],
-		"apiKey": "ed8e3dea-7de8-4511-8c41-b560982f2baa"
+		"apiKey": "28f935b0-8dd1-4188-b0b2-37fc84d62d65"
 	}],
 	"appQuota": {
 		"restrictions": [{
