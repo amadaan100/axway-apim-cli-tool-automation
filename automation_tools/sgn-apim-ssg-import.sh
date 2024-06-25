@@ -31,12 +31,28 @@
 
   # Import NicheRMS application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_NicheRMS.json
+  
+  
+  export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
+  curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
+  export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
+
+  # Store API key for NicheRMS application in Schengen environment in Vault
+  vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
 
   # Import SystemApp application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_SystemApp.json
 
   # Import AAIMWebApp application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_AAIMWebApp.json
+  
+  # Generate API key for AAIMWebApp application in Schengen environment
+  export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n AAIMWebApp | grep AAIMWebApp | awk '{print $2}')
+  curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
+  export AAIM_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
+
+  # Store API key for AAIMWebApp application in Schengen environment in Vault
+  vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
 
   # Import TestingApp application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_TestingApp.json
