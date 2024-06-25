@@ -34,7 +34,9 @@
   
   export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
 
-  'curl -k -v --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=" ' > output.json
+  url="https://${APIM_SGN_HOST}/api/portal/v1.4/applications/${NICHE_APP_ID}/apikeys"
+  encoded_url=$(echo $url | jq -Rsr @uri)
+  curl -k -v -X GET --location "$encoded_url" --header "Content-Type: application/json" --header "Authorization: Basic    YXBpYWRtaW46Y2hhbmdlbWU=" > output.json
 
   export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
   
