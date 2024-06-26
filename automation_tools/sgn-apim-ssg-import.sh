@@ -36,7 +36,7 @@
 
   
 
-  NICHE_APP_ID=$(echo $NICHE_APP_ID | sed 's/\s*$//' | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+  NICHE_APP_ID=$(echo $NICHE_APP_ID | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
   echo "NICHE_APP_ID: $NICHE_APP_ID"
 
