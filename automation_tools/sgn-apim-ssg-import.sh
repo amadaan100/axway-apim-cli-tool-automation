@@ -42,7 +42,7 @@
   
   response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
   
-  export NICHE_APP_SGN_API_KEY=$($response | jq -r ".id")
+  export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r ".id")
   
   echo $NICHE_APP_SGN_API_KEY
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
