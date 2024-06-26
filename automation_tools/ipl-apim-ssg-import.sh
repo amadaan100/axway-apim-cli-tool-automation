@@ -44,9 +44,9 @@ response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/
 echo "response: $response"
   
 export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
+
+vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
   
-
-
 # Re-import SystemApp application
 bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
 
