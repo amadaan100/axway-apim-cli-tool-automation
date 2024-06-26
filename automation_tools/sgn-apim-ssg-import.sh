@@ -34,19 +34,18 @@
   
   export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
 
-  
-
   NICHE_APP_ID=$(echo $NICHE_APP_ID |awk '{print $3}')
-
+  
   echo "NICHE_APP_ID: $NICHE_APP_ID"
   
   response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
-
+  
   echo "response: $response"
   
   export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
   
   echo $NICHE_APP_SGN_API_KEY
+  
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
 
   # Import SystemApp application to Schengen environment
