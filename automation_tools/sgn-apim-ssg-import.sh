@@ -36,11 +36,12 @@
 
   
 
-  NICHE_APP_ID=$(echo $NICHE_APP_ID | sed 's/\s*$//')
+  NICHE_APP_ID=$(echo $NICHE_APP_ID | sed 's/\s*$//' | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
   echo "NICHE_APP_ID: $NICHE_APP_ID"
 
   echo "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys"
+  
   
 
   'curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU="' > output.json
