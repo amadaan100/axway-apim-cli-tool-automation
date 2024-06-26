@@ -41,6 +41,8 @@
   echo "NICHE_APP_ID: $NICHE_APP_ID"
   
   response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
+
+  echo "response: $response"
   
   export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r ".id")
   
