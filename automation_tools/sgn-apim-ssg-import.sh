@@ -39,14 +39,10 @@
   NICHE_APP_ID=$(echo $NICHE_APP_ID |awk '{print $3}')
 
   echo "NICHE_APP_ID: $NICHE_APP_ID"
-
-  echo "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys"
   
+  response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
   
-
-  'curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=" | tee output.json'
-  
-  export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
+  export NICHE_APP_SGN_API_KEY=$($response | jq -r ".id")
   
   echo $NICHE_APP_SGN_API_KEY
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
