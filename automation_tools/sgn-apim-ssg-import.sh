@@ -44,7 +44,7 @@
 
   echo "response: $response"
   
-  export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r "$.*.id")
+  export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r "$.[0].id")
   
   echo $NICHE_APP_SGN_API_KEY
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
