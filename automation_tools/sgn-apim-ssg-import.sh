@@ -36,8 +36,7 @@
   url="https://${APIM_SGN_HOST}/api/portal/v1.4/applications/${NICHE_APP_ID}/apikeys"
   trimmed_url=$(echo "$url" | tr -d '\n')
   echo "URL: $trimmed_url"
-  encoded_url=$(echo $url | jq -Rsr @uri)
-  curl -k -v -X GET --location "$encoded_url" --header "Content-Type: application/json" --header "Authorization: Basic    YXBpYWRtaW46Y2hhbmdlbWU=" > output.json
+  curl -k -v -X GET --location "$trimmed_url" --header "Content-Type: application/json" --header "Authorization: Basic    YXBpYWRtaW46Y2hhbmdlbWU=" > output.json
 
   export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
   
