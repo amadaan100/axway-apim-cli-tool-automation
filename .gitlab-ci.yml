@@ -117,7 +117,8 @@ default:
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
-  
+    - sh ../../ipl-apim-ssg-import.sh
+    - sh ../../epl-apim-ssg-import.sh
     
     
 
@@ -152,6 +153,11 @@ import_apimconfig_ssg:
         APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
+    - if: $OCP_NAMESPACE == "ipl-apigateway-ptr01"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
 
 import_apimconfig_dri:
   stage: deploy
