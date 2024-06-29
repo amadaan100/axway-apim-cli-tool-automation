@@ -89,8 +89,6 @@ default:
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
-    - sh ../../sgn-apim-dri-import.sh
-    - sh ../../ipl-apim-dri-import.sh
     - sh ../../epl-apim-dri-import.sh
 
 .automation_apim_scripts_ssg_template:
