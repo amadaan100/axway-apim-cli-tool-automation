@@ -40,8 +40,13 @@ if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
 
   # Generate API key for NicheRMS application in Schengen environment
   export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
+  
+  NICHE_APP_ID=$(echo $NICHE_APP_ID |awk '{print $3}')
+  
   curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
-  export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
+  
+  
+  export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".[0].id")
 
   # Store API key for NicheRMS application in Schengen environment in Vault
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
@@ -51,8 +56,10 @@ if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
 
   # Generate API key for SystemApp application in Schengen environment
   export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
-  curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
-  export SYSTEM_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
+  SYSTEM_APP_ID=$(echo $SYSTEM_APP_ID |awk '{print $3}')
+  
+  response=$(curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json)
+  export SYSTEM_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
 
   # Store API key for SystemApp application in Schengen environment in Vault
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_SystemApp=${SYSTEM_APP_SGN_API_KEY}
@@ -62,8 +69,9 @@ if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
 
   # Generate API key for AAIMWebApp application in Schengen environment
   export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n AAIMWebApp | grep AAIMWebApp | awk '{print $2}')
-  curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
-  export AAIM_APP_SGN_API_KEY=$(cat output.json | jq -r ".id")
+  AAIM_APP_ID=$(echo $AAIM_APP_ID |awk '{print $3}')
+  response=$(curl -k -v -X POST --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json)
+  export AAIM_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
 
   # Store API key for AAIMWebApp application in Schengen environment in Vault
   vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}

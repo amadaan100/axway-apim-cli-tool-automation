@@ -23,13 +23,15 @@ bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h 
 bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/interpol/specs/NicheHealthCheck.json
 bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_NicheRMS.json
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
-curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
-export NICHE_APP_IPL_API_KEY=$(cat output.json | jq -r ".id")
+NICHE_APP_ID=$(echo $NICHE_APP_ID |awk '{print $3}')
+response=$(curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json)
+export NICHE_APP_IPL_API_KEY=$(echo $response | jq -r ".[0].id")
 vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_interpol apikey_NicheApp=${NICHE_APP_IPL_API_KEY}
 bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
 export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
-curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json | tee output.json
-export SYSTEM_APP_IPL_API_KEY=$(cat output.json | jq -r ".id")
+SYSTEM_APP_ID=$(echo $SYSTEM_APP_ID |awk '{print $3}')
+response=$(curl -k -v -X POST --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic YXBpYWRtaW46Y2hhbmdlbWU=" --data @data.json)
+export SYSTEM_APP_IPL_API_KEY=$(echo $response | jq -r ".[0].id")
 vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_interpol apikey_SystemApp=${SYSTEM_APP_IPL_API_KEY}
 
 else
