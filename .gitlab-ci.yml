@@ -59,6 +59,11 @@ default:
   #  - ls /etc/pki/ca-trust/source/anchors/
   #  - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
+    - if [[ ${ENV_NAME} =~ 'DRI' ]] then
+         env=${ENV_NAME}
+      else
+         env=${ENV_NAME,,}
+      fi
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
     - update-ca-trust enable
