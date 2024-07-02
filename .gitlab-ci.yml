@@ -135,11 +135,11 @@ import_apimconfig_ssg:
   extends: .automation_apim_scripts_ssg_template
   
   # Automated job launch if branch is default branch
-  rules:
-    variables:
-      APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
-      APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
-      APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain    
+ 
+  variables:
+    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
+    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
+    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain    
 
 import_apimconfig_dri:
   stage: deploy
@@ -148,8 +148,7 @@ import_apimconfig_dri:
   extends: .automation_apim_scripts_dri_template
   
   # Automated job launch if branch is default branch
-  rules:
-    variables:
-      APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
-      APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
-      APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain  
+  variables:
+    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
+    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
+    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain  
