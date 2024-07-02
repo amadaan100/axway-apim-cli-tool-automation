@@ -23,7 +23,7 @@ variables:
       - "DEV01"
       - "DEV02"
       - "INT01"
-      - "DRI_DEV"
+      - "DRI"
       - "DRI_TST"
       - "DRI_ACC"
       - "DRI_PRD"
