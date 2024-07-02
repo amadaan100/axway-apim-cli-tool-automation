@@ -59,10 +59,10 @@ default:
   #  - ls /etc/pki/ca-trust/source/anchors/
   #  - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
-    - if [[ ${ENV_NAME} == 'DRI' ]] then
-         env=${ENV_NAME}
+    - if [[ ${ENV_NAME} == 'DRI' ]]; then
+         env=${ENV_NAME};
       else
-         env=${ENV_NAME,,}
+         env=${ENV_NAME,,};
       fi
     - echo ${env}
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
