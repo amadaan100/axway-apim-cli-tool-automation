@@ -62,7 +62,7 @@ default:
     - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TST' ]]; then
          export env=${ENV_NAME};
          export ocp_domain="apps.iplnonprod.pol.be";
-      elseif [[ ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD' ]]; then
+      elif [[ ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD' ]]; then
          export env=${ENV_NAME};
          export ocp_domain="apps.iplprod.pol.be";
       else
