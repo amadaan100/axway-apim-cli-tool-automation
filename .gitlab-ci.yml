@@ -23,7 +23,7 @@ variables:
       - "DEV01"
       - "DEV02"
       - "INT01"
-      - "DRI"
+      - "DRI_DEV"
       - "DRI_TST"
       - "DRI_ACC"
       - "DRI_PRD"
@@ -59,11 +59,17 @@ default:
   #  - ls /etc/pki/ca-trust/source/anchors/
   #  - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
-    - if [[ ${ENV_NAME} == 'DRI' ]]; then
-         env=${ENV_NAME};
+    - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TST' ]]; then
+         export env=${ENV_NAME};
+         export ocp_domain="apps.iplnonprod.pol.be"
+      elseif [[ ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD' ]]; then
+         export env=${ENV_NAME,,};
+         export ocp_domain="apps.iplprod.pol.be"
       else
-         env=${ENV_NAME,,};
+         export env=${ENV_NAME};
+         export ocp_domain="$ocp_domain"
       fi
+
     - echo ${env}
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
@@ -130,27 +136,10 @@ import_apimconfig_ssg:
   
   # Automated job launch if branch is default branch
   rules:
-    - if: $OCP_NAMESPACE == "axway-dev"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.axway-dev.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.axway-dev.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.axway-dev.apps.ocp4.ipolicedev.int
-    
-    - if: $OCP_NAMESPACE == "apigateway-dev01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-dev01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.apigateway-dev01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.apigateway-dev01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "ipl-apigateway-dev02"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "ipl-apigateway-ptr01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
+    variables:
+      APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
+      APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
+      APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain    
 
 import_apimconfig_dri:
   stage: deploy
@@ -160,36 +149,7 @@ import_apimconfig_dri:
   
   # Automated job launch if branch is default branch
   rules:
-    - if: $OCP_NAMESPACE == "apigateway-dev03"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-dev03.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.apigateway-dev03.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.apigateway-dev03.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "apigateway-int01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.apigateway-int01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "apigateway-dev"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-dev.apps.iplnonprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-dev.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-dev.apps.iplnonprod.pol.be
-    
-    - if: $OCP_NAMESPACE == "apigateway-tst"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-tst.apps.iplnonprod.pol.be 
-        APIM_IPL_HOST: apimgr-interpol.apigateway-tst.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-tst.apps.iplnonprod.pol.be
-
-    - if: $OCP_NAMESPACE == "apigateway-acc"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-acc.apps.iplnonprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-acc.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-acc.apps.iplnonprod.pol.be
-
-    - if: $OCP_NAMESPACE == "apigateway-prd"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-prd.apps.iplprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-prd.apps.iplprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-prd.apps.iplprod.pol.be
+    variables:
+      APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
+      APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
+      APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain  
