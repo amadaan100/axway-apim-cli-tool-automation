@@ -4,9 +4,9 @@
 bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/settings/apimanager-sgn-config.json
 
 # Retrieve API keys for NicheApp and SystemApp from Vault
-ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
-ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
-ApiKey3=$(vault kv get --field=apikey_AAIMWebApp kv/${ENV_NAME,,}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey3=$(vault kv get --field=apikey_AAIMWebApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
 # Check if API keys are empty. If so, proceed with the following steps:
 if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
@@ -49,7 +49,7 @@ if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
   export NICHE_APP_SGN_API_KEY=$(cat output.json | jq -r ".[0].id")
 
   # Store API key for NicheRMS application in Schengen environment in Vault
-  vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
+  vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
 
   # Import SystemApp application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_SystemApp.json
@@ -62,7 +62,7 @@ if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
   export SYSTEM_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
 
   # Store API key for SystemApp application in Schengen environment in Vault
-  vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_SystemApp=${SYSTEM_APP_SGN_API_KEY}
+  vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_SystemApp=${SYSTEM_APP_SGN_API_KEY}
 
   # Import AAIMWebApp application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_AAIMWebApp.json
@@ -74,7 +74,7 @@ if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
   export AAIM_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
 
   # Store API key for AAIMWebApp application in Schengen environment in Vault
-  vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
+  vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
 
 else
   echo "API Keys already exist, hence bypassing the execution"

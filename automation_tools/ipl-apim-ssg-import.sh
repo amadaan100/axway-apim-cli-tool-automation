@@ -48,7 +48,7 @@ echo "response: $response"
 export NICHE_APP_IPL_API_KEY=$(echo $response | jq -r ".[0].id")
   
 echo $NICHE_APP_IPL_API_KEY
-vault kv patch kv/${ENV_NAME,,}/apigateway/apimanager_interpol apikey_NicheApp=${NICHE_APP_IPL_API_KEY}
+vault kv patch kv/${env}/apigateway/apimanager_interpol apikey_NicheApp=${NICHE_APP_IPL_API_KEY}
   
 # Re-import SystemApp application
 bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
