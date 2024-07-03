@@ -110,6 +110,7 @@ default:
   stage: deploy
   environment: ${OCP_NAMESPACE}
   script:
+    - echo apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')    
