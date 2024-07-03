@@ -109,6 +109,10 @@ default:
 .automation_apim_scripts_ssg_template:
   stage: deploy
   environment: ${OCP_NAMESPACE}
+  variables:
+    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
+    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.${ocp_domain}
+    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.${ocp_domain}  
   script:
     - echo apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
