@@ -70,7 +70,7 @@ default:
          export env=${ENV_NAME,,};
          export ocp_domain=apps.ocp4.ipolicedev.int;
       fi
-
+    - echo ${ocp_domain}
     - echo ${env}
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
@@ -138,9 +138,9 @@ import_apimconfig_ssg:
   # Automated job launch if branch is default branch
  
   variables:
-    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
-    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
-    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain    
+    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
+    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.${ocp_domain}
+    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.${ocp_domain}  
 
 import_apimconfig_dri:
   stage: deploy
@@ -150,6 +150,6 @@ import_apimconfig_dri:
   
   # Automated job launch if branch is default branch
   variables:
-    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.$ocp_domain
-    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.$ocp_domain
-    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.$ocp_domain  
+    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
+    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.${ocp_domain}
+    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.${ocp_domain}
