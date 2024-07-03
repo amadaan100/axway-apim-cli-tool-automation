@@ -14,7 +14,8 @@ variables:
       - "apigateway-dev"
       - "apigateway-tst"
       - "apigateway-acc"
-      - "apigateway-prd"      
+      - "apigateway-prd"
+      - "ipl-apigateway-ptr01"     
     description: "openshift target namespace"
   ENV_NAME:
     value: "DEV01"
