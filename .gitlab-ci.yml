@@ -109,6 +109,10 @@ default:
 .automation_apim_scripts_ssg_template:
   stage: deploy
   environment: ${OCP_NAMESPACE} 
+  variables:
+    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
+    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.${ocp_domain}
+    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.${ocp_domain} 
   script:
     - echo apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
@@ -133,11 +137,7 @@ import_kps:
 import_apimconfig_ssg:
   stage: deploy
   when: manual
-  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.1
-  variables:
-    APIM_SGN_HOST: apimgr-schengen.$OCP_NAMESPACE.${ocp_domain}
-    APIM_IPL_HOST: apimgr-interpol.$OCP_NAMESPACE.${ocp_domain}
-    APIM_EPL_HOST: apimgr-europol.$OCP_NAMESPACE.${ocp_domain}  
+  image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-config:1.0.1 
   extends: .automation_apim_scripts_ssg_template
   
   # Automated job launch if branch is default branch
