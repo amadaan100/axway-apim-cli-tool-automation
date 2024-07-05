@@ -1,9 +1,9 @@
 #!/bin/bash
 
-if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TST'  || ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD']]; then
-         export env=${ENV_NAME};
-      else
-         export env=${ENV_NAME,,};
+if [[ ${ENV_NAME} == 'DRI_DEV' ]] || [[ ${ENV_NAME} == 'DRI_TST' ]] || [[ ${ENV_NAME} == 'DRI_ACC' ]] || [[ ${ENV_NAME} == 'DRI_PRD' ]]; then
+    export env=${ENV_NAME};
+else
+    export env=${ENV_NAME,,};
 fi
 
 # Import settings to the API Manager
