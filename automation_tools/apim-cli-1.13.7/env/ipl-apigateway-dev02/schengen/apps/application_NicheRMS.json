@@ -1,0 +1,36 @@
+{
+	"name": "NicheApp",
+	"state": "approved",
+	"organization": "CaMS",
+	"description":"Niche Consumer Application for CaMS Interface",
+	"enabled": true,
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "13a62ccc-89f1-4a37-9468-7bc9547c3df8",
+		"corsOrigins": ["*"],
+		"apiKey": "a985dd54-d283-470e-b4f0-3814844d2f07"
+	}],
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "SchengenAlert"
+	}, {
+		"apiName": "SchengenForm"
+	}],
+	"permissions": []
+
+
+
+}

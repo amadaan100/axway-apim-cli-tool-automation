@@ -26,3 +26,23 @@ The pipeline configured on this branch is responsible for automating jobs as men
 ![step3](images/step3.png)
 
 
+
+# Password change through command line for APIAdminsitrators 
+
+It is possible to change the apiadmin account password on the APIManagers (Schengen,Interpol,Europol).
+To do so, you would first need to login on Openshift and generate a token.
+Once you have your login token, here are the commands you would need to run to reset the apiadmin user:
+
+```bash
+#Login
+oc login --token=MY_TOKEN --server=https://OCP_API_URL:6443
+# Change context if needed 
+oc project TARGET_NAMESPACE
+# RSH into ANM pod
+oc rsh $(oc get pods| grep anm | awk '{print $1}')
+# Reset password to 'changeme'
+# ANM_ADMIN_PASSWORD (password used to login on anm pod for admin user)
+# API_USER (can be apiadmin, cgiadmin ...)
+# TARGET_APIMANAGER (either apigw-schengen, apigw-interpol or apigw-europol)
+./opt/Axway/apigateway/posix/bin/setup-apimanager --resetPassword --username=admin --password=ANM_ADMIN_PASSWORD -g TARGET_APIMANAGER --adminName=API_USER --adminPass=changeme
+``` 
