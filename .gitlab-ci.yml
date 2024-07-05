@@ -112,8 +112,7 @@ default:
     - echo $AXWAY_APIM_CLI_HOME
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
-    - sh ../../ipl-apim-ssg-import.sh
-    - sh ../../epl-apim-ssg-import.sh
+  
    
    
  
