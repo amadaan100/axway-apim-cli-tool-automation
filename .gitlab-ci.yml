@@ -72,7 +72,6 @@ default:
       fi
     - echo ${ocp_domain}
     - echo ${env}
-	- sleep 3600
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
     - update-ca-trust enable
