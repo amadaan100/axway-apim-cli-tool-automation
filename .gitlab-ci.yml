@@ -75,9 +75,9 @@ default:
   environment: ${OCP_NAMESPACE}
   script:
     -if [[ ${ENV_NAME} == 'DRI_DEV' ]] || [[ ${ENV_NAME} == 'DRI_TST' ]] || [[ ${ENV_NAME} == 'DRI_ACC' ]] || [[ ${ENV_NAME} ==    'DRI_PRD' ]]; then
-      export env=${ENV_NAME};
+      export env=${ENV_NAME}
     else
-    export env=${ENV_NAME,,};
+    export env=${ENV_NAME,,}
      fi
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')    
