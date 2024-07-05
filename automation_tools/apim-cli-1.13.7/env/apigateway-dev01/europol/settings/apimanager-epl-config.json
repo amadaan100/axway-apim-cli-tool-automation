@@ -22,7 +22,7 @@
     "globalResponsePolicy" : "EUROPOL_ResponsePolicy",
     "faultHandlersEnabled" : true,
     "globalFaultHandlerPolicy" : "genericFaultHandler",
-    "advisoryBannerText" : "IPOLICEDEV SSG DEV01 Axway API Manager Environment",
+    "advisoryBannerText" : "IPOLICEDEV SSG DEV01 Axway EPL API Manager Environment",
     "apiRoutingKeyEnabled" : false,
     "apiRoutingKeyLocation" : null,
     "emailFrom" : "no-reply@axway.com",

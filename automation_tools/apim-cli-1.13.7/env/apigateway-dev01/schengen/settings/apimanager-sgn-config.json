@@ -22,7 +22,7 @@
     "globalResponsePolicy" : "SCHENGEN_ResponsePolicy",
     "faultHandlersEnabled" : true,
     "globalFaultHandlerPolicy" : "genericFaultHandler",
-    "advisoryBannerText" : "IPOLICEDEV DEV01 Axway API Manager Environment",
+    "advisoryBannerText" : "IPOLICEDEV DEV01 Axway SGN API Manager Environment",
     "apiRoutingKeyEnabled" : false,
     "apiRoutingKeyLocation" : null,
     "emailFrom" : "no-reply@axway.com",

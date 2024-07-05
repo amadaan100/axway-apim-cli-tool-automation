@@ -5,7 +5,7 @@
     "clientOrganizations": [
         "NicheRMS"
     ],
-    "vhost": "apitraffic-europol.apigateway-dev.apps.ocp4.ipolicedev.int",
+    "vhost": "apitraffic-europol.axway-dev.apps.ocp4.ipolicedev.int",
     "state": "published",
     "corsProfiles": [
         {
@@ -81,6 +81,6 @@
 	],
     "tags": {},
     "apiSpecification": {
-        "resource": "https://apitraffic-europol.apigateway-dev.apps.ocp4.ipolicedev.int/cams/ws/europolinfoex?wsdl"
+        "resource": "https://apitraffic-europol.axway-dev.apps.ocp4.ipolicedev.int/cams/ws/europolinfoex?wsdl"
     }
 }

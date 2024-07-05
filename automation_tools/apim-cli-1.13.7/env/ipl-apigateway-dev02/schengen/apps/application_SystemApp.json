@@ -4,6 +4,13 @@
 	"organization": "AxwayAdmin",
 	"description":"Admin Application to consume system APIs ",
 	"enabled": true,
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "a6047a1b-69db-4297-a1c2-9e982d39195e",
+		"corsOrigins": ["*"],
+		"apiKey": "5c6c35b2-4293-45c8-856b-15b147156a34"
+	}],
 	"appQuota": {
 		"restrictions": [{
 			"api": "*",
