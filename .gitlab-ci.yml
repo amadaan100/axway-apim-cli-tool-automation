@@ -124,7 +124,7 @@ import_kps:
   stage: deploy
   when: manual
   image: nexus3-docker-repository.k3s.ipolicedev.int/executors/ubi8-apigateway-kps:1.0.1
-  extends: .automation_kps_scripts_template
+  extends: .automation_kps_scripts_ssg_template
   # Automated job launch if branch is default branch
  
 import_apimconfig_ssg:
