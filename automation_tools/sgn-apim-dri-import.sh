@@ -1,7 +1,6 @@
 #!/bin/bash 
 
-# Import API Manager settings for Schengen environment
-bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/settings/apimanager-sgn-config.json
+
 
 # Retrieve API keys for NicheApp and SystemApp from Vault
 ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
@@ -10,7 +9,10 @@ ApiKey3=$(vault kv get --field=apikey_AAIMWebApp kv/${env}/apigateway/apimanager
 
 # Check if API keys are empty. If so, proceed with the following steps:
 if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
+ 
 
+  # Import API Manager settings for Schengen environment
+bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/settings/apimanager-sgn-config.json
   # Delete NicheApp, SystemApp and AAIMWebApp applications from Schengen environment
   bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
   bash +x apim.sh app delete -n SystemApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443  -force
