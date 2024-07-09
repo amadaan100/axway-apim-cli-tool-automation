@@ -1,4 +1,5 @@
 #!/bin/bash
+  
 bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
 ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_interpol | grep -vE '^[0-9a-f]{
 8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')

@@ -1,5 +1,6 @@
 #!/bin/bash
-
+   
+    
   # Import API Manager settings for Schengen environment
   bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/settings/apimanager-sgn-config.json
 

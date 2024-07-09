@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#!/bin/bash 
   # Import API Manager settings
   bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
 
