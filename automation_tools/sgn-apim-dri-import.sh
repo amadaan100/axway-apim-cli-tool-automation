@@ -3,9 +3,9 @@
 
 
 # Retrieve API keys for NicheApp and SystemApp from Vault
-ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
-ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
-ApiKey3=$(vault kv get --field=apikey_AAIMWebApp kv/${env}/apigateway/apimanager_schengen | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_schengen | grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${env}/apigateway/apimanager_schengen | grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey3=$(vault kv get --field=apikey_AAIMWebApp kv/${env}/apigateway/apimanager_schengen | grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
 # Check if API keys are empty. If so, proceed with the following steps:
 if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then

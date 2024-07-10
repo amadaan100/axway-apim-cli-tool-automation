@@ -3,8 +3,8 @@
 
 
 # Get API keys from Vault
-ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_europol | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
-ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${env}/apigateway/apimanager_europol | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_europol | grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
+ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${env}/apigateway/apimanager_europol | grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
 
 # Check if API keys are empty
 if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ]; then
