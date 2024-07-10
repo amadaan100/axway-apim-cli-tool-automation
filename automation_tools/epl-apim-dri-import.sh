@@ -1,7 +1,6 @@
 #!/bin/bash 
 
-# Import API Manager settings
-bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
+
 
 # Get API keys from Vault
 ApiKey1=$(vault kv get --field=apikey_NicheApp kv/${env}/apigateway/apimanager_europol | grep -vE '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')
@@ -10,6 +9,8 @@ ApiKey2=$(vault kv get --field=apikey_SystemApp kv/${env}/apigateway/apimanager_
 # Check if API keys are empty
 if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ]; then
 
+  # Import API Manager settings
+bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
   # Delete existing applications and APIs
   bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
   bash +x apim.sh app delete -n SystemApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
