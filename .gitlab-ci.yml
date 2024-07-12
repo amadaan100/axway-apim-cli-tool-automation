@@ -112,6 +112,7 @@ default:
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')    
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - echo $AXWAY_APIM_CLI_HOME
+    - echo $APIM_PASS_SCHENGEN
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
   
