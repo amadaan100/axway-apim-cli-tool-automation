@@ -1,0 +1,27 @@
+{
+	"name": "AAIMWebApp",
+	"state": "approved",
+	"organization": "NicheRMS",
+	"description":"AAIM Token WebApp",
+	"enabled": true,
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "AAIMToken"
+	}],
+	"permissions": []
+
+
+
+}
