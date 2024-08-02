@@ -10,12 +10,13 @@ variables:
       - "apigateway-dev01"
       - "ipl-apigateway-dev02"
       - "apigateway-dev03"
-      - "apigateway-int01"
+      - "apigateway-int01"   
       - "apigateway-dev"
       - "apigateway-tst"
       - "apigateway-acc"
       - "apigateway-prd"
-      - "ipl-apigateway-ptr01"    
+      - "ipl-apigateway-ptr01"   
+      - "ipl-apigateway-int01"    
     description: "openshift target namespace"
   ENV_NAME:
     value: "DEV01"
@@ -25,6 +26,7 @@ variables:
       - "DEV02"
       - "PTR01"
       - "INT01"
+      - "PTR01"
       - "DRI_DEV"
       - "DRI_TST"
       - "DRI_ACC"
@@ -156,6 +158,11 @@ import_apimconfig_ssg:
         APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
+    - if: $OCP_NAMESPACE == "ipl-apigateway-int01"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
  
 import_apimconfig_dri:
   stage: deploy
