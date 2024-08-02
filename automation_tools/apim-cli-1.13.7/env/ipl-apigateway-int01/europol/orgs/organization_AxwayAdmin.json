@@ -1,0 +1,6 @@
+{
+  "name": "AxwayAdmin",
+  "description": "Axway administrative operations",
+  "enabled": true,
+  "development": true  
+}

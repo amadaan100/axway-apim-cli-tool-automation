@@ -1,0 +1,103 @@
+openapi: 3.0.3
+info:
+  title: Swagger AAIM Token Manaement - OpenAPI 3.0
+  description: |-
+    Swagger for AAIM Token management exposed by API Gateway
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: aaim
+paths:
+  /aaim/token:
+    get:
+      tags:
+        - aaim
+      summary: Get AAIM Token
+      description: Return the current token stored in API Gateway
+      operationId: getAAIMToken
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GetAAIMTokenResponse'          
+        '404':
+          description: No token stored in API Gateway
+      security:
+        - api_key: []
+    put:
+      tags:
+        - aaim
+      summary: Update the AAIM Token
+      operationId: setAAIMToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetAAIMTokenRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SetAAIMTokenResponse'          
+        '400':
+          description: Invalid Token supplied
+      security:
+        - api_key: []        
+components:
+  schemas:
+    GetAAIMTokenResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: string
+              example: OK  
+            code:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: The result is given from cache.            
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+    SetAAIMTokenRequest:
+      type: object
+      properties:
+        aaim:
+          type: object
+          properties:
+            token:
+              type: string    
+    SetAAIMTokenResponse:
+      type: object
+      properties:
+        response:
+          type: object
+          properties:
+            status:
+              type: string
+              example: OK             
+            code:
+              type: integer
+              example: 200
+            message:
+              type: string
+              example: The token is stroed in cache.           
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
