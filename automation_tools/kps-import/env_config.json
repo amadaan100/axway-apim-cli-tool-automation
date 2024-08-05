@@ -33,6 +33,10 @@
 		"ipl-apigateway-ptr01": {
 			"anm_kps_baseurl": "https://anm.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int/",
 			"anm_topology_url": "https://anm.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway"
+		},
+		"ipl-apigateway-int01": {
+			"anm_kps_baseurl": "https://anm.ipl-apigateway-int01.apps.ocp4.ipolicedev.int/",
+			"anm_topology_url": "https://anm.ipl-apigateway-int01.apps.ocp4.ipolicedev.int/api/topology?serviceType=gateway"
 		}
 	}
 }
