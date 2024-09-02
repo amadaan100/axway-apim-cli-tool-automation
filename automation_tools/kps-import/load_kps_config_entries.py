@@ -119,6 +119,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["axway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["axway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"  
         # dev01 ssg
         elif env == "apigateway-dev01":
               #Get the instance name from topology
@@ -127,6 +129,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["apigateway-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["apigateway-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
         # dev02 ssg
         elif env == "ipl-apigateway-dev02":
               #Get the instance name from topology
@@ -134,7 +138,9 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             instance_id = fetch_instance(topology_url,config_settings,group)
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["ipl-apigateway-dev02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
-                get_anm_kps_url = post_anm_kps_url       
+                get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["ipl-apigateway-dev02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"                               
         # dri dev
         elif env == "apigateway-dev":
               #Get the instance name from topology
@@ -143,6 +149,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["apigateway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["apigateway-dev"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
         # dri tst
         elif env == "apigateway-tst":
               #Get the instance name from topology
@@ -151,6 +159,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["apigateway-test"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                 # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["apigateway-test"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
         # nrms04
         elif env == "nrms04":
             #Get the instance name from topology
@@ -159,6 +169,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["nrms04"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["nrms04"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
         #axgw02
         elif env == "axgw02":
             #Get the instance name from topology
@@ -167,6 +179,9 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["axgw02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["axgw02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
+                
         
         #ipl-apigateway-ptr01
         elif env == "ipl-apigateway-ptr01":
@@ -176,6 +191,9 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["ipl-apigateway-ptr01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                # set delete kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["ipl-apigateway-ptr01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
+                
         elif env == "ipl-apigateway-int01":
             #Get the instance name from topology
             topology_url = config_settings["env"]["ipl-apigateway-int01"]["anm_topology_url"]
@@ -183,6 +201,9 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
             if instance_id:
                 post_anm_kps_url = config_settings["env"]["ipl-apigateway-int01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
                 get_anm_kps_url = post_anm_kps_url
+                
+                # set delete kps url and get kps url to perform deletion of locked entries
+                get_lock_entries_url = config_settings["env"]["ipl-apigateway-int01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
                 
         else:
             print("No environment has been choosen for KPS update.")
@@ -193,6 +214,25 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
         response_get = requests.request("GET", get_anm_kps_url, auth=(username,password),verify=False)
         data=response_get.json()
         
+        # Fetch data from dcache to check for locked entries
+        print("Delete lock entries if exist otherwise bypass")
+        response_dcache = requests.request("GET", get_lock_entries_url, auth=(username,password),verify=False)
+        data_dcache =response_dcache.json()
+        substring="locked_by"
+        lock_entry_found=False
+        if instance_id:
+            print(get_lock_entries_url)
+            for i in range(0,len(data_dcache)):
+                if substring in data_dcache[i]['cacheKey']:
+                    lock_key= data_dcache[i]['cacheKey']
+                    delete_lock_entries_url= get_lock_entries_url+'/'+lock_key
+                    lock_entry_found=True
+                    requests.request("DELETE", delete_lock_entries_url, auth=(username,password),verify=False)
+                    print(f"{lock_key} lock deleted")
+            if lock_entry_found==False:
+                print("No lock entries found to be deleted")
+                                 
+                
         #print the instance ID
         if(len(data)==0):
             print("data doesn't exist")
@@ -212,6 +252,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                     # print(update_response.status_code)
                     if response.status_code not in [201,204,200]:
                         print("Entry not updated--",entry,"  count in Entry list--",entry_count, "  status code--",response.status_code)
+                
+                
                 return (entry_count, response.status_code)
                 
             else:
@@ -227,6 +269,7 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                 password=config_settings['password'].rstrip()
                 response_delete = requests.request("DELETE", delete_anm_kps_url, auth=(username,password),verify=False)
             print("data deleted, now reinserting the KPS data in the KPS table")
+            
             if instance_id:
                 print(f'instance-id for {env} ----', instance_id)
                 for entry in data_from_sit:
@@ -240,6 +283,8 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                     if response.status_code not in [201,204,200]:
                         print("Entry not updated--",entry,"  count in Entry list--",entry_count, "  status code--",response.status_code)
                 return (entry_count, response.status_code)
+              
+             
                 
             else:
                 print('No instance Id fetched.')
@@ -277,6 +322,7 @@ def fetch_instance(anm_topology_url, config_settings,group):
         print("Error while fetching instance-ID")
         print(e)
         return 0
+    
     
 
 if __name__ == '__main__':
