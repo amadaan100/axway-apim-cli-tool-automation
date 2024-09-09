@@ -61,7 +61,7 @@
   echo "AAIM_APP_ID: $AAIM_APP_ID"
   response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
   echo "response: $response"
-  export AAIM_APP_SGN_API_KEY=$(echo $response | jq -r ".[0].id")
+  export AAIM_APP_SGN_API_KEY=$(echo $response | jq -r ".id")
   echo $AAIM_APP_SGN_API_KEY
   vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
 
