@@ -65,15 +65,5 @@
   echo $AAIM_APP_SGN_API_KEY
   vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
 
-  export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -n AAIMWebApp | grep AAIMWebApp | awk '{print $2}')
-
-  AAIM_APP_ID=$(echo $AAIM_APP_ID |awk '{print $3}')
-  echo "AAIM_APP_ID: $AAIM_APP_ID"
-  response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
-  echo "response: $response"
-  export AAIM_APP_SGN_API_KEY=$(echo $response | jq -r ".id")
-  echo $AAIM_APP_SGN_API_KEY
-  vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
-
   # Import TestingApp application to Schengen environment
   bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port 443 -c ../env/${OCP_NAMESPACE}/schengen/apps/application_TestingApp.json
