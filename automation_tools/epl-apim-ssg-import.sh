@@ -1,4 +1,4 @@
-#!/bin/bash 
+#!/bin/bash
   # Import API Manager settings
   bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
 
@@ -6,7 +6,7 @@
   bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
   bash +x apim.sh app delete -n SystemApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
   bash +x apim.sh app delete -n TestingApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
-  
+
   # Delete existing APIs
   bash +x apim.sh api delete -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -force
 
@@ -27,19 +27,19 @@
 
   # Import applications
   bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -c ../env/${OCP_NAMESPACE}/europol/apps/application_NicheRMS.json
-  
+
   export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
 
   NICHE_APP_ID=$(echo $NICHE_APP_ID |awk '{print $3}')
 
   echo "NICHE_APP_ID: $NICHE_APP_ID"
-  
+
   response=$(curl -k -v -X GET --location "https://$APIM_EPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
 
   echo "response: $response"
-  
-  export NICHE_APP_EPL_API_KEY=$(echo $response | jq -r ".[0].id")
-  
+
+  export NICHE_APP_EPL_API_KEY=$(echo $response | jq -r ".id")
+
   echo $NICHE_APP_EPL_API_KEY
   vault kv patch kv/${env}/apigateway/apimanager_europol apikey_NicheApp=${NICHE_APP_EPL_API_KEY}
 
