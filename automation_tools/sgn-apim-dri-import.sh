@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash 
 
 
 
@@ -9,6 +9,7 @@ ApiKey3=$(vault kv get --field=apikey_AAIMWebApp kv/${env}/apigateway/apimanager
 
 # Check if API keys are empty. If so, proceed with the following steps:
 if [ -z "$ApiKey1" ] && [ -z "$ApiKey2" ] && [ -z "$ApiKey3" ] ; then
+ 
 
 
   # Import API Manager settings for Schengen environment
