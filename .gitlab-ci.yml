@@ -27,7 +27,7 @@ variables:
       - "INT01"
       - "PTR01"
       - "DRI_DEV"
-      - "DRI_TST"
+      - "DRI_TEST"
       - "DRI_ACC"
       - "DRI_PRD"
     description: "target Environment (used in vault path)"
