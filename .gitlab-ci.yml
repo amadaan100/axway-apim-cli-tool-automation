@@ -62,7 +62,7 @@ default:
   #  - ls /etc/pki/ca-trust/source/anchors/
   #  - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
-    - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TST'|| ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD' ]]; then
+    - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TEST' || ${ENV_NAME} == 'DRI_TST'|| ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD' ]]; then
          export env=${ENV_NAME};
       else
          export env=${ENV_NAME,,};
