@@ -132,7 +132,7 @@ def update_ConfigurationTable(data_from_sit, env, config_settings,group):
                 # set delete kps url to perform deletion of locked entries
                 get_lock_entries_url = config_settings["env"]["ssg-os-apigateway-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
         # dev02 ssg
-        elif env == "ipl-apigateway-dev02":
+        elif env == "ssg-vm-dev02-axgw02":
               #Get the instance name from topology
             topology_url = config_settings["env"]["ssg-vm-dev02-axgw02"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
@@ -246,7 +246,7 @@ def update_ConfigurationTable(data_from_sit, env, config_settings,group):
                 target_env = "ssg-os-axway-dev"
             elif env == "apigateway-dev01":
                 target_env = "ssg-os-apigateway-dev01"
-            elif env == "ipl-apigateway-dev02":
+            elif env == "ssg-vm-dev02-axgw02":
                 target_env = "ssg-vm-dev02-axgw02"
             elif env == "ipl-apigateway-ptr01":
                 target_env = "ssg-os-apigateway-ptr01"       
