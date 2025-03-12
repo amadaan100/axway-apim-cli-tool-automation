@@ -8,7 +8,7 @@ import urllib3
 import sys
 
 def main():
-    """Main function to made entries into cassandra table - Access Table"""
+    """Main function to made entries into cassandra table - Configuration Table"""
     #supresss warnings when REST call is made.
     urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
     try:
@@ -39,18 +39,18 @@ def main():
         else:
             pass
    
-        #Get the APIs List from the AccessTable from SIT env
+        #Get the APIs List from the ConfigurationTable from SIT env
         table_data = get_table_data(app_settings, env)
-        print(table_data)
-        # Update the Access Table
+        #print(table_data)
+        # Update the Configuration Table
         status_code = None
         if table_data:
-            updated_entries, status_code = update_AccessTable(table_data, env, app_settings,group)
+            updated_entries, status_code = update_ConfigurationTable(table_data, env, app_settings,group)
             print("status code--",status_code)
             if (status_code == 201):
                 stop_time = time()
-                print(f'Time taken to update AccessTable in {env} Environment--',stop_time-start_time," seconds.")
-                return f"Entries done in Access Table for {updated_entries} entries with status code {status_code}."
+                print(f'Time taken to update ConfigurationTable in {env} Environment--',stop_time-start_time," seconds.")
+                return f"Entries done in Configuration Table for {updated_entries} entries with status code {status_code}."
             #print error according to status code
             elif status_code==204:
                 print("KPS data deleted because it was already existing")
@@ -63,7 +63,7 @@ def main():
             elif status_code == 500:
                 print("Cassandra Host might be Down.")
             else:
-                print("Error in update_AccessTable.")
+                print("Error in update_ConfigurationTable.")
             return 0
     except Exception as e:
         print(e)
@@ -101,7 +101,7 @@ def get_table_data(config_settings, env:str=None):
     except Exception as e:
         print("error in data reading in json")
 
-def update_AccessTable(data_from_sit, env, config_settings,group):
+def update_ConfigurationTable(data_from_sit, env, config_settings,group):
     print("updateTriggered")
     print(config_settings)
     entry_count = 0
@@ -321,7 +321,7 @@ def fetch_instance(anm_topology_url, config_settings,group):
     
 
 if __name__ == '__main__':
-    """ Main function call to made entries to Access Table """
+    """ Main function call to made entries to Configuration Table """
 
     entries = main()
     print(entries)
