@@ -17,7 +17,7 @@
 		"delegateUserAdministration": true,
 		"delegateApplicationAdministration": true,
 		"apiPathDuplicateValidationEnabled": false,
-		"apiDefaultVirtualHost": "apitraffic-interpol.ipl1dev02axgw02.ipolicedev.int:8065",
+		"apiDefaultVirtualHost": "apitraffic-europol.ipl1dev02axgw02.ipolicedev.int:8065",
 		"apiRoutingKeyEnabled": false,
 		"apiRoutingKeyLocation": null,
 		"emailFrom": "no-reply@axway.com",
