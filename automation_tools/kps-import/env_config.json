@@ -2,7 +2,7 @@
 	"table_alias": "kps",
 	"env": {
 		"ssg-vm-dev02-axgw02": {
-			"anm_kps_baseurl": "https://ipl1dev02axgw02.ipolicedev.int:8090",
+			"anm_kps_baseurl": "https://ipl1dev02axgw02.ipolicedev.int:8090/",
 			"anm_topology_url": "https://ipl1dev02axgw02.ipolicedev.int:8090/api/topology?serviceType=gateway"
 		},
 		"ssg-os-axway-dev": {
