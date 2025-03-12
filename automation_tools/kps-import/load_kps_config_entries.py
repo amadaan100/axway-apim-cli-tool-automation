@@ -132,7 +132,7 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                 # set delete kps url to perform deletion of locked entries
                 get_lock_entries_url = config_settings["env"]["apigateway-dev01"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
         # dev02 ssg
-        elif env == "ipl-apigateway-dev02":
+        elif env == "DEV02AXGW02":
               #Get the instance name from topology
             topology_url = config_settings["env"]["ipl-apigateway-dev02"]["anm_topology_url"]
             instance_id = fetch_instance(topology_url,config_settings,group)
@@ -161,26 +161,6 @@ def update_AccessTable(data_from_sit, env, config_settings,group):
                 get_anm_kps_url = post_anm_kps_url
                  # set delete kps url to perform deletion of locked entries
                 get_lock_entries_url = config_settings["env"]["apigateway-tst"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
-        # nrms04
-        elif env == "nrms04":
-            #Get the instance name from topology
-            topology_url = config_settings["env"]["nrms04"]["anm_topology_url"]
-            instance_id = fetch_instance(topology_url,config_settings,group)
-            if instance_id:
-                post_anm_kps_url = config_settings["env"]["nrms04"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
-                get_anm_kps_url = post_anm_kps_url
-                # set delete kps url to perform deletion of locked entries
-                get_lock_entries_url = config_settings["env"]["nrms04"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
-        #axgw02
-        elif env == "axgw02":
-            #Get the instance name from topology
-            topology_url = config_settings["env"]["axgw02"]["anm_topology_url"]
-            instance_id = fetch_instance(topology_url,config_settings,group)
-            if instance_id:
-                post_anm_kps_url = config_settings["env"]["axgw02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/cfg"
-                get_anm_kps_url = post_anm_kps_url
-                # set delete kps url to perform deletion of locked entries
-                get_lock_entries_url = config_settings["env"]["axgw02"]["anm_kps_baseurl"]+f"api/router/service/{instance_id}/api/kps/dcache"
                 
         
         #ipl-apigateway-ptr01
