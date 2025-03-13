@@ -5,7 +5,7 @@ info:
     Swagger for AAIM Token management exposed by API Gateway
   version: 1.0.0
 servers:
-  - url: http://localhost:8080
+  - url: http://localhost:28080
 tags:
   - name: aaim
 paths:

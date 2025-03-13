@@ -5,7 +5,7 @@
         "version": "1.0",
         "title": "NicheHealthCheck"
     },
-    "host": "localhost:8080",
+    "host": "localhost:28080",
     "basePath": "/niche",
     "schemes": [
         "http"

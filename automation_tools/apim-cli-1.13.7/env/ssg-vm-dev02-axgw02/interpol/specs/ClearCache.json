@@ -6,7 +6,7 @@
         "title": "ClearCache",
         "x-summary": "Clear Cache Entries by Name"
     },
-    "host": "localhost:8080",
+    "host": "localhost:18080",
     "basePath": "/cache/clear",
     "schemes": [
         "http"
