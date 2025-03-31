@@ -16,6 +16,7 @@ variables:
       - "apigateway-prd"
       - "ipl-apigateway-ptr01"
       - "ipl-apigateway-int01"
+      - "ssg-vm-dev02-axgw02"
     description: "openshift target namespace"
   ENV_NAME:
     value: "DEV01"
@@ -35,6 +36,9 @@ variables:
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
+  DEV02_GRP_SGN: dev-sgn
+  DEV02_GRP_IPL: dev-ipl
+  DEV02_GRP_EPL: dev-epl
   APIM_USERNAME_SCHENGEN:
     value: cgiadmin
     description: username
@@ -82,9 +86,16 @@ default:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
     - cd automation_tools/kps-import
-    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_EPL}  -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - |
+      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+      else
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+      fi
 
 .automation_apim_scripts_dri_template:
   stage: deploy
@@ -141,11 +152,6 @@ import_apimconfig_ssg:
         APIM_SGN_HOST: apimgr-schengen.apigateway-dev01.apps.ocp4.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.apigateway-dev01.apps.ocp4.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.apigateway-dev01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "ipl-apigateway-dev02"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-dev02.apps.ocp4.ipolicedev.int
     - if: $OCP_NAMESPACE == "ipl-apigateway-ptr01"
       variables:
         APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
@@ -156,6 +162,14 @@ import_apimconfig_ssg:
         APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
+    - if: $OCP_NAMESPACE == "ssg-vm-dev02-axgw02"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.ipl1dev02axgw02.ipolicedev.int
+        APIM_IPL_HOST: apimgr-interpol.ipl1dev02axgw02.ipolicedev.int
+        APIM_EPL_HOST: apimgr-europol.ipl1dev02axgw02.ipolicedev.int
+        APIM_SGN_PORT: 28075
+        APIM_IPL_PORT: 18075
+        APIM_EPL_PORT: 8075
 
 import_apimconfig_dri:
   stage: deploy
