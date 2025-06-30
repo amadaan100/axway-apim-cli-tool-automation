@@ -107,3 +107,5 @@ apim api import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apis/api_
 apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_NicheRMS.json
 apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_SystemApp.json
 apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_TestingApp.json
+
+python3 load_kps_config_entries.py -e ssg-vm-dev02-axgw02 -g dev-epl -u admin -p changeme
