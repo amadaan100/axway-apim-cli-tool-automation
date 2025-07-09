@@ -36,6 +36,7 @@ variables:
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
+  GRP_DOM: apigw-domestic
   DEV02_GRP_SGN: dev-sgn
   DEV02_GRP_IPL: dev-ipl
   DEV02_GRP_EPL: dev-epl
