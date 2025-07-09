@@ -95,10 +95,12 @@ default:
          python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
          python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
          python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_DOM} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
       else
          python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
          python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
          python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_DOM} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
       fi
 
 .automation_apim_scripts_dri_template:
