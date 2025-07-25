@@ -1,0 +1,40 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "",
+        "version": "1.0",
+        "title": "ClearCache",
+        "x-summary": "Clear Cache Entries by Name"
+    },
+    "host": "localhost:18080",
+    "basePath": "/cache/clear",
+    "schemes": [
+        "http"
+    ],
+    "paths": {
+        "/{name}": {
+            "delete": {
+                "summary": "Clear Cache Entries by Name",
+                "description": "Clear Cache Entries by Name",
+                "operationId": "ClearCacheByName",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "path",
+                        "description": "",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": "success"
+                    },
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        }
+    }
+}
