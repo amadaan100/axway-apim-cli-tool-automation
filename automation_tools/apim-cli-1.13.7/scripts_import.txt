@@ -57,3 +57,55 @@ apim api import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apis
 apim app import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apps/application_NicheRMS.json
 apim app import -s nrms03-schengen -c /env/nrms03-apigateway-dev01/schengen/apps/application_SystemApp.json
 
+
+
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_AxwayAdmin.json
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_CaMS.json
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_NicheRMS.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_InterpolInfoex.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_InterpolAlert.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s nrms04-interpol -c /env/nrms04/interpol/apps/application_NicheRMS.json
+apim app import -s nrms04-interpol -c /env/nrms04/interpol/apps/application_SystemApp.json
+
+
+
+import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
+
+apim settings import -s domestic-DEV02 -c /env/ssg-vm-dev02-axgw02/domestic/settings/apimanager-dom-config.json
+
+apim settings import -s qa -c apimanager-config.json
+apim org import -s nrms04-interpol -c /env/nrms04/interpol/orgs/organization_AxwayAdmin.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_InterpolInfoex.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s nrms04-interpol -c /env/nrms04/interpol/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s nrms04-interpol -c /env/nrms04/interpol/apps/application_NicheRMS.json
+apim app import -s nrms04-interpol -c /env/nrms04/interpol/apps/application_SystemApp.json
+
+
+
+apim settings import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/settings/apimanager-dom-config.json
+apim org import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/orgs/organization_AxwayAdmin.json
+apim org import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/orgs/organization_CaMS.json
+apim org import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/orgs/organization_NicheRMS.json
+apim api import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/apis/api_Domesticemail.json
+apim api import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/apps/application_NicheRMS.json
+apim app import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/apps/application_SystemApp.json
+apim app import -s domestic-DEV02 -c ../env/ssg-vm-dev02-axgw02/domestic/apps/application_TestingApp.json
+
+
+apim settings import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/settings/apimanager-epl-config.json
+apim org import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/orgs/organization_AxwayAdmin.json
+apim org import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/orgs/organization_CaMS.json
+apim org import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/orgs/organization_NicheRMS.json
+apim api import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apis/api_EuropolInfoEx.json
+apim api import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_NicheRMS.json
+apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_SystemApp.json
+apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_TestingApp.json
+
+python3 load_kps_config_entries.py -e ssg-vm-dev02-axgw02 -g dev-epl -u admin -p changeme

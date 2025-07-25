@@ -1,0 +1,34 @@
+{
+	"name": "NicheApp",
+	"state": "approved",
+	"organization": "CaMS",
+	"description":"Niche Consumer Application for CaMS Interface",
+	"enabled": true,
+	"credentials": [{
+		"credentialType": "apikeys",
+		"enabled": true,
+		"secret": "005f0f72-0417-4b68-8257-cbca65615cbe",
+		"corsOrigins": ["*"],
+		"apiKey": "59327703-0fd4-4158-97aa-69acdb87f719"
+	}],
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "Domesticemail"
+	}],
+	"permissions": []
+
+
+
+}
