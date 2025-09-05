@@ -109,3 +109,16 @@ apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/appl
 apim app import -s europol-DEV01 -c ../env/ssg-vm-dev02-axgw01/europol/apps/application_TestingApp.json
 
 python3 load_kps_config_entries.py -e ssg-vm-dev02-axgw02 -g dev-epl -u admin -p changeme
+
+
+apim settings import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/settings/apimanager-sgn-config.json
+apim org import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/orgs/organization_AxwayAdmin.json
+apim org import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/orgs/organization_CaMS.json
+apim org import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/orgs/organization_NicheRMS.json
+apim api import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apis/api_SchengenAlert
+apim api import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apis/api_SchengenForm
+apim api import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apis/api_ClearCache.json -a /../specs/ClearCache.json
+apim api import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apis/api_NicheHealthCheck.json -a /../specs/NicheHealthCheck.json
+apim app import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apps/application_NicheRMS.json
+apim app import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apps/application_SystemApp.json
+apim app import -s schengen-DEV01 -c ../env/ssg-vm-dev02-axgw01/schengen/apps/application_TestingApp.json

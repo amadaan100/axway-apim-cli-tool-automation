@@ -5,7 +5,7 @@
     "clientOrganizations": [
         "NicheRMS"
     ],
-    "vhost": "apitraffic-schengen.ipl1dev02axgw02.ipolicedev.int:28065",
+    "vhost": "apitraffic-schengen.ipl1dev02axgw01.ipolicedev.int:38065",
     "state": "published",
     "corsProfiles": [
         {
@@ -81,6 +81,6 @@
 	],
     "tags": {},
     "apiSpecification": {
-        "resource": "https://apitraffic-schengen.ipl1dev02axgw02.ipolicedev.int:28065/cams/ws/schengenalert?WSDL"
+        "resource": "https://apitraffic-schengen.ipl1dev02axgw01.ipolicedev.int:38065/cams/ws/schengenalert?WSDL"
     }
 }
