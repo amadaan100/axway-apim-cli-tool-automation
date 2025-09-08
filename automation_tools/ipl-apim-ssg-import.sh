@@ -41,10 +41,10 @@ export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $API
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
 echo "NICHE_APP_ID: $NICHE_APP_ID"
 
-response=$(curl -k -v -X GET --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
-echo "response: $response"
+#response=$(curl -k -v -X GET --location "https://$APIM_IPL_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
+#echo "response: $response"
 
-export NICHE_APP_IPL_API_KEY=$(echo $response | jq -r ".id")
+export NICHE_APP_IPL_API_KEY=$(echo $NICHE_APP_ID | jq -r ".id")
 echo $NICHE_APP_IPL_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_interpol apikey_NicheApp=${NICHE_APP_IPL_API_KEY}
 
