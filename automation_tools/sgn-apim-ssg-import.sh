@@ -39,7 +39,7 @@ export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $API
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
 echo "NICHE_APP_ID: $NICHE_APP_ID"
 
-response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST:$APIM_DOM_PORT/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
+response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST:$APIM_SGN_PORT/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
 echo "response: $response"
 
 export NICHE_APP_SGN_API_KEY=$(echo $response | jq -r ".id")
@@ -56,7 +56,7 @@ export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM
 AAIM_APP_ID=$(echo $AAIM_APP_ID | awk '{print $3}')
 echo "AAIM_APP_ID: $AAIM_APP_ID"
 
-response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST:$APIM_DOM_PORT/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
+response=$(curl -k -v -X GET --location "https://$APIM_SGN_HOST:$APIM_SGN_PORT/api/portal/v1.4/applications/$AAIM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
 echo "response: $response"
 
 export AAIM_APP_SGN_API_KEY=$(echo $response | jq -r ".id")
