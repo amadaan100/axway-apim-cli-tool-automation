@@ -25,6 +25,14 @@
 			"anm_kps_baseurl": "https://anm.apigateway-dev.apps.iplnonprod.pol.be/",
 			"anm_topology_url": "https://anm.apigateway-dev.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"
 		},
+		"dri-os-apigateway-acc": {
+			"anm_kps_baseurl": "https://anm.apigateway-acc.apps.iplnonprod.pol.be/",
+			"anm_topology_url": "https://anm.apigateway-acc.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"
+		},
+		"dri-os-apigateway-trg": {
+			"anm_kps_baseurl": "https://anm.apigateway-trg.apps.iplnonprod.pol.be/",
+			"anm_topology_url": "https://anm.apigateway-trg.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"
+		},
 		"dri-os-apigateway-tst": {
 			"anm_kps_baseurl": "https://anm.apigateway-tst.apps.iplnonprod.pol.be/",
 			"anm_topology_url": "https://anm.apigateway-tst.apps.iplnonprod.pol.be/api/topology?serviceType=gateway"

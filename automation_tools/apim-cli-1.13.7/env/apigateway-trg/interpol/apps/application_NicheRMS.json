@@ -1,0 +1,30 @@
+{
+	"name": "NicheApp",
+	"state": "approved",
+	"organization": "CaMS",
+	"enabled": true,
+	"description":"Niche Consumer Application for CaMS Interface",
+	"appQuota": {
+		"restrictions": [{
+			"api": "*",
+			"method": "*",
+			"type": "throttle",
+			"config": {
+				"messages": "9999",
+				"period": "week",
+				"per": "1"
+			}
+		}]
+	},
+
+	"apis": [{
+		"apiName": "InterpolAlert"
+	}, {
+		"apiName": "InterpolInfoEx"
+	}, {
+		"apiName": "InterpolPersonAlert"
+	}],
+	"permissions": []
+
+
+}

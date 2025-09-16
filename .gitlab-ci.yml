@@ -13,6 +13,7 @@ variables:
       - "apigateway-dev"
       - "apigateway-tst"
       - "apigateway-acc"
+      - "apigateway-trg"
       - "apigateway-prd"
       - "ipl-apigateway-ptr01"
       - "ipl-apigateway-int01"
@@ -30,6 +31,7 @@ variables:
       - "DRI_DEV"
       - "DRI_TEST"
       - "DRI_ACC"
+      - "DRI_TRG"
       - "DRI_PRD"
     description: "target Environment (used in vault path)"
 
@@ -71,7 +73,7 @@ default:
   #  - ls /etc/pki/ca-trust/source/anchors/
   #  - mkdir -p /etc/pki/ca-trust/source/anchors/
     ####
-    - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TEST' || ${ENV_NAME} == 'DRI_TST'|| ${ENV_NAME} == 'DRI_ACC' || ${ENV_NAME} == 'DRI_PRD' ]]; then
+    - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TEST' || ${ENV_NAME} == 'DRI_TST'|| ${ENV_NAME} == 'DRI_ACC'|| ${ENV_NAME} == 'DRI_TRG' || ${ENV_NAME} == 'DRI_PRD' ]]; then
          export env=${ENV_NAME};
       else
          export env=${ENV_NAME,,};
@@ -228,7 +230,14 @@ import_apimconfig_dri:
         APIM_IPL_HOST: apimgr-interpol.apigateway-acc.apps.iplnonprod.pol.be
         APIM_EPL_HOST: apimgr-europol.apigateway-acc.apps.iplnonprod.pol.be
         APIM_DOM_HOST: apimgr-domestic.apigateway-acc.apps.iplnonprod.pol.be
-
+   
+    - if: $OCP_NAMESPACE == "apigateway-trg"
+      variables:
+        APIM_SGN_HOST: apimgr-schengen.apigateway-trg.apps.iplnonprod.pol.be
+        APIM_IPL_HOST: apimgr-interpol.apigateway-trg.apps.iplnonprod.pol.be
+        APIM_EPL_HOST: apimgr-europol.apigateway-trg.apps.iplnonprod.pol.be
+        APIM_DOM_HOST: apimgr-domestic.apigateway-trg.apps.iplnonprod.pol.be
+        
     - if: $OCP_NAMESPACE == "apigateway-prd"
       variables:
         APIM_SGN_HOST: apimgr-schengen.apigateway-prd.apps.iplprod.pol.be
