@@ -10,6 +10,7 @@ variables:
       - "interpol"
       - "europol"
       - "domestic"
+    description: "namespace"  
   OCP_NAMESPACE:
     value: "apigateway-dev01"
     options:
