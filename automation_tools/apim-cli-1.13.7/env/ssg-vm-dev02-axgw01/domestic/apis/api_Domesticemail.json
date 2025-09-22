@@ -5,7 +5,7 @@
     "clientOrganizations": [
         "NicheRMS"
     ],
-    "vhost": "apitraffic-domestic.ipl1dev02axgw02.ipolicedev.int:8165",
+    "vhost": "apitraffic-${ENV_INST_NAME}.${DOMAIN_NAME}",
     "state": "published",
     "corsProfiles": [
         {
