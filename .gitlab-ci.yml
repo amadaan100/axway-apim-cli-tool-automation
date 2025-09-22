@@ -6,6 +6,7 @@ variables:
   ENV_INST_NAME:
     value: "schengen"
     options:
+      - "schengen"
       - "interpol"
       - "europol"
       - "domestic"
