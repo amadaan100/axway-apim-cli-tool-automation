@@ -217,7 +217,7 @@ default:
     - |
         sed -i \
             -e 's|\${DOMAIN}|'$DOMAIN'|g' \
-            -e 's|\${APIM_SGN_PORT}|'$APIM_SGN_PORT'|g' \
+            -e 's|\${OCP_NAMESPACE_HOST}|'$OCP_NAMESPACE_HOST'|g' \
             automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - echo "===== JSON after variable replacement ====="
     - cat automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
