@@ -102,12 +102,12 @@ default:
         axway-dev)
           export ENV_NAME="AXWAY_DEV"
           OCP_NAMESPACE="axway-dev"
-          DOMAIN="axway-dev.apps.ocp4.ipolicedev.int"
+          DOMAIN="apps.ocp4.ipolicedev.int"
           ;;
         apigateway-dev01)
           export ENV_NAME="DEV01"
           OCP_NAMESPACE="apigateway-dev01"
-          DOMAIN="apigateway-dev01.apps.ocp4.ipolicedev.int"
+          DOMAIN="apps.ocp4.ipolicedev.int"
           ;;
         SSG-PTR01)
           export ENV_NAME="PTR01"
@@ -117,37 +117,37 @@ default:
         SSG-INT01)
           export ENV_NAME="INT01"
           OCP_NAMESPACE="ipl-apigateway-int01"
-          DOMAIN="ipl-apigateway-int01.apps.ocp4.ipolicedev.int"
+          DOMAIN="apps.ocp4.ipolicedev.int"
           ;;
         DRI-DEV03)
           export ENV_NAME="DEV03"
           OCP_NAMESPACE="apigateway-dev03"
-          DOMAIN="apigateway-dev03.apps.ocp4.ipolicedev.int"
+          DOMAIN="apps.ocp4.ipolicedev.int"
           ;;
         DRI-DEV)
           export ENV_NAME="DEV"
           OCP_NAMESPACE="apigateway-dev"
-          DOMAIN="apigateway-dev.apps.iplnonprod.pol.be"
+          DOMAIN="apps.iplnonprod.pol.be"
           ;;
         DRI-TST)
           export ENV_NAME="TST"
           OCP_NAMESPACE="apigateway-tst"
-          DOMAIN="apigateway-tst.apps.iplnonprod.pol.be"
+          DOMAIN="apps.iplnonprod.pol.be"
           ;;
         DRI-ACC)
           export ENV_NAME="ACC"
           OCP_NAMESPACE="apigateway-acc"
-          DOMAIN="apigateway-acc.apps.iplnonprod.pol.be"
+          DOMAIN="apps.iplnonprod.pol.be"
           ;;
         DRI-TRG)
           export ENV_NAME="TRG"
           OCP_NAMESPACE="apigateway-trg"
-          DOMAIN="apigateway-trg.apps.iplnonprod.pol.be"
+          DOMAIN="apps.iplnonprod.pol.be"
           ;;
         DRI-PRD)
           export ENV_NAME="PRD"
           OCP_NAMESPACE="apigateway-prd"
-          DOMAIN="apigateway-prd.apps.iplprod.pol.be"
+          DOMAIN="apps.iplprod.pol.be"
           ;;
         Dev02AXGW02)
           export ENV_NAME="DEV02"

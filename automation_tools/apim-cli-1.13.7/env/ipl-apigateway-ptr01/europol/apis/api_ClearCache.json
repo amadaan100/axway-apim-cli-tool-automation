@@ -4,7 +4,7 @@
 	"name": "ClearCache",
 	"version": "1.0",
 	"apiRoutingKey": null,
-	"vhost": "apitraffic-europol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int",
+	"vhost": "apitraffic-europol.${OCP_NAMESPACE}.${DOMAIN}",
 	"path": "/cache/clear",
 	"descriptionType": "original",
 	"summary": "Clear Cache Entries by Name",

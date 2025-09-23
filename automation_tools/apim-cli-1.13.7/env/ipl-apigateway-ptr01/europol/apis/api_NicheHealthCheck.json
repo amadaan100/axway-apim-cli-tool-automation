@@ -3,7 +3,7 @@
         "organization": "AxwayAdmin",
         "name": "NicheHealthCheck",
         "version": "1.0",
-        "vhost": "apitraffic-europol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int",
+        "vhost": "apitraffic-europol.${OCP_NAMESPACE}.${DOMAIN}",
         "path": "/niche",
         "descriptionType": "original",
         "state": "published",

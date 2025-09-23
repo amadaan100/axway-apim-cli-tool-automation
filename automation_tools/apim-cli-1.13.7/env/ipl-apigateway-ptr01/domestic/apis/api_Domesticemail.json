@@ -5,7 +5,7 @@
     "clientOrganizations": [
         "NicheRMS"
     ],
-    "vhost": "apitraffic-domestic.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int",
+    "vhost": "apitraffic-domestic.${OCP_NAMESPACE}.${DOMAIN}",
     "state": "published",
     "corsProfiles": [
         {
@@ -81,6 +81,6 @@
 	],
     "tags": {},
     "apiSpecification": {
-        "resource": "https://apitraffic-domestic.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int/cams/ws/domesticemail?wsdl"
+        "resource": "https://apitraffic-domestic.${OCP_NAMESPACE}.${DOMAIN}/cams/ws/domesticemail?wsdl"
     }
 }

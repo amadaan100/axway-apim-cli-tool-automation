@@ -3,7 +3,7 @@
         "name": "InterpolInfoEx",
         "path": "/interpolinfoex",
 		"state": "published",
-		"vhost": "apitraffic-interpol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int",
+		"vhost": "apitraffic-interpol.${OCP_NAMESPACE}.${DOMAIN}",
 		"clientOrganizations":[
 			"NicheRMS"
 		],
@@ -83,7 +83,7 @@
 	],
         "tags": {},
 		"apiSpecification":{
-		"resource": "https://apitraffic-interpol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int/cams/ws/interpolinfoex?wsdl"
+		"resource": "https://apitraffic-interpol.${OCP_NAMESPACE}.${DOMAIN}/cams/ws/interpolinfoex?wsdl"
     }
 	}
  
