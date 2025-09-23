@@ -5,7 +5,7 @@
     "clientOrganizations": [
         "NicheRMS"
     ],
-    "vhost": "apitraffic-europol.ipl1dev02axgw02.ipolicedev.int:8065",
+    "vhost": "apitraffic-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}:8065",
     "state": "published",
     "corsProfiles": [
         {
@@ -81,6 +81,6 @@
 	],
     "tags": {},
     "apiSpecification": {
-        "resource": "https://apitraffic-europol.ipl1dev02axgw02.ipolicedev.int:8065/cams/ws/europolinfoex?wsdl"
+        "resource": "https://apitraffic-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}:8065/cams/ws/europolinfoex?wsdl"
     }
 }

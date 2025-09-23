@@ -3,7 +3,7 @@
 	"name": "InterpolPersonAlert",
 	"path": "/interpolalert/person",
 	"state": "published",
-	"vhost": "apitraffic-interpol.ipl1dev02axgw02.ipolicedev.int:18065",
+	"vhost": "apitraffic-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}:18065",
 	"clientOrganizations": [
 		"NicheRMS"
 	],
@@ -81,6 +81,6 @@
 	],
 	"tags": {},
 	"apiSpecification": {
-		"resource": "https://apitraffic-interpol.ipl1dev02axgw02.ipolicedev.int:18065/cams/ws/interpolalert/person?wsdl"
+		"resource": "https://apitraffic-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}:18065/cams/ws/interpolalert/person?wsdl"
 	}
 }

@@ -3,7 +3,7 @@
         "organization": "AxwayAdmin",
         "name": "NicheHealthCheck",
         "version": "1.0",
-        "vhost": "apitraffic-domestic.ipl1dev02axgw02.ipolicedev.int:8165",
+        "vhost": "apitraffic-domestic.${OCP_NAMESPACE_HOST}.${DOMAIN}:8165",
         "path": "/niche",
         "descriptionType": "original",
         "state": "published",

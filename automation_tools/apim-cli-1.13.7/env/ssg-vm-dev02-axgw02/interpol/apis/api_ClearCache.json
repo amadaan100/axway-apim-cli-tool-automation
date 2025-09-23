@@ -4,7 +4,7 @@
 	"name": "ClearCache",
 	"version": "1.0",
 	"apiRoutingKey": null,
-	"vhost": "apitraffic-interpol.ipl1dev02axgw02.ipolicedev.int:18065",
+	"vhost": "apitraffic-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}:18065",
 	"path": "/cache/clear",
 	"descriptionType": "original",
 	"summary": "Clear Cache Entries by Name",

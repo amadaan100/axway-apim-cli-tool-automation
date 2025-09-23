@@ -2,7 +2,7 @@
         "organization": "CaMS",
         "name": "SchengenForm",
         "path": "/schengenform",
-		"vhost": "apitraffic-schengen.ipl1dev02axgw02.ipolicedev.int:28065",
+		"vhost": "apitraffic-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}:28065",
 		"clientOrganizations":[
 		"NicheRMS"
 		],
@@ -82,7 +82,7 @@
 	],
         "tags": {},
 		"apiSpecification":{
-		"resource": "https://apitraffic-schengen.ipl1dev02axgw02.ipolicedev.int:28065/cams/ws/schengenform?wsdl"
+		"resource": "https://apitraffic-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}:28065/cams/ws/schengenform?wsdl"
     }
 	}
 

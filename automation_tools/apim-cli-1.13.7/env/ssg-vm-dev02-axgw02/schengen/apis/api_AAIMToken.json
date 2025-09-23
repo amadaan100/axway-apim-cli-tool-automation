@@ -6,7 +6,7 @@
 	    "name": "AAIMToken",
         "version": "1.0.0",
         "apiRoutingKey": null,
-        "vhost": "apitraffic-schengen.ipl1dev02axgw02.ipolicedev.int:28065",
+        "vhost": "apitraffic-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}:28065",
         "path": "/api/v1",
         "descriptionType": "original",
         "summary": "Get and Set AAIM Token",

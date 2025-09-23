@@ -4,7 +4,7 @@
 	"name": "ClearCache",
 	"version": "1.0",
 	"apiRoutingKey": null,
-	"vhost": "apitraffic-schengen.ipl1dev02axgw02.ipolicedev.int:28065",
+	"vhost": "apitraffic-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}:28065",
 	"path": "/cache/clear",
 	"descriptionType": "original",
 	"summary": "Clear Cache Entries by Name",
