@@ -192,6 +192,8 @@ default:
             -e 's|\${DOMAIN}|'$DOMAIN'|g' \
             -e 's|\${APIM_SGN_PORT}|'$APIM_SGN_PORT'|g' \
             automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
+    - echo "===== JSON after variable replacement ====="
+    - cat automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
     - sh ../../ipl-apim-ssg-import.sh
