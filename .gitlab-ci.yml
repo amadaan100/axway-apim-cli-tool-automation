@@ -162,13 +162,30 @@ default:
       esac
 
       # Build APIM hosts
-      export APIM_SGN_HOST="apimgr-schengen.${DOMAIN}"
-      export APIM_IPL_HOST="apimgr-interpol.${DOMAIN}"
-      export APIM_EPL_HOST="apimgr-europol.${DOMAIN}"
-      export APIM_DOM_HOST="apimgr-domestic.${DOMAIN}"
+      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+      export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+      export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+      export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+
+      echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE_HOST}"
+      echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
+      else
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE}.${DOMAIN}"
+      export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE}.${DOMAIN}"
+      export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE}.${DOMAIN}"
+      export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE}.${DOMAIN}"
 
       echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
       echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
+      fi
+      #export APIM_SGN_HOST="apimgr-schengen.${DOMAIN}"
+      #export APIM_IPL_HOST="apimgr-interpol.${DOMAIN}"
+      #export APIM_EPL_HOST="apimgr-europol.${DOMAIN}"
+      #export APIM_DOM_HOST="apimgr-domestic.${DOMAIN}"
+
+      #echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
+      #echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
 
 .automation_kps_scripts_template:
   stage: deploy
