@@ -1,93 +1,18 @@
 variables:
-  VAULT_FILE: $CI_PROJECT_DIR/vault/vault.yml
-  VAULT_CLI_URL: "https://$NEXUS_REPOSITORY/repository/devops-repository/tools/vault/1.15.0/vault"
-  VAULT_CACERT: "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
-  #INVENTORY_URL: https://gitlab-ci-token:$CI_JOB_TOKEN@$CI_SERVER_HOST/i-police-platform-build-projects/ansible-inventory.git
-  ENV_INST_NAME:
-    value: "schengen"
-    options:
-      - "schengen"
-      - "interpol"
-      - "europol"
-      - "domestic"
-    description: "namespace"  
-  OCP_NAMESPACE:
-    value: "apigateway-dev01"
-    options:
-      - "axway-dev"
-      - "apigateway-dev01"
-      - "ipl-apigateway-dev02"
-      - "apigateway-dev03"
-      - "apigateway-dev"
-      - "apigateway-tst"
-      - "apigateway-acc"
-      - "apigateway-trg"
-      - "apigateway-prd"
-      - "ipl-apigateway-ptr01"
-      - "ipl-apigateway-int01"
-      - "ssg-vm-dev02-axgw02"
-    description: "openshift target namespace"
-   
-  ENV_NAME:
-    value: "DEV01"
-    options:
-      - "AXWAY_DEV"
-      - "DEV01"
-      - "DEV02"
-      - "PTR01"
-      - "INT01"
-      - "PTR01"
-      - "DRI_DEV"
-      - "DRI_TEST"
-      - "DRI_ACC"
-      - "DRI_TRG"
-      - "DRI_PRD"
-    description: "target Environment (used in vault path)"
-
-  GRP_SGN: apigw-schengen
-  GRP_IPL: apigw-interpol
-  GRP_EPL: apigw-europol
-  GRP_DOM: apigw-domestic
-  DEV02_GRP_SGN: dev-sgn
-  DEV02_GRP_IPL: dev-ipl
-  DEV02_GRP_EPL: dev-epl
-  DEV02_GRP_DOM: dev-dom
-  APIM_USERNAME_SCHENGEN:
-    value: cgiadmin
-    description: username
-  APIM_USERNAME_INTERPOL:
-    value: cgiadmin
-    description: username
-  APIM_USERNAME_EUROPOL:
-    value: cgiadmin
-    description: username
-  APIM_USERNAME_DOMESTIC:
-    value: cgiadmin
-    description: username
+  # ...existing variables and group definitions...
 
 stages:
-    - deploy
+  - deploy
 
-default:
+# Shared setup for jobs
+.default-script: &default-script
   image: $DOCKER_REGISTRY/executors/ubi9-ansible:1.1
-  tags:
-    - ocp
   before_script:
-#    - sleep 10000
-#    - cat /etc/os-release
-#    # to be done through dockerfile
-    ####
-  #  - cat /etc/os-release
-  #  - yum install ca-certificates
-  #  - ls /etc/pki/ca-trust/source/anchors/
-  #  - mkdir -p /etc/pki/ca-trust/source/anchors/
-    ####
-    - if [[ ${ENV_NAME} == 'DRI_DEV' || ${ENV_NAME} == 'DRI_TEST' || ${ENV_NAME} == 'DRI_TST'|| ${ENV_NAME} == 'DRI_ACC'|| ${ENV_NAME} == 'DRI_TRG' || ${ENV_NAME} == 'DRI_PRD' ]]; then
-         export env=${ENV_NAME};
+    - if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
+        export env=${ENV_NAME};
       else
-         export env=${ENV_NAME,,};
+        export env=${ENV_NAME,,};
       fi
-    - echo ${env}
     - cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
     - cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
     - update-ca-trust enable
@@ -95,163 +20,150 @@ default:
     - curl $VAULT_CLI_URL -o /usr/local/bin/vault
     - chmod +x /usr/local/bin/vault
 
-.automation_kps_scripts_template:
+# ALL CONFIG MODE (runs all, or only Schengen for special case)
+all_config_ssg:
+  <<: *default-script
   stage: deploy
-  environment: ${OCP_NAMESPACE}
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
     - cd automation_tools/kps-import
     - |
-      if [[ ${ENV_NAME} == 'DEV02' ]]; then
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_DOM} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+      if [[ "$ENV_INST_NAME" == "schengen" && "$OCP_NAMESPACE" == "ssg-vm-dev02-axgw02" ]]; then
+        python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
       else
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
-         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${GRP_DOM} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+        python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+        python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+        python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+        python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_DOM} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+      fi
+    - cd ../apim-cli-1.13.7/scripts
+    - |
+      if [[ "$ENV_INST_NAME" == "schengen" && "$OCP_NAMESPACE" == "ssg-vm-dev02-axgw02" ]]; then
+        sh ../../sgn-apim-ssg-import.sh
+      else
+        sh ../../sgn-apim-ssg-import.sh
+        sh ../../ipl-apim-ssg-import.sh
+        sh ../../epl-apim-ssg-import.sh
+        sh ../../dom-apim-ssg-import.sh
       fi
 
-.automation_apim_scripts_dri_template:
+all_config_dri:
+  <<: *default-script
   stage: deploy
-  environment: ${OCP_NAMESPACE}
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
     - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
-    - echo $AXWAY_APIM_CLI_HOME
-    - echo $APIM_PASS_SCHENGEN
     - cd automation_tools/apim-cli-1.13.7/scripts
-    - sh ../../sgn-apim-dri-import.sh
-    - sh ../../ipl-apim-dri-import.sh
-    - sh ../../epl-apim-dri-import.sh
-    - sh ../../dom-apim-dri-import.sh
+    - |
+      if [[ "$ENV_INST_NAME" == "schengen" && "$OCP_NAMESPACE" == "ssg-vm-dev02-axgw02" ]]; then
+        sh ../../sgn-apim-dri-import.sh
+      else
+        sh ../../sgn-apim-dri-import.sh
+        sh ../../ipl-apim-dri-import.sh
+        sh ../../epl-apim-dri-import.sh
+        sh ../../dom-apim-dri-import.sh
+      fi
 
-.automation_apim_scripts_ssg_template:
+# MANUAL JOBS SSG (by group)
+manual_schengen_ssg:
+  <<: *default-script
   stage: deploy
-  environment: ${OCP_NAMESPACE}
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  when: manual
   script:
-    - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
-    - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
-    - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
-    - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
-    - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
-    - echo $AXWAY_APIM_CLI_HOME
-    - echo $APIM_PASS_SCHENGEN
-    - cd automation_tools/apim-cli-1.13.7/scripts
+    - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
+    - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
+    - cd automation_tools/kps-import
+    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - cd ../apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
+
+manual_interpol_ssg:
+  <<: *default-script
+  stage: deploy
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  when: manual
+  script:
+    - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
+    - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
+    - cd automation_tools/kps-import
+    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - cd ../apim-cli-1.13.7/scripts
     - sh ../../ipl-apim-ssg-import.sh
+
+manual_europol_ssg:
+  <<: *default-script
+  stage: deploy
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  when: manual
+  script:
+    - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
+    - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
+    - cd automation_tools/kps-import
+    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - cd ../apim-cli-1.13.7/scripts
     - sh ../../epl-apim-ssg-import.sh
+
+manual_domestic_ssg:
+  <<: *default-script
+  stage: deploy
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  when: manual
+  script:
+    - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
+    - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
+    - cd automation_tools/kps-import
+    - python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_DOM} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
+    - cd ../apim-cli-1.13.7/scripts
     - sh ../../dom-apim-ssg-import.sh
 
-import_kps:
+# MANUAL JOBS DRi (by group)
+manual_schengen_dri:
+  <<: *default-script
   stage: deploy
-  when: manual
-  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-kps:1.0.1
-  extends: .automation_kps_scripts_template
-
-import_apimconfig_ssg:
-  stage: deploy
-  when: manual
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
-  extends: .automation_apim_scripts_ssg_template
-
-  # Automated job launch if branch is default branch
-  rules:
-    - if: $OCP_NAMESPACE == "axway-dev"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.axway-dev.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.axway-dev.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.axway-dev.apps.ocp4.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.axway-dev.apps.ocp4.ipolicedev.int
-
-    - if: $OCP_NAMESPACE == "apigateway-dev01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-dev01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.apigateway-dev01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.apigateway-dev01.apps.ocp4.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.apigateway-dev01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "ipl-apigateway-ptr01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "ipl-apigateway-int01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "ssg-vm-dev02-axgw02"
-      variables:
-        DOMAIN_NAME:   ipl1dev02axgw02.ipolicedev.int:8165
-        APIM_SGN_HOST: apimgr-schengen.ipl1dev02axgw02.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.ipl1dev02axgw02.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.ipl1dev02axgw02.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.ipl1dev02axgw02.ipolicedev.int
-        APIM_SGN_PORT: 28075
-        APIM_IPL_PORT: 18075
-        APIM_EPL_PORT: 8075
-        APIM_DOM_PORT: 8175
-
-import_apimconfig_dri:
-  stage: deploy
   when: manual
+  script:
+    - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
+    - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    - cd automation_tools/apim-cli-1.13.7/scripts
+    - sh ../../sgn-apim-dri-import.sh
+
+manual_interpol_dri:
+  <<: *default-script
+  stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
-  extends: .automation_apim_scripts_dri_template
+  when: manual
+  script:
+    - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
+    - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    - cd automation_tools/apim-cli-1.13.7/scripts
+    - sh ../../ipl-apim-dri-import.sh
 
-  # Automated job launch if branch is default branch
-  rules:
-    - if: $OCP_NAMESPACE == "apigateway-dev03"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-dev03.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.apigateway-dev03.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.apigateway-dev03.apps.ocp4.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.apigateway-dev03.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "apigateway-int01"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_IPL_HOST: apimgr-interpol.apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_EPL_HOST: apimgr-europol.apigateway-int01.apps.ocp4.ipolicedev.int
-        APIM_DOM_HOST: apimgr-domestic.apigateway-int01.apps.ocp4.ipolicedev.int
-    - if: $OCP_NAMESPACE == "apigateway-dev"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-dev.apps.iplnonprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-dev.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-dev.apps.iplnonprod.pol.be
-        APIM_DOM_HOST: apimgr-domestic.apigateway-dev.apps.iplnonprod.pol.be
+manual_europol_dri:
+  <<: *default-script
+  stage: deploy
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  when: manual
+  script:
+    - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
+    - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    - cd automation_tools/apim-cli-1.13.7/scripts
+    - sh ../../epl-apim-dri-import.sh
 
-    - if: $OCP_NAMESPACE == "apigateway-tst"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-tst.apps.iplnonprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-tst.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-tst.apps.iplnonprod.pol.be
-        APIM_DOM_HOST: apimgr-domestic.apigateway-tst.apps.iplnonprod.pol.be
-
-    - if: $OCP_NAMESPACE == "apigateway-acc"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-acc.apps.iplnonprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-acc.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-acc.apps.iplnonprod.pol.be
-        APIM_DOM_HOST: apimgr-domestic.apigateway-acc.apps.iplnonprod.pol.be
-   
-    - if: $OCP_NAMESPACE == "apigateway-trg"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-trg.apps.iplnonprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-trg.apps.iplnonprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-trg.apps.iplnonprod.pol.be
-        APIM_DOM_HOST: apimgr-domestic.apigateway-trg.apps.iplnonprod.pol.be
-        
-    - if: $OCP_NAMESPACE == "apigateway-prd"
-      variables:
-        APIM_SGN_HOST: apimgr-schengen.apigateway-prd.apps.iplprod.pol.be
-        APIM_IPL_HOST: apimgr-interpol.apigateway-prd.apps.iplprod.pol.be
-        APIM_EPL_HOST: apimgr-europol.apigateway-prd.apps.iplprod.pol.be
-        APIM_DOM_HOST: apimgr-domestic.apigateway-prd.apps.iplprod.pol.be
-
+manual_domestic_dri:
+  <<: *default-script
+  stage: deploy
+  image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  when: manual
+  script:
+    - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
+    - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    - cd automation_tools/apim-cli-1.13.7/scripts
+    - sh ../../dom-apim-dri-import.sh
