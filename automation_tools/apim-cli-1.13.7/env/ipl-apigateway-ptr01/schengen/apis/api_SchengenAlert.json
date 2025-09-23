@@ -81,6 +81,6 @@
 	],
     "tags": {},
     "apiSpecification": {
-        "resource": "https://apitraffic-schengen.apitraffic-schengen.${OCP_NAMESPACE}.${DOMAIN}/cams/ws/schengenalert?wsdl"
+        "resource": "https://apitraffic-schengen.${OCP_NAMESPACE}.${DOMAIN}/cams/ws/schengenalert?wsdl"
     }
 }
