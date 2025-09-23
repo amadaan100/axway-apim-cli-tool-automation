@@ -248,7 +248,7 @@ default:
     #        -e 's|\${OCP_NAMESPACE_HOST}|'$OCP_NAMESPACE_HOST'|g' \
     #        automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - |
-      # Replace placeholders in all JSON files under ssg-vm-dev02-axgw02
+      # Replace placeholders in all JSON files under 
       find automation_tools/apim-cli-1.13.7/env/ \
         -type f -name "*.json" \
         -exec sed -i \
@@ -259,7 +259,7 @@ default:
     
       echo "✅ Updated Environment variables in all JSON files"
     - echo "===== JSON after variable replacement ====="
-    - cat automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
+    - cat automation_tools/apim-cli-1.13.7/env/ipl-apigateway-ptr01/schengen/apis/api_SchengenAlert.json
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-ssg-import.sh
     - sh ../../ipl-apim-ssg-import.sh
