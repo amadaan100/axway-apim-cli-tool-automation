@@ -29,7 +29,7 @@ bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h 
 echo "DEBUG: Importing API from file: ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json"
 
 # Debug: Print first 50 lines of the JSON so CI logs don’t explode
-head -50 ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json
+head -200 ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json
 
 bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json
 bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenForm.json
