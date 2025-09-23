@@ -231,11 +231,22 @@ default:
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
     - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
+    #- |
+    #    sed -i \
+    #        -e 's|\${DOMAIN}|'$DOMAIN'|g' \
+    #        -e 's|\${OCP_NAMESPACE_HOST}|'$OCP_NAMESPACE_HOST'|g' \
+    #        automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - |
-        sed -i \
-            -e 's|\${DOMAIN}|'$DOMAIN'|g' \
-            -e 's|\${OCP_NAMESPACE_HOST}|'$OCP_NAMESPACE_HOST'|g' \
-            automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
+      # Replace placeholders in all JSON files under ssg-vm-dev02-axgw02
+      find automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/ \
+        -type f -name "*.json" \
+        -exec sed -i \
+            -e "s|\${DOMAIN}|$DOMAIN|g" \
+            -e "s|\${IPoliceEnvironment}|$IPoliceEnvironment|g" \
+            -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
+            -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
+    
+      echo "✅ Updated Environment variables in all JSON files"
     - echo "===== JSON after variable replacement ====="
     - cat automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - cd automation_tools/apim-cli-1.13.7/scripts
