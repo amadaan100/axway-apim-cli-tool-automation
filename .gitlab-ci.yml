@@ -1,10 +1,38 @@
 variables:
-  # ...existing variables and group definitions...
+  ENV_INST_NAME:
+    description: "Select group for import"
+    value: "schengen"
+    options:
+      - "schengen"
+      - "interpol"
+      - "europol"
+      - "domestic"
+  OCP_NAMESPACE:
+    description: "Select OpenShift target namespace"
+    value: "apigateway-dev01"
+    options:
+      - "axway-dev"
+      - "apigateway-dev01"
+      - "ipl-apigateway-dev02"
+      - "apigateway-dev03"
+      - "apigateway-dev"
+      - "apigateway-tst"
+      - "apigateway-acc"
+      - "apigateway-trg"
+      - "apigateway-prd"
+      - "ipl-apigateway-ptr01"
+      - "ipl-apigateway-int01"
+      - "ssg-vm-dev02-axgw02"
+  PIPELINE_TYPE:
+    description: "What do you want to import?"
+    value: "SSG"
+    options:
+      - "SSG"
+      - "DRi"
 
 stages:
   - deploy
 
-# Shared setup for jobs
 .default-script: &default-script
   image: $DOCKER_REGISTRY/executors/ubi9-ansible:1.1
   before_script:
@@ -20,17 +48,21 @@ stages:
     - curl $VAULT_CLI_URL -o /usr/local/bin/vault
     - chmod +x /usr/local/bin/vault
 
-# ALL CONFIG MODE (runs all, or only Schengen for special case)
+# ALL CONFIG SSG AUTO
 all_config_ssg:
   <<: *default-script
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  rules:
+    - if: '$PIPELINE_TYPE == "SSG"'
+      when: on_success
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
     - cd automation_tools/kps-import
     - |
       if [[ "$ENV_INST_NAME" == "schengen" && "$OCP_NAMESPACE" == "ssg-vm-dev02-axgw02" ]]; then
+        echo "Running Schengen SSG only (special case)"
         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
       else
         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
@@ -49,10 +81,14 @@ all_config_ssg:
         sh ../../dom-apim-ssg-import.sh
       fi
 
+# ALL CONFIG DRi AUTO
 all_config_dri:
   <<: *default-script
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  rules:
+    - if: '$PIPELINE_TYPE == "DRi"'
+      when: on_success
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
@@ -62,6 +98,7 @@ all_config_dri:
     - cd automation_tools/apim-cli-1.13.7/scripts
     - |
       if [[ "$ENV_INST_NAME" == "schengen" && "$OCP_NAMESPACE" == "ssg-vm-dev02-axgw02" ]]; then
+        echo "Running Schengen DRi only (special case)"
         sh ../../sgn-apim-dri-import.sh
       else
         sh ../../sgn-apim-dri-import.sh
@@ -70,12 +107,18 @@ all_config_dri:
         sh ../../dom-apim-dri-import.sh
       fi
 
-# MANUAL JOBS SSG (by group)
+##############################
+#      MANUAL SSG
+##############################
+
 manual_schengen_ssg:
   <<: *default-script
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "SSG" && $ENV_INST_NAME == "schengen"'
+      when: manual
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
@@ -89,6 +132,9 @@ manual_interpol_ssg:
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "SSG" && $ENV_INST_NAME == "interpol"'
+      when: manual
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
@@ -102,6 +148,9 @@ manual_europol_ssg:
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "SSG" && $ENV_INST_NAME == "europol"'
+      when: manual
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
@@ -115,6 +164,9 @@ manual_domestic_ssg:
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "SSG" && $ENV_INST_NAME == "domestic"'
+      when: manual
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
@@ -123,12 +175,18 @@ manual_domestic_ssg:
     - cd ../apim-cli-1.13.7/scripts
     - sh ../../dom-apim-ssg-import.sh
 
-# MANUAL JOBS DRi (by group)
+##############################
+#      MANUAL DRi
+##############################
+
 manual_schengen_dri:
   <<: *default-script
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "DRi" && $ENV_INST_NAME == "schengen"'
+      when: manual
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
@@ -140,6 +198,9 @@ manual_interpol_dri:
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "DRi" && $ENV_INST_NAME == "interpol"'
+      when: manual
   script:
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
@@ -151,6 +212,9 @@ manual_europol_dri:
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "DRi" && $ENV_INST_NAME == "europol"'
+      when: manual
   script:
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
@@ -162,6 +226,9 @@ manual_domestic_dri:
   stage: deploy
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   when: manual
+  rules:
+    - if: '$PIPELINE_TYPE == "DRi" && $ENV_INST_NAME == "domestic"'
+      when: manual
   script:
     - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
