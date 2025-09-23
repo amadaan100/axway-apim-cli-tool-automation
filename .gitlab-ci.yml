@@ -32,7 +32,7 @@ variables:
       - "DRI_ACC"
       - "DRI_TRG"
       - "DRI_PRD"
-    description: "target Environment (used in vault path)"
+    #description: "target Environment (used in vault path)"
 
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
