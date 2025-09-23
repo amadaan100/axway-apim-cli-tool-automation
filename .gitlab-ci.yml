@@ -189,7 +189,7 @@ import_apimconfig_ssg:
         APIM_DOM_HOST: apimgr-domestic.ipl-apigateway-int01.apps.ocp4.ipolicedev.int
     - if: $OCP_NAMESPACE == "ssg-vm-dev02-axgw02"
       variables:
-        DOMAIN_NAME:   ipl1dev02axgw02.ipolicedev.int:8165
+        DOMAIN_NAME:   ipl1dev02axgw02.ipolicedev.int:28065
         APIM_SGN_HOST: apimgr-schengen.ipl1dev02axgw02.ipolicedev.int
         APIM_IPL_HOST: apimgr-interpol.ipl1dev02axgw02.ipolicedev.int
         APIM_EPL_HOST: apimgr-europol.ipl1dev02axgw02.ipolicedev.int
