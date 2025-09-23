@@ -5,7 +5,7 @@
     "clientOrganizations": [
         "NicheRMS"
     ],
-    "vhost": "apitraffic-schengen.${DOMAIN}:${APIM_SGN_PORT}",
+"vhost": "apitraffic-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}:28065",
     "state": "published",
     "corsProfiles": [
         {
@@ -81,6 +81,6 @@
 	],
     "tags": {},
     "apiSpecification": {
-        "resource": "https://apitraffic-schengen.${DOMAIN}:${APIM_SGN_PORT}/cams/ws/schengenalert?WSDL"
+        "resource": "https://apitraffic-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}:28065/cams/ws/schengenalert?WSDL"
     }
 }

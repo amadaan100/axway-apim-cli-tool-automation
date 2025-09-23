@@ -2,6 +2,22 @@ variables:
   VAULT_FILE: $CI_PROJECT_DIR/vault/vault.yml
   VAULT_CLI_URL: "https://$NEXUS_REPOSITORY/repository/devops-repository/tools/vault/1.15.0/vault"
   VAULT_CACERT: "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
+  IPoliceEnvironment:
+    value: "SSG-PTR01"
+    description: "Target namespace"
+    options:
+      #- "axway-dev"
+      #- "apigateway-dev01"
+      #- "ipl-apigateway-dev02"
+      - "DRI-DEV03"
+      - "DRI-DEV"
+      - "DRI-TST"
+      - "DRI-ACC"
+      - "DRI-TRG"
+      - "DRI-PRD"
+      - "SSG-PTR01"
+      - "SSG-INT01"
+      - "Dev02AXGW02"
   OCP_NAMESPACE:
     value: "apigateway-dev01"
     options:
@@ -17,7 +33,6 @@ variables:
       - "ipl-apigateway-ptr01"
       - "ipl-apigateway-int01"
       - "ssg-vm-dev02-axgw02"
-    description: "openshift target namespace"
   ENV_NAME:
     value: "DEV01"
     options:
@@ -86,47 +101,59 @@ default:
       case "${OCP_NAMESPACE}" in
         axway-dev)
           export ENV_NAME="AXWAY_DEV"
+          OCP_NAMESPACE="axway-dev"
           DOMAIN="axway-dev.apps.ocp4.ipolicedev.int"
           ;;
         apigateway-dev01)
           export ENV_NAME="DEV01"
+          OCP_NAMESPACE="apigateway-dev01"
           DOMAIN="apigateway-dev01.apps.ocp4.ipolicedev.int"
           ;;
         ipl-apigateway-ptr01)
           export ENV_NAME="PTR01"
+          OCP_NAMESPACE="ipl-apigateway-ptr01"
           DOMAIN="ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int"
           ;;
         ipl-apigateway-int01)
           export ENV_NAME="INT01"
+          OCP_NAMESPACE="ipl-apigateway-int01"
           DOMAIN="ipl-apigateway-int01.apps.ocp4.ipolicedev.int"
           ;;
         apigateway-dev03)
           export ENV_NAME="DEV03"
+          OCP_NAMESPACE="apigateway-dev03"
           DOMAIN="apigateway-dev03.apps.ocp4.ipolicedev.int"
           ;;
         apigateway-dev)
           export ENV_NAME="DEV"
+          OCP_NAMESPACE="apigateway-dev"
           DOMAIN="apigateway-dev.apps.iplnonprod.pol.be"
           ;;
         apigateway-tst)
           export ENV_NAME="TST"
+          OCP_NAMESPACE="apigateway-tst"
           DOMAIN="apigateway-tst.apps.iplnonprod.pol.be"
           ;;
         apigateway-acc)
           export ENV_NAME="ACC"
+          OCP_NAMESPACE="apigateway-acc"
           DOMAIN="apigateway-acc.apps.iplnonprod.pol.be"
           ;;
         apigateway-trg)
           export ENV_NAME="TRG"
+          OCP_NAMESPACE="apigateway-trg"
           DOMAIN="apigateway-trg.apps.iplnonprod.pol.be"
           ;;
         apigateway-prd)
           export ENV_NAME="PRD"
+          OCP_NAMESPACE="apigateway-prd"
           DOMAIN="apigateway-prd.apps.iplprod.pol.be"
           ;;
         ssg-vm-dev02-axgw02)
           export ENV_NAME="DEV02"
-          DOMAIN="ipl1dev02axgw02.ipolicedev.int"
+          OCP_NAMESPACE="ssg-vm-dev02-axgw02"
+          OCP_NAMESPACE_HOST="ipl1dev02axgw02"
+          DOMAIN="ipolicedev.int"
           export APIM_SGN_PORT=28075
           export APIM_IPL_PORT=18075
           export APIM_EPL_PORT=8075
