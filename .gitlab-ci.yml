@@ -249,7 +249,7 @@ default:
     #        automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - |
       # Replace placeholders in all JSON files under ssg-vm-dev02-axgw02
-      find automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/ \
+      find automation_tools/apim-cli-1.13.7/env/ \
         -type f -name "*.json" \
         -exec sed -i \
             -e "s|\${DOMAIN}|$DOMAIN|g" \
