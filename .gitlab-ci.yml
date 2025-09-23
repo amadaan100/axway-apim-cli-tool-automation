@@ -218,7 +218,7 @@ default:
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - |
       # Replace placeholders in all JSON files under ssg-vm-dev02-axgw02
-      find automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/ \
+      find automation_tools/apim-cli-1.13.7/env/ \
         -type f -name "*.json" \
         -exec sed -i \
             -e "s|\${DOMAIN}|$DOMAIN|g" \
