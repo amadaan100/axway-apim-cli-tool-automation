@@ -112,7 +112,7 @@ default:
         SSG-PTR01)
           export ENV_NAME="PTR01"
           OCP_NAMESPACE="ipl-apigateway-ptr01"
-          DOMAIN="ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int"
+          DOMAIN="apps.ocp4.ipolicedev.int"
           ;;
         SSG-INT01)
           export ENV_NAME="INT01"
