@@ -98,7 +98,7 @@ default:
       chmod +x /usr/local/bin/vault
 
       # Map OCP_NAMESPACE → ENV_NAME + APIM hosts
-      case "${OCP_NAMESPACE}" in
+      case "${IPoliceEnvironment}" in
         axway-dev)
           export ENV_NAME="AXWAY_DEV"
           OCP_NAMESPACE="axway-dev"
@@ -109,47 +109,47 @@ default:
           OCP_NAMESPACE="apigateway-dev01"
           DOMAIN="apigateway-dev01.apps.ocp4.ipolicedev.int"
           ;;
-        ipl-apigateway-ptr01)
+        SSG-PTR01)
           export ENV_NAME="PTR01"
           OCP_NAMESPACE="ipl-apigateway-ptr01"
           DOMAIN="ipl-apigateway-ptr01.apps.ocp4.ipolicedev.int"
           ;;
-        ipl-apigateway-int01)
+        SSG-INT01)
           export ENV_NAME="INT01"
           OCP_NAMESPACE="ipl-apigateway-int01"
           DOMAIN="ipl-apigateway-int01.apps.ocp4.ipolicedev.int"
           ;;
-        apigateway-dev03)
+        DRI-DEV03)
           export ENV_NAME="DEV03"
           OCP_NAMESPACE="apigateway-dev03"
           DOMAIN="apigateway-dev03.apps.ocp4.ipolicedev.int"
           ;;
-        apigateway-dev)
+        DRI-DEV)
           export ENV_NAME="DEV"
           OCP_NAMESPACE="apigateway-dev"
           DOMAIN="apigateway-dev.apps.iplnonprod.pol.be"
           ;;
-        apigateway-tst)
+        DRI-TST)
           export ENV_NAME="TST"
           OCP_NAMESPACE="apigateway-tst"
           DOMAIN="apigateway-tst.apps.iplnonprod.pol.be"
           ;;
-        apigateway-acc)
+        DRI-ACC)
           export ENV_NAME="ACC"
           OCP_NAMESPACE="apigateway-acc"
           DOMAIN="apigateway-acc.apps.iplnonprod.pol.be"
           ;;
-        apigateway-trg)
+        DRI-TRG)
           export ENV_NAME="TRG"
           OCP_NAMESPACE="apigateway-trg"
           DOMAIN="apigateway-trg.apps.iplnonprod.pol.be"
           ;;
-        apigateway-prd)
+        DRI-PRD)
           export ENV_NAME="PRD"
           OCP_NAMESPACE="apigateway-prd"
           DOMAIN="apigateway-prd.apps.iplprod.pol.be"
           ;;
-        ssg-vm-dev02-axgw02)
+        Dev02AXGW02)
           export ENV_NAME="DEV02"
           OCP_NAMESPACE="ssg-vm-dev02-axgw02"
           OCP_NAMESPACE_HOST="ipl1dev02axgw02"
