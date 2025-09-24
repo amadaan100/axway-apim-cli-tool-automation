@@ -75,7 +75,8 @@ default:
           export ENV_NAME="DEV03"
           OCP_NAMESPACE="apigateway-dev03"
           DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;DOMAIN="apps.ocp4.ipolicedev.int"
+          DOMAIN="apps.ocp4.ipolicedev.int"
+          ;;
         DRI-DEV)
           export ENV_NAME="DEV"
           OCP_NAMESPACE="apigateway-dev"
