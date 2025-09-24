@@ -261,10 +261,33 @@ default:
     - echo "===== JSON after variable replacement ====="
     - cat automation_tools/apim-cli-1.13.7/env/ipl-apigateway-ptr01/schengen/apis/api_SchengenAlert.json
     - cd automation_tools/apim-cli-1.13.7/scripts
-    - sh ../../sgn-apim-ssg-import.sh
-    - sh ../../ipl-apim-ssg-import.sh
-    - sh ../../epl-apim-ssg-import.sh
-    - sh ../../dom-apim-ssg-import.sh
+    - |
+      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+        sh ../../Scriptbash/sgn-apim-ssg-import.sh
+        sh ../../Scriptbash/ipl-apim-ssg-import.sh
+        sh ../../Scriptbash/epl-apim-ssg-import.sh
+        sh ../../Scriptbash/dom-apim-ssg-import.sh
+      else
+        sh ../../sgn-apim-ssg-import.sh
+        sh ../../ipl-apim-ssg-import.sh
+        sh ../../epl-apim-ssg-import.sh
+        sh ../../dom-apim-ssg-import.sh
+      fi
+    #if [[ ${ENV_NAME} == 'DEV02' ]]; then
+    #    - sh ../../Scriptbash/sgn-apim-ssg-import.sh
+    #    - sh ../../Scriptbash/ipl-apim-ssg-import.sh
+    #    - sh ../../Scriptbash/epl-apim-ssg-import.sh
+    #    - sh ../../Scriptbash/dom-apim-ssg-import.sh
+    #  else
+    #    - sh ../../sgn-apim-ssg-import.sh
+    #    - sh ../../ipl-apim-ssg-import.sh
+    #    - sh ../../epl-apim-ssg-import.sh
+    #    - sh ../../dom-apim-ssg-import.sh
+    #  fi
+    #- sh ../../sgn-apim-ssg-import.sh
+    #- sh ../../ipl-apim-ssg-import.sh
+    #- sh ../../epl-apim-ssg-import.sh
+    #- sh ../../dom-apim-ssg-import.sh
 
 import_kps:
   stage: deploy
