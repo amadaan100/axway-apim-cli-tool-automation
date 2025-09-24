@@ -18,35 +18,35 @@ variables:
       - "SSG-PTR01"
       - "SSG-INT01"
       - "Dev02AXGW02"
-  #OCP_NAMESPACE:
-    #value: "apigateway-dev01"
-    #options:
-      #- "axway-dev"
-      #- "apigateway-dev01"
-      #- "ipl-apigateway-dev02"
-      #- "apigateway-dev03"
-      #- "apigateway-dev"
-      #- "apigateway-tst"
-      #- "apigateway-acc"
-      #- "apigateway-trg"
-      #- "apigateway-prd"
-      #- "ipl-apigateway-ptr01"
-      #- "ipl-apigateway-int01"
-      #- "ssg-vm-dev02-axgw02"
-  #ENV_NAME:
-    #value: "DEV01"
-    #options:
-      #- "AXWAY_DEV"
-      #- "DEV01"
-      #- "DEV02"
-      #- "PTR01"
-      #- "INT01"
-      #- "PTR01"
-      #- "DRI_DEV"
-      #- "DRI_TEST"
-      #- "DRI_ACC"
-      #- "DRI_TRG"
-      #- "DRI_PRD"
+  OCP_NAMESPACE:
+    value: "apigateway-dev01"
+    options:
+      - "axway-dev"
+      - "apigateway-dev01"
+      - "ipl-apigateway-dev02"
+      - "apigateway-dev03"
+      - "apigateway-dev"
+      - "apigateway-tst"
+      - "apigateway-acc"
+      - "apigateway-trg"
+      - "apigateway-prd"
+      - "ipl-apigateway-ptr01"
+      - "ipl-apigateway-int01"
+      - "ssg-vm-dev02-axgw02"
+  ENV_NAME:
+    value: "DEV01"
+    options:
+      - "AXWAY_DEV"
+      - "DEV01"
+      - "DEV02"
+      - "PTR01"
+      - "INT01"
+      - "PTR01"
+      - "DRI_DEV"
+      - "DRI_TEST"
+      - "DRI_ACC"
+      - "DRI_TRG"
+      - "DRI_PRD"
     #description: "target Environment (used in vault path)"
 
   GRP_SGN: apigw-schengen
@@ -79,7 +79,6 @@ default:
     - ocp
   before_script:
     - |
-
       # Map OCP_NAMESPACE → ENV_NAME + APIM hosts
       case "${IPoliceEnvironment}" in
         axway-dev)
@@ -143,7 +142,6 @@ default:
           export APIM_DOM_PORT=8175
           ;;
       esac
-
       # Normalize ENV_NAME (lowercase unless DRI_xxx)
       if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
         export env=${ENV_NAME}
@@ -163,8 +161,6 @@ default:
       chmod +x /usr/local/bin/vault
 
       
-      
-
 
       # Build APIM hosts
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
@@ -231,7 +227,7 @@ default:
             -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
             -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
     
-      echo " Updated Environment variables in all JSON files"
+      echo "✅ Updated Environment variables in all JSON files"
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-dri-import.sh
     - sh ../../ipl-apim-dri-import.sh
@@ -262,13 +258,16 @@ default:
             -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
             -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
     
-      echo " Updated Environment variables in all JSON files"
+      echo "✅ Updated Environment variables in all JSON files"
     - echo "===== JSON after variable replacement ====="
     - cat automation_tools/apim-cli-1.13.7/env/ipl-apigateway-ptr01/schengen/apis/api_SchengenAlert.json
     - cd automation_tools/apim-cli-1.13.7/scripts
     - |
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
-        sh ../../sgn-apim-dev02-ssg-import.sh
+        sh ../../Scriptbash/sgn-apim-ssg-import.sh
+        sh ../../Scriptbash/ipl-apim-ssg-import.sh
+        sh ../../Scriptbash/epl-apim-ssg-import.sh
+        sh ../../Scriptbash/dom-apim-ssg-import.sh
       else
         sh ../../sgn-apim-ssg-import.sh
         sh ../../ipl-apim-ssg-import.sh
