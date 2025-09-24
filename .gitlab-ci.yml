@@ -236,10 +236,10 @@ default:
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
         sh ../../bash-scripts/sgn-apim-dev02-ssg-import.sh
       else
-        sh ../../bash-scripts/sgn/sgn-apim-ssg-import.sh
-        sh ../../bash-scripts/sgn/ipl-apim-ssg-import.sh
-        sh ../../bash-scripts/sgn/epl-apim-ssg-import.sh
-        sh ../../bash-scripts/sgn/dom-apim-ssg-import.sh
+        sh ../../bash-scripts/ssg/sgn-apim-ssg-import.sh
+        sh ../../bash-scripts/ssg/ipl-apim-ssg-import.sh
+        sh ../../bash-scripts/ssg/epl-apim-ssg-import.sh
+        sh ../../bash-scripts/ssg/dom-apim-ssg-import.sh
       fi
     #if [[ ${ENV_NAME} == 'DEV02' ]]; then
     #    - sh ../../Scriptbash/sgn-apim-ssg-import.sh
