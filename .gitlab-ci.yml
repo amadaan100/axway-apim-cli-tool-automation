@@ -17,6 +17,7 @@ variables:
       - "Dev02AXGW02"
   OCP_NAMESPACE:
     value: "apigateway-dev01"
+    description: "Target namespace"
     options:
       - "axway-dev"
       - "apigateway-dev01"
@@ -32,6 +33,7 @@ variables:
       - "ssg-vm-dev02-axgw02"
   ENV_NAME:
     value: "DEV01"
+    description: "Target namespace"
     options:
       - "AXWAY_DEV"
       - "DEV01"
