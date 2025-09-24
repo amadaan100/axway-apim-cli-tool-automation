@@ -4,7 +4,7 @@
 PORT=${APIM_EPL_PORT:-443}
 
 # Import API Manager settings
-bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/settings/apimanager-epl-config.json
 
 # Delete existing applications
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -force
@@ -20,17 +20,17 @@ bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROP
 bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -force
 
 # Import organizations
-bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_AxwayAdmin.json
-bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_CaMS.json
-bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_NicheRMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/orgs/organization_AxwayAdmin.json
+bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/orgs/organization_CaMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/orgs/organization_NicheRMS.json
 
 # Import APIs
-bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apis/api_EuropolInfoEx.json
-bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/europol/specs/ClearCache.json
-bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/europol/specs/NicheHealthCheck.json
+bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/apis/api_EuropolInfoEx.json
+bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/apis/api_ClearCache.json -a ../env/ssg_classic/europol/specs/ClearCache.json
+bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/apis/api_NicheHealthCheck.json -a ../env/ssg_classic/europol/specs/NicheHealthCheck.json
 
 # Import applications
-bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apps/application_NicheRMS.json
+bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/apps/application_NicheRMS.json
 
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
@@ -40,9 +40,9 @@ response=$(curl -k -v -X GET --location "https://$APIM_EPL_HOST:$APIM_EPL_PORT/a
 echo "response: $response"
 
 export NICHE_APP_EPL_API_KEY=$(echo $response | jq -r '.[0].id')
-echo"NICHE_API_KEY: $NICHE_APP_EPL_API_KEY"
+echo "NICHE_API_KEY: $NICHE_APP_EPL_API_KEY"
 echo $NICHE_APP_EPL_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_europol apikey_NicheApp=${NICHE_APP_EPL_API_KEY}
 
-bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
-bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apps/application_TestingApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/apps/application_SystemApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg_classic/europol/apps/application_TestingApp.json

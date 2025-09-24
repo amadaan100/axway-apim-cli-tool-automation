@@ -4,13 +4,6 @@
 	"organization": "CaMS",
 	"enabled": true,
 	"description":"Niche Consumer Application for CaMS Interface",
-	"credentials": [{
-		"credentialType": "apikeys",
-		"enabled": true,
-		"secret": "005f0f72-0417-4b68-8257-cbca65615cbe",
-		"corsOrigins": ["*"],
-		"apiKey": "44058955-897f-4dea-9956-fd01db18c65c"
-	}],
 	"appQuota": {
 		"restrictions": [{
 			"api": "*",
@@ -32,7 +25,6 @@
 		"apiName": "InterpolPersonAlert"
 	}],
 	"permissions": []
-
 
 
 }

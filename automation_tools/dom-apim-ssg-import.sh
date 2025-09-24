@@ -4,7 +4,7 @@
 PORT=${APIM_DOM_PORT:-443}
 
 # Import settings to the API Manager
-bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/settings/apimanager-dom-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/settings/apimanager-dom-config.json
 
 # Delete existing applications
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -force
@@ -20,20 +20,20 @@ bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOME
 bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -force
 
 # Re-import settings to the API Manager
-bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/settings/apimanager-dom-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/settings/apimanager-dom-config.json
 
 # Re-import organizations
-bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/orgs/organization_AxwayAdmin.json
-bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/orgs/organization_CaMS.json
-bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/orgs/organization_NicheRMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/orgs/organization_AxwayAdmin.json
+bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/orgs/organization_CaMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/orgs/organization_NicheRMS.json
 
 # Re-import APIs
-bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apis/api_Domesticemail.json
-bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/domestic/specs/ClearCache.json
-bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/domestic/specs/NicheHealthCheck.json
+bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/apis/api_Domesticemail.json
+bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/apis/api_ClearCache.json -a ../env/ssg_classic/domestic/specs/ClearCache.json
+bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/apis/api_NicheHealthCheck.json -a ../env/ssg_classic/domestic/specs/NicheHealthCheck.json
 
 # Re-import NicheRMS application
-bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apps/application_NicheRMS.json
+bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/apps/application_NicheRMS.json
 
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
@@ -43,12 +43,12 @@ response=$(curl -k -v -X GET --location "https://$APIM_DOM_HOST:$APIM_DOM_PORT/a
 echo "response: $response"
 
 export NICHE_APP_DOM_API_KEY=$(echo $response | jq -r '.[0].id')
-echo"NICHE_API_KEY: $NICHE_APP_DOM_API_KEY"
+echo "NICHE_API_KEY: $NICHE_APP_DOM_API_KEY"
 echo $NICHE_APP_DOM_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_domestic apikey_NicheApp=${NICHE_APP_DOM_API_KEY}
 
 # Re-import SystemApp application
-bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apps/application_SystemApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/apps/application_SystemApp.json
 
 # Re-import TestingApp application
-bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apps/application_TestingApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg_classic/domestic/apps/application_TestingApp.json

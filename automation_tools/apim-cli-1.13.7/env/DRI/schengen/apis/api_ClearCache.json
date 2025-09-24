@@ -1,5 +1,4 @@
 {
-
 	"organization": "AxwayAdmin",
 	"name": "ClearCache",
 	"version": "1.0",
@@ -68,8 +67,7 @@
 		}
 	},
 	"serviceProfiles": {
-		"_default": {
-			
+		"_default": {		
 			"basePath": "http://localhost:8080"
 		}
 	},
