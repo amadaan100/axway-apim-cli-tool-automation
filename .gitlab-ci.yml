@@ -79,15 +79,6 @@ default:
     - ocp
   before_script:
     - |
-      # Install CA certs
-      cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
-      cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
-      update-ca-trust enable
-      update-ca-trust extract
-
-      # Download Vault CLI
-      curl -sSL $VAULT_CLI_URL -o /usr/local/bin/vault
-      chmod +x /usr/local/bin/vault
 
       # Map OCP_NAMESPACE → ENV_NAME + APIM hosts
       case "${IPoliceEnvironment}" in
@@ -152,7 +143,7 @@ default:
           export APIM_DOM_PORT=8175
           ;;
       esac
-      
+
       # Normalize ENV_NAME (lowercase unless DRI_xxx)
       if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
         export env=${ENV_NAME}
@@ -160,6 +151,20 @@ default:
         export env=${ENV_NAME,,}
       fi
       echo "Resolved env=${env}"
+
+      # Install CA certs
+      cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
+      cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
+      update-ca-trust enable
+      update-ca-trust extract
+
+      # Download Vault CLI
+      curl -sSL $VAULT_CLI_URL -o /usr/local/bin/vault
+      chmod +x /usr/local/bin/vault
+
+      
+      
+
 
       # Build APIM hosts
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
