@@ -160,7 +160,7 @@ default:
 
 .automation_kps_scripts_template:
   stage: deploy
-  #environment: ${OCP_NAMESPACE}
+  environment: ${IPoliceEnvironment}
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
@@ -180,7 +180,7 @@ default:
 
 .automation_apim_scripts_dri_template:
   stage: deploy
-  #environment: ${OCP_NAMESPACE}
+  environment: ${IPoliceEnvironment}
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
@@ -206,7 +206,7 @@ default:
 
 .automation_apim_scripts_ssg_template:
   stage: deploy
-  #environment: ${OCP_NAMESPACE}
+  environment: ${IPoliceEnvironment}
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
