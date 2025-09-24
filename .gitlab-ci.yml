@@ -6,9 +6,6 @@ variables:
     value: "SSG-PTR01"
     description: "Target namespace"
     options:
-      #- "axway-dev"
-      #- "apigateway-dev01"
-      #- "ipl-apigateway-dev02"
       - "DRI-DEV03"
       - "DRI-DEV"
       - "DRI-TST"
@@ -18,8 +15,34 @@ variables:
       - "SSG-PTR01"
       - "SSG-INT01"
       - "Dev02AXGW02"
-  
-
+  OCP_NAMESPACE:
+    value: "apigateway-dev01"
+    options:
+      - "axway-dev"
+      - "apigateway-dev01"
+      - "ipl-apigateway-dev02"
+      - "apigateway-dev03"
+      - "apigateway-dev"
+      - "apigateway-tst"
+      - "apigateway-acc"
+      - "apigateway-trg"
+      - "apigateway-prd"
+      - "ipl-apigateway-ptr01"
+      - "ipl-apigateway-int01"
+      - "ssg-vm-dev02-axgw02"
+  ENV_NAME:
+    value: "DEV01"
+    options:
+      - "AXWAY_DEV"
+      - "DEV01"
+      - "DEV02"
+      - "PTR01"
+      - "INT01"
+      - "DRI_DEV"
+      - "DRI_TEST"
+      - "DRI_ACC"
+      - "DRI_TRG"
+      - "DRI_PRD"
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
@@ -30,16 +53,12 @@ variables:
   DEV02_GRP_DOM: dev-dom
   APIM_USERNAME_SCHENGEN:
     value: cgiadmin
-    #description: username
   APIM_USERNAME_INTERPOL:
     value: cgiadmin
-    #description: username
   APIM_USERNAME_EUROPOL:
     value: cgiadmin
-    #description: username
   APIM_USERNAME_DOMESTIC:
     value: cgiadmin
-    #description: username
 
 stages:
   - deploy
@@ -50,114 +69,14 @@ default:
     - ocp
   before_script:
     - |
-      # Map OCP_NAMESPACE → ENV_NAME + APIM hosts
-      case "${IPoliceEnvironment}" in
-        axway-dev)
-          export ENV_NAME="AXWAY_DEV"
-          OCP_NAMESPACE="axway-dev"
-          DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;
-        apigateway-dev01)
-          export ENV_NAME="DEV01"
-          OCP_NAMESPACE="apigateway-dev01"
-          DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;
-        SSG-PTR01)
-          export ENV_NAME="PTR01"
-          OCP_NAMESPACE="ipl-apigateway-ptr01"
-          DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;
-        SSG-INT01)
-          export ENV_NAME="INT01"
-          OCP_NAMESPACE="ipl-apigateway-int01"
-          DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;
-        DRI-DEV03)
-          export ENV_NAME="DEV03"
-          OCP_NAMESPACE="apigateway-dev03"
-          DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;
-        DRI-DEV)
-          export ENV_NAME="DEV"
-          OCP_NAMESPACE="apigateway-dev"
-          DOMAIN="apps.iplnonprod.pol.be"
-          ;;
-        DRI-TST)
-          export ENV_NAME="TST"
-          OCP_NAMESPACE="apigateway-tst"
-          DOMAIN="apps.iplnonprod.pol.be"
-          ;;
-        DRI-ACC)
-          export ENV_NAME="ACC"
-          OCP_NAMESPACE="apigateway-acc"
-          DOMAIN="apps.iplnonprod.pol.be"
-          ;;
-        DRI-TRG)
-          export ENV_NAME="TRG"
-          OCP_NAMESPACE="apigateway-trg"
-          DOMAIN="apps.iplnonprod.pol.be"
-          ;;
-        DRI-PRD)
-          export ENV_NAME="PRD"
-          OCP_NAMESPACE="apigateway-prd"
-          DOMAIN="apps.iplprod.pol.be"
-          ;;
-        Dev02AXGW02)
-          export ENV_NAME="DEV02"
-          OCP_NAMESPACE="ssg-vm-dev02-axgw02"
-          OCP_NAMESPACE_HOST="ipl1dev02axgw02"
-          DOMAIN="ipolicedev.int"
-          export APIM_SGN_PORT=28075
-          export APIM_IPL_PORT=18075
-          export APIM_EPL_PORT=8075
-          export APIM_DOM_PORT=8175
-          ;;
-      esac
-      # Normalize ENV_NAME (lowercase unless DRI_xxx)
-      if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
-        export env=${ENV_NAME}
-      else
-        export env=${ENV_NAME,,}
-      fi
-      echo "Resolved env=${env}"
-
       # Install CA certs
       cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
       cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
       update-ca-trust enable
       update-ca-trust extract
-
       # Download Vault CLI
       curl -sSL $VAULT_CLI_URL -o /usr/local/bin/vault
       chmod +x /usr/local/bin/vault
-
-      
-
-      # Build APIM hosts
-      if [[ ${ENV_NAME} == 'DEV02' ]]; then
-        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}"
-      export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
-      export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
-      export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE_HOST}.${DOMAIN}"
-
-      echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE_HOST}"
-      echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
-      else
-        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE}.${DOMAIN}"
-      export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE}.${DOMAIN}"
-      export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE}.${DOMAIN}"
-      export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE}.${DOMAIN}"
-
-      echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
-      echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
-      fi
-      #export APIM_SGN_HOST="apimgr-schengen.${DOMAIN}"
-      #export APIM_IPL_HOST="apimgr-interpol.${DOMAIN}"
-      #export APIM_EPL_HOST="apimgr-europol.${DOMAIN}"
-      #export APIM_DOM_HOST="apimgr-domestic.${DOMAIN}"
-
-      #echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
-      #echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
 
 .automation_kps_scripts_template:
   stage: deploy
@@ -189,7 +108,7 @@ default:
     - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
     - |
-      # Replace placeholders in all JSON files under ssg-vm-dev02-axgw02
+      # Replace placeholders in all JSON files
       find automation_tools/apim-cli-1.13.7/env/ \
         -type f -name "*.json" \
         -exec sed -i \
@@ -197,7 +116,6 @@ default:
             -e "s|\${IPoliceEnvironment}|$IPoliceEnvironment|g" \
             -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
             -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
-    
       echo "✅ Updated Environment variables in all JSON files"
     - cd automation_tools/apim-cli-1.13.7/scripts
     - sh ../../sgn-apim-dri-import.sh
@@ -214,13 +132,8 @@ default:
     - export APIM_PASS_EUROPOL=$(vault kv get kv/${env}/apigateway/apimanager_europol | grep $APIM_USERNAME_EUROPOL | awk '{print $2}')
     - export APIM_PASS_DOMESTIC=$(vault kv get kv/${env}/apigateway/apimanager_domestic | grep $APIM_USERNAME_DOMESTIC | awk '{print $2}')
     - export AXWAY_APIM_CLI_HOME=/builds/i-police-platform-build-projects/cams-configuration-import/automation_tools/apim-cli-1.13.7
-    #- |
-    #    sed -i \
-    #        -e 's|\${DOMAIN}|'$DOMAIN'|g' \
-    #        -e 's|\${OCP_NAMESPACE_HOST}|'$OCP_NAMESPACE_HOST'|g' \
-    #        automation_tools/apim-cli-1.13.7/env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
     - |
-      # Replace placeholders in all JSON files under 
+      # Replace placeholders in all JSON files
       find automation_tools/apim-cli-1.13.7/env/ \
         -type f -name "*.json" \
         -exec sed -i \
@@ -228,10 +141,9 @@ default:
             -e "s|\${IPoliceEnvironment}|$IPoliceEnvironment|g" \
             -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
             -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
-    
       echo "✅ Updated Environment variables in all JSON files"
     - echo "===== JSON after variable replacement ====="
-    - cat automation_tools/apim-cli-1.13.7/env/ipl-apigateway-ptr01/schengen/apis/api_SchengenAlert.json
+    - cat automation_tools/apim-cli-1.13.7/env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json
     - cd automation_tools/apim-cli-1.13.7/scripts
     - |
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
@@ -245,42 +157,294 @@ default:
         sh ../../epl-apim-ssg-import.sh
         sh ../../dom-apim-ssg-import.sh
       fi
-    #if [[ ${ENV_NAME} == 'DEV02' ]]; then
-    #    - sh ../../Scriptbash/sgn-apim-ssg-import.sh
-    #    - sh ../../Scriptbash/ipl-apim-ssg-import.sh
-    #    - sh ../../Scriptbash/epl-apim-ssg-import.sh
-    #    - sh ../../Scriptbash/dom-apim-ssg-import.sh
-    #  else
-    #    - sh ../../sgn-apim-ssg-import.sh
-    #    - sh ../../ipl-apim-ssg-import.sh
-    #    - sh ../../epl-apim-ssg-import.sh
-    #    - sh ../../dom-apim-ssg-import.sh
-    #  fi
-    #- sh ../../sgn-apim-ssg-import.sh
-    #- sh ../../ipl-apim-ssg-import.sh
-    #- sh ../../epl-apim-ssg-import.sh
-    #- sh ../../dom-apim-ssg-import.sh
 
 import_kps:
   stage: deploy
   when: manual
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-kps:1.0.1
+  variables:
+    OCP_NAMESPACE: "apigateway-dev01"
+    ENV_NAME: "DEV01"
+    DOMAIN: "apps.ocp4.ipolicedev.int"
+  rules:
+    - if: '$IPoliceEnvironment == "axway-dev"'
+      variables:
+        OCP_NAMESPACE: "axway-dev"
+        ENV_NAME: "AXWAY_DEV"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "apigateway-dev01"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev01"
+        ENV_NAME: "DEV01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "SSG-PTR01"'
+      variables:
+        OCP_NAMESPACE: "ipl-apigateway-ptr01"
+        ENV_NAME: "PTR01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "SSG-INT01"'
+      variables:
+        OCP_NAMESPACE: "ipl-apigateway-int01"
+        ENV_NAME: "INT01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "DRI-DEV03"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev03"
+        ENV_NAME: "DEV03"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "DRI-DEV"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev"
+        ENV_NAME: "DEV"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-TST"'
+      variables:
+        OCP_NAMESPACE: "apigateway-tst"
+        ENV_NAME: "TST"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-ACC"'
+      variables:
+        OCP_NAMESPACE: "apigateway-acc"
+        ENV_NAME: "ACC"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-TRG"'
+      variables:
+        OCP_NAMESPACE: "apigateway-trg"
+        ENV_NAME: "TRG"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-PRD"'
+      variables:
+        OCP_NAMESPACE: "apigateway-prd"
+        ENV_NAME: "PRD"
+        DOMAIN: "apps.iplprod.pol.be"
+    - if: '$IPoliceEnvironment == "Dev02AXGW02"'
+      variables:
+        OCP_NAMESPACE: "ssg-vm-dev02-axgw02"
+        ENV_NAME: "DEV02"
+        OCP_NAMESPACE_HOST: "ipl1dev02axgw02"
+        DOMAIN: "ipolicedev.int"
+        APIM_SGN_PORT: "28075"
+        APIM_IPL_PORT: "18075"
+        APIM_EPL_PORT: "8075"
+        APIM_DOM_PORT: "8175"
+  before_script:
+    - |
+      # Normalize ENV_NAME (lowercase unless DRI_xxx)
+      if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
+        export env=${ENV_NAME}
+      else
+        export env=${ENV_NAME,,}
+      fi
+      echo "Resolved env=${env}"
+      # Build APIM hosts
+      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE_HOST}"
+      else
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE}.${DOMAIN}"
+        echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
+      fi
+      echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
   extends: .automation_kps_scripts_template
 
 import_apimconfig_ssg:
   stage: deploy
   when: manual
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  variables:
+    OCP_NAMESPACE: "apigateway-dev01"
+    ENV_NAME: "DEV01"
+    DOMAIN: "apps.ocp4.ipolicedev.int"
+  rules:
+    - if: '$IPoliceEnvironment == "axway-dev"'
+      variables:
+        OCP_NAMESPACE: "axway-dev"
+        ENV_NAME: "AXWAY_DEV"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "apigateway-dev01"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev01"
+        ENV_NAME: "DEV01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "SSG-PTR01"'
+      variables:
+        OCP_NAMESPACE: "ipl-apigateway-ptr01"
+        ENV_NAME: "PTR01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "SSG-INT01"'
+      variables:
+        OCP_NAMESPACE: "ipl-apigateway-int01"
+        ENV_NAME: "INT01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "DRI-DEV03"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev03"
+        ENV_NAME: "DEV03"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "DRI-DEV"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev"
+        ENV_NAME: "DEV"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-TST"'
+      variables:
+        OCP_NAMESPACE: "apigateway-tst"
+        ENV_NAME: "TST"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-ACC"'
+      variables:
+        OCP_NAMESPACE: "apigateway-acc"
+        ENV_NAME: "ACC"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-TRG"'
+      variables:
+        OCP_NAMESPACE: "apigateway-trg"
+        ENV_NAME: "TRG"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-PRD"'
+      variables:
+        OCP_NAMESPACE: "apigateway-prd"
+        ENV_NAME: "PRD"
+        DOMAIN: "apps.iplprod.pol.be"
+    - if: '$IPoliceEnvironment == "Dev02AXGW02"'
+      variables:
+        OCP_NAMESPACE: "ssg-vm-dev02-axgw02"
+        ENV_NAME: "DEV02"
+        OCP_NAMESPACE_HOST: "ipl1dev02axgw02"
+        DOMAIN: "ipolicedev.int"
+        APIM_SGN_PORT: "28075"
+        APIM_IPL_PORT: "18075"
+        APIM_EPL_PORT: "8075"
+        APIM_DOM_PORT: "8175"
+  before_script:
+    - |
+      # Normalize ENV_NAME (lowercase unless DRI_xxx)
+      if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
+        export env=${ENV_NAME}
+      else
+        export env=${ENV_NAME,,}
+      fi
+      echo "Resolved env=${env}"
+      # Build APIM hosts
+      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE_HOST}"
+      else
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE}.${DOMAIN}"
+        echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
+      fi
+      echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
   extends: .automation_apim_scripts_ssg_template
   rules:
     - if: '$IPoliceEnvironment == "Dev02AXGW02" || $IPoliceEnvironment == "SSG-PTR01" || $IPoliceEnvironment == "SSG-INT01"'
       when: manual
-    - when: never   # don’t run for others
+    - when: never
 
 import_apimconfig_dri:
   stage: deploy
   when: manual
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
+  variables:
+    OCP_NAMESPACE: "apigateway-dev01"
+    ENV_NAME: "DEV01"
+    DOMAIN: "apps.ocp4.ipolicedev.int"
+  rules:
+    - if: '$IPoliceEnvironment == "axway-dev"'
+      variables:
+        OCP_NAMESPACE: "axway-dev"
+        ENV_NAME: "AXWAY_DEV"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "apigateway-dev01"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev01"
+        ENV_NAME: "DEV01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "SSG-PTR01"'
+      variables:
+        OCP_NAMESPACE: "ipl-apigateway-ptr01"
+        ENV_NAME: "PTR01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "SSG-INT01"'
+      variables:
+        OCP_NAMESPACE: "ipl-apigateway-int01"
+        ENV_NAME: "INT01"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "DRI-DEV03"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev03"
+        ENV_NAME: "DEV03"
+        DOMAIN: "apps.ocp4.ipolicedev.int"
+    - if: '$IPoliceEnvironment == "DRI-DEV"'
+      variables:
+        OCP_NAMESPACE: "apigateway-dev"
+        ENV_NAME: "DEV"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-TST"'
+      variables:
+        OCP_NAMESPACE: "apigateway-tst"
+        ENV_NAME: "TST"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-ACC"'
+      variables:
+        OCP_NAMESPACE: "apigateway-acc"
+        ENV_NAME: "ACC"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-TRG"'
+      variables:
+        OCP_NAMESPACE: "apigateway-trg"
+        ENV_NAME: "TRG"
+        DOMAIN: "apps.iplnonprod.pol.be"
+    - if: '$IPoliceEnvironment == "DRI-PRD"'
+      variables:
+        OCP_NAMESPACE: "apigateway-prd"
+        ENV_NAME: "PRD"
+        DOMAIN: "apps.iplprod.pol.be"
+    - if: '$IPoliceEnvironment == "Dev02AXGW02"'
+      variables:
+        OCP_NAMESPACE: "ssg-vm-dev02-axgw02"
+        ENV_NAME: "DEV02"
+        OCP_NAMESPACE_HOST: "ipl1dev02axgw02"
+        DOMAIN: "ipolicedev.int"
+        APIM_SGN_PORT: "28075"
+        APIM_IPL_PORT: "18075"
+        APIM_EPL_PORT: "8075"
+        APIM_DOM_PORT: "8175"
+  before_script:
+    - |
+      # Normalize ENV_NAME (lowercase unless DRI_xxx)
+      if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
+        export env=${ENV_NAME}
+      else
+        export env=${ENV_NAME,,}
+      fi
+      echo "Resolved env=${env}"
+      # Build APIM hosts
+      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE_HOST}.${DOMAIN}"
+        echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE_HOST}"
+      else
+        export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE}.${DOMAIN}"
+        export APIM_DOM_HOST="apimgr-domestic.${OCP_NAMESPACE}.${DOMAIN}"
+        echo "Resolved ENV_NAME=${ENV_NAME}, OCP_NAMESPACE=${OCP_NAMESPACE}"
+      fi
+      echo "APIM_SGN_HOST=${APIM_SGN_HOST}"
   extends: .automation_apim_scripts_dri_template
   rules:
     - if: '$IPoliceEnvironment != "Dev02AXGW02" && $IPoliceEnvironment != "SSG-PTR01" && $IPoliceEnvironment != "SSG-INT01"'
