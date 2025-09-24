@@ -18,39 +18,7 @@ variables:
       - "SSG-PTR01"
       - "SSG-INT01"
       - "Dev02AXGW02"
-  OCP_NAMESPACE:
-    value: "apigateway-dev01"
-    description: "Target namespace"
-    options:
-      - "axway-dev"
-      - "apigateway-dev01"
-      - "ipl-apigateway-dev02"
-      - "apigateway-dev03"
-      - "apigateway-dev"
-      - "apigateway-tst"
-      - "apigateway-acc"
-      - "apigateway-trg"
-      - "apigateway-prd"
-      - "ipl-apigateway-ptr01"
-      - "ipl-apigateway-int01"
-      - "ssg-vm-dev02-axgw02"
-  ENV_NAME:
-    value: "DEV01"
-    description: "Target namespace"
-    options:
-      - "AXWAY_DEV"
-      - "DEV01"
-      - "DEV02"
-      - "PTR01"
-      - "INT01"
-      - "PTR01"
-      - "DRI_DEV"
-      - "DRI_TEST"
-      - "DRI_ACC"
-      - "DRI_TRG"
-      - "DRI_PRD"
-    #description: "target Environment (used in vault path)"
-
+  
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
   GRP_EPL: apigw-europol
@@ -96,7 +64,7 @@ default:
         SSG-PTR01)
           export ENV_NAME="PTR01"
           OCP_NAMESPACE="ipl-apigateway-ptr01"
-          DOMAIN="apps.ocp4.ipolicedev.int"
+          
           ;;
         SSG-INT01)
           export ENV_NAME="INT01"
@@ -107,7 +75,7 @@ default:
           export ENV_NAME="DEV03"
           OCP_NAMESPACE="apigateway-dev03"
           DOMAIN="apps.ocp4.ipolicedev.int"
-          ;;
+          ;;DOMAIN="apps.ocp4.ipolicedev.int"
         DRI-DEV)
           export ENV_NAME="DEV"
           OCP_NAMESPACE="apigateway-dev"
