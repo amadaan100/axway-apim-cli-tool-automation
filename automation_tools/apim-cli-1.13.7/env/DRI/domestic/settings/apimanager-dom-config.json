@@ -31,7 +31,7 @@
 		"strictCertificateChecking": true,
 		"serverCertificateVerification": true,
 		"advisoryBannerEnabled": true,
-		"advisoryBannerText": "iPolice ${IPoliceEnvironment} Domestic APIM Environment",
+		"advisoryBannerText": "iPolice ${APIGW_ENV} Domestic APIM Environment",
 		"sessionIdleTimeout": 3600000,
 		"sessionTimeout": 43200000,
 		"loginNameRegex": "[^;,\\\\/?#<>&;!]{1,}",

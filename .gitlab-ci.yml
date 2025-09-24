@@ -2,7 +2,7 @@ variables:
   VAULT_FILE: $CI_PROJECT_DIR/vault/vault.yml
   VAULT_CLI_URL: "https://$NEXUS_REPOSITORY/repository/devops-repository/tools/vault/1.15.0/vault"
   VAULT_CACERT: "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
-  IPoliceEnvironment:
+  APIGW_ENV:
     value: "SSG-PTR01"
     description: "Target namespace"
     options:
@@ -50,7 +50,7 @@ default:
   before_script:
     - |
       # Map OCP_NAMESPACE → ENV_NAME + APIM hosts
-      case "${IPoliceEnvironment}" in
+      case "${APIGW_ENV}" in
         axway-dev)
           export ENV_NAME="AXWAY_DEV"
           OCP_NAMESPACE="axway-dev"
@@ -161,7 +161,7 @@ default:
 
 .automation_kps_scripts_template:
   stage: deploy
-  environment: ${IPoliceEnvironment}
+  environment: ${APIGW_ENV}
   script:
     - export KPS_USERNAME=$(vault kv get kv/${env}/apigateway/kps | grep user | awk '{print $2}')
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
@@ -181,7 +181,7 @@ default:
 
 .automation_apim_scripts_dri_template:
   stage: deploy
-  environment: ${IPoliceEnvironment}
+  environment: ${APIGW_ENV}
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
@@ -194,20 +194,20 @@ default:
         -type f -name "*.json" \
         -exec sed -i \
             -e "s|\${DOMAIN}|$DOMAIN|g" \
-            -e "s|\${IPoliceEnvironment}|$IPoliceEnvironment|g" \
+            -e "s|\${APIGW_ENV}|$APIGW_ENV|g" \
             -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
             -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
     
-      echo "✅ Updated Environment variables in all JSON files"
+      echo "Updated Environment variables in all JSON files"
     - cd automation_tools/apim-cli-1.13.7/scripts
-    - sh ../../sgn-apim-dri-import.sh
-    - sh ../../ipl-apim-dri-import.sh
-    - sh ../../epl-apim-dri-import.sh
-    - sh ../../dom-apim-dri-import.sh
+    - sh ../../bash-scripts/dri/sgn-apim-dri-import.sh
+    - sh ../../bash-scripts/dri/ipl-apim-dri-import.sh
+    - sh ../../bash-scripts/dri/epl-apim-dri-import.sh
+    - sh ../../bash-scripts/dri/dom-apim-dri-import.sh
 
 .automation_apim_scripts_ssg_template:
   stage: deploy
-  environment: ${IPoliceEnvironment}
+  environment: ${APIGW_ENV}
   script:
     - export APIM_PASS_SCHENGEN=$(vault kv get kv/${env}/apigateway/apimanager_schengen | grep $APIM_USERNAME_SCHENGEN | awk '{print $2}')
     - export APIM_PASS_INTERPOL=$(vault kv get kv/${env}/apigateway/apimanager_interpol | grep $APIM_USERNAME_INTERPOL | awk '{print $2}')
@@ -225,22 +225,21 @@ default:
         -type f -name "*.json" \
         -exec sed -i \
             -e "s|\${DOMAIN}|$DOMAIN|g" \
-            -e "s|\${IPoliceEnvironment}|$IPoliceEnvironment|g" \
+            -e "s|\${APIGW_ENV}|$APIGW_ENV|g" \
             -e "s|\${OCP_NAMESPACE}|$OCP_NAMESPACE|g" {} \
             -e "s|\${OCP_NAMESPACE_HOST}|$OCP_NAMESPACE_HOST|g" {} \;
     
-      echo "✅ Updated Environment variables in all JSON files"
-    - echo "===== JSON after variable replacement ====="
-    - cat automation_tools/apim-cli-1.13.7/env/ipl-apigateway-ptr01/schengen/apis/api_SchengenAlert.json
+      echo "Updated Environment variables in all JSON files"
+    - echo "===== Environment variables replacement ====="
     - cd automation_tools/apim-cli-1.13.7/scripts
     - |
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
-        sh ../../sgn-apim-dev02-ssg-import.sh
+        sh ../../bash-scripts/sgn-apim-dev02-ssg-import.sh
       else
-        sh ../../sgn-apim-ssg-import.sh
-        sh ../../ipl-apim-ssg-import.sh
-        sh ../../epl-apim-ssg-import.sh
-        sh ../../dom-apim-ssg-import.sh
+        sh ../../bash-scripts/sgn/sgn-apim-ssg-import.sh
+        sh ../../bash-scripts/sgn/ipl-apim-ssg-import.sh
+        sh ../../bash-scripts/sgn/epl-apim-ssg-import.sh
+        sh ../../bash-scripts/sgn/dom-apim-ssg-import.sh
       fi
     #if [[ ${ENV_NAME} == 'DEV02' ]]; then
     #    - sh ../../Scriptbash/sgn-apim-ssg-import.sh
@@ -270,7 +269,7 @@ import_apimconfig_ssg:
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   extends: .automation_apim_scripts_ssg_template
   rules:
-    - if: '$IPoliceEnvironment == "Dev02AXGW02" || $IPoliceEnvironment == "SSG-PTR01" || $IPoliceEnvironment == "SSG-INT01"'
+    - if: '$APIGW_ENV == "Dev02AXGW02" || $APIGW_ENV == "SSG-PTR01" || $APIGW_ENV == "SSG-INT01"'
       when: manual
     - when: never   # don’t run for others
 
@@ -280,6 +279,6 @@ import_apimconfig_dri:
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   extends: .automation_apim_scripts_dri_template
   rules:
-    - if: '$IPoliceEnvironment != "Dev02AXGW02" && $IPoliceEnvironment != "SSG-PTR01" && $IPoliceEnvironment != "SSG-INT01"'
+    - if: '$APIGW_ENV != "Dev02AXGW02" && $APIGW_ENV != "SSG-PTR01" && $APIGW_ENV != "SSG-INT01"'
       when: manual
     - when: never

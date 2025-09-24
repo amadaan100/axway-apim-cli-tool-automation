@@ -31,7 +31,7 @@
 		"strictCertificateChecking": true,
 		"serverCertificateVerification": true,
 		"advisoryBannerEnabled": true,
-	"advisoryBannerText": "iPolice APIGATEWAY ${IPoliceEnvironment} Schengen APIM Environment",
+	"advisoryBannerText": "iPolice APIGATEWAY ${APIGW_ENV} Schengen APIM Environment",
 		"sessionIdleTimeout": 3600000,
 		"sessionTimeout": 43200000,
 		"loginNameRegex": "[^;,\\\\/?#<>&;!]{1,}",
