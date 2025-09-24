@@ -266,7 +266,7 @@ default:
     - cd automation_tools/apim-cli-1.13.7/scripts
     - |
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
-        sh ../../Scriptbash/sgn-apim-dev02-ssg-import.sh
+        sh ../../sgn-apim-dev02-ssg-import.sh
       else
         sh ../../sgn-apim-ssg-import.sh
         sh ../../ipl-apim-ssg-import.sh
