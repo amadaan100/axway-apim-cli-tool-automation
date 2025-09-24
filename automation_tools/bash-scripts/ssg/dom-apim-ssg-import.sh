@@ -39,7 +39,9 @@ export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_DOMESTIC -p $API
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
 echo "NICHE_APP_ID: $NICHE_APP_ID"
 
-response=$(curl -k -v -X GET --location "https://$APIM_DOM_HOST:$APIM_DOM_PORT/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=")
+AUTH_HEADER="Authorization: Basic $(echo -n "${APIM_USERNAME_DOMESTIC}:${APIM_PASS_DOMESTIC}" | base64)"
+
+response=$(curl -k -v -X GET --location "https://$APIM_DOM_HOST:$APIM_DOM_PORT/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "$AUTH_HEADER")
 echo "response: $response"
 
 export NICHE_APP_DOM_API_KEY=$(echo $response | jq -r '.[0].id')
