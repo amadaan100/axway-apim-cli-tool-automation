@@ -79,8 +79,6 @@ default:
     - ocp
   before_script:
     - |
-      
-
       # Install CA certs
       cp /etc/gitlab-runner/certs/issuing.pem /etc/pki/ca-trust/source/anchors/issuing.pem
       cp /etc/gitlab-runner/certs/rootca.pem /etc/pki/ca-trust/source/anchors/rootca.pem
@@ -162,8 +160,6 @@ default:
         export env=${ENV_NAME,,}
       fi
       echo "Resolved env=${env}"
-      
-      - |
 
       # Build APIM hosts
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
