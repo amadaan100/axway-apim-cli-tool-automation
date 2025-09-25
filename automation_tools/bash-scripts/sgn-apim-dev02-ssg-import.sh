@@ -4,7 +4,7 @@
 PORT=${APIM_SGN_PORT:-443}
 
 # Import API Manager settings for Schengen environment
-bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/settings/apimanager-sgn-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/settings/apimanager-sgn-config.json
 
 # Delete existing applications
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -force
@@ -21,24 +21,24 @@ bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHE
 bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -force
 
 # Import AxwayAdmin, CaMS and NicheRMS organizations to Schengen environment
-bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/orgs/organization_AxwayAdmin.json
-bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/orgs/organization_CaMS.json
-bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/orgs/organization_NicheRMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/orgs/organization_AxwayAdmin.json
+bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/orgs/organization_CaMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/orgs/organization_NicheRMS.json
 
 # Import SchengenAlert, SchengenForm, AAIMToken, ClearCache and NicheHealthCheck APIs to Schengen environment
-echo "DEBUG: Importing API from file: ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json"
+echo "DEBUG: Importing API from file: ../env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json"
 
 # Debug: Print first 50 lines of the JSON so CI logs don’t explode
-head -200 ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json
+head -200 ../env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
 
-bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenAlert.json
-bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_SchengenForm.json
-bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_AAIMToken.json -a ../env/${OCP_NAMESPACE}/schengen/specs/AAIMToken.yml
-bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/schengen/specs/ClearCache.json
-bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/schengen/specs/NicheHealthCheck.json
+bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenAlert.json
+bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apis/api_SchengenForm.json
+bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apis/api_AAIMToken.json -a ../env/ssg-vm-dev02-axgw02/schengen/specs/AAIMToken.yml
+bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apis/api_ClearCache.json -a ../env/ssg-vm-dev02-axgw02/schengen/specs/ClearCache.json
+bash +x apim.sh api import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apis/api_NicheHealthCheck.json -a ../env/ssg-vm-dev02-axgw02/schengen/specs/NicheHealthCheck.json
 
 # Import NicheRMS application to Schengen environment
-bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apps/application_NicheRMS.json
+bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apps/application_NicheRMS.json
 
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
@@ -55,10 +55,10 @@ echo $NICHE_APP_SGN_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_NicheApp=${NICHE_APP_SGN_API_KEY}
 
 # Import SystemApp application to Schengen environment
-bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apps/application_SystemApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apps/application_SystemApp.json
 
 # Import AAIMWebApp application to Schengen environment
-bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apps/application_AAIMWebApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apps/application_AAIMWebApp.json
 
 export AAIM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -n AAIMWebApp | grep AAIMWebApp | awk '{print $2}')
 AAIM_APP_ID=$(echo $AAIM_APP_ID | awk '{print $3}')
@@ -74,7 +74,7 @@ echo $AAIM_APP_SGN_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_schengen apikey_AAIMWebApp=${AAIM_APP_SGN_API_KEY}
 
 # Import TestingApp application to Schengen environment
-bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/schengen/apps/application_TestingApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_SCHENGEN -p $APIM_PASS_SCHENGEN -h $APIM_SGN_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/schengen/apps/application_TestingApp.json
 
 echo "Schengen Import done"
 
@@ -82,7 +82,7 @@ echo "Schengen Import done"
 PORT=${APIM_IPL_PORT:-443}
 
 # Import settings to the API Manager
-bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/settings/apimanager-ipl-config.json
 
 # Delete existing applications
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -force
@@ -98,22 +98,22 @@ bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTE
 bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -force
 
 # Re-import settings to the API Manager
-bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/settings/apimanager-ipl-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/settings/apimanager-ipl-config.json
 
 # Re-import organizations
-bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_AxwayAdmin.json
-bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_CaMS.json
-bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/orgs/organization_NicheRMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/orgs/organization_AxwayAdmin.json
+bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/orgs/organization_CaMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/orgs/organization_NicheRMS.json
 
 # Re-import APIs
-bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolAlert.json
-bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolInfoex.json
-bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apis/api_InterpolPersonAlert.json
-bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/interpol/specs/ClearCache.json
-bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/interpol/specs/NicheHealthCheck.json
+bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apis/api_InterpolAlert.json
+bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apis/api_InterpolInfoex.json
+bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apis/api_InterpolPersonAlert.json
+bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apis/api_ClearCache.json -a ../env/ssg-vm-dev02-axgw02/interpol/specs/ClearCache.json
+bash +x apim.sh api import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apis/api_NicheHealthCheck.json -a ../env/ssg-vm-dev02-axgw02/interpol/specs/NicheHealthCheck.json
 
 # Re-import NicheRMS application
-bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apps/application_NicheRMS.json
+bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apps/application_NicheRMS.json
 
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
@@ -130,10 +130,10 @@ echo $NICHE_APP_IPL_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_interpol apikey_NicheApp=${NICHE_APP_IPL_API_KEY}
 
 # Re-import SystemApp application
-bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apps/application_SystemApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apps/application_SystemApp.json
 
 # Re-import TestingApp application
-bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/interpol/apps/application_TestingApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_IPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/interpol/apps/application_TestingApp.json
 
 echo "Interpol Import done"
 
@@ -141,7 +141,7 @@ echo "Interpol Import done"
 PORT=${APIM_EPL_PORT:-443}
 
 # Import API Manager settings
-bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/settings/apimanager-epl-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/settings/apimanager-epl-config.json
 
 # Delete existing applications
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -force
@@ -157,17 +157,17 @@ bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROP
 bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -force
 
 # Import organizations
-bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_AxwayAdmin.json
-bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_CaMS.json
-bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/orgs/organization_NicheRMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/orgs/organization_AxwayAdmin.json
+bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/orgs/organization_CaMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/orgs/organization_NicheRMS.json
 
 # Import APIs
-bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apis/api_EuropolInfoEx.json
-bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/europol/specs/ClearCache.json
-bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/europol/specs/NicheHealthCheck.json
+bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/apis/api_EuropolInfoEx.json
+bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/apis/api_ClearCache.json -a ../env/ssg-vm-dev02-axgw02/europol/specs/ClearCache.json
+bash +x apim.sh api import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/apis/api_NicheHealthCheck.json -a ../env/ssg-vm-dev02-axgw02/europol/specs/NicheHealthCheck.json
 
 # Import applications
-bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apps/application_NicheRMS.json
+bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/apps/application_NicheRMS.json
 
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
@@ -183,8 +183,8 @@ echo"NICHE_API_KEY: $NICHE_APP_EPL_API_KEY"
 echo $NICHE_APP_EPL_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_europol apikey_NicheApp=${NICHE_APP_EPL_API_KEY}
 
-bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apps/application_SystemApp.json
-bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/europol/apps/application_TestingApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/apps/application_SystemApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_EUROPOL -p $APIM_PASS_EUROPOL -h $APIM_EPL_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/europol/apps/application_TestingApp.json
 
 echo "Europol Import done"
 
@@ -192,7 +192,7 @@ echo "Europol Import done"
 PORT=${APIM_DOM_PORT:-443}
 
 # Import settings to the API Manager
-bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/settings/apimanager-dom-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/settings/apimanager-dom-config.json
 
 # Delete existing applications
 bash +x apim.sh app delete -n NicheApp -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -force
@@ -208,20 +208,20 @@ bash +x apim.sh org delete -n CaMS -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOME
 bash +x apim.sh org delete -n NicheRMS -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -force
 
 # Re-import settings to the API Manager
-bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/settings/apimanager-dom-config.json
+bash +x apim.sh settings import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/settings/apimanager-dom-config.json
 
 # Re-import organizations
-bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/orgs/organization_AxwayAdmin.json
-bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/orgs/organization_CaMS.json
-bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/orgs/organization_NicheRMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/orgs/organization_AxwayAdmin.json
+bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/orgs/organization_CaMS.json
+bash +x apim.sh org import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/orgs/organization_NicheRMS.json
 
 # Re-import APIs
-bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apis/api_Domesticemail.json
-bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apis/api_ClearCache.json -a ../env/${OCP_NAMESPACE}/domestic/specs/ClearCache.json
-bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apis/api_NicheHealthCheck.json -a ../env/${OCP_NAMESPACE}/domestic/specs/NicheHealthCheck.json
+bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/apis/api_Domesticemail.json
+bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/apis/api_ClearCache.json -a ../env/ssg-vm-dev02-axgw02/domestic/specs/ClearCache.json
+bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/apis/api_NicheHealthCheck.json -a ../env/ssg-vm-dev02-axgw02/domestic/specs/NicheHealthCheck.json
 
 # Re-import NicheRMS application
-bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apps/application_NicheRMS.json
+bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/apps/application_NicheRMS.json
 
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID | awk '{print $3}')
@@ -238,9 +238,9 @@ echo $NICHE_APP_DOM_API_KEY
 vault kv patch kv/${env}/apigateway/apimanager_domestic apikey_NicheApp=${NICHE_APP_DOM_API_KEY}
 
 # Re-import SystemApp application
-bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apps/application_SystemApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/apps/application_SystemApp.json
 
 # Re-import TestingApp application
-bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/${OCP_NAMESPACE}/domestic/apps/application_TestingApp.json
+bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port $PORT -c ../env/ssg-vm-dev02-axgw02/domestic/apps/application_TestingApp.json
 
 echo "Domestic Import done"
