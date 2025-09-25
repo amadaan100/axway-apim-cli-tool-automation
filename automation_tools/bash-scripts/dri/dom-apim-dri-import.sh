@@ -23,13 +23,16 @@ bash +x apim.sh api import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h 
 bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port 443 -c ../env/dri/domestic/apps/application_NicheRMS.json
 export NICHE_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port 443 -n NicheApp | grep NicheApp | awk '{print $2}')
 NICHE_APP_ID=$(echo $NICHE_APP_ID |awk '{print $3}')
-response=$(curl -k -v -X POST --location "https://$APIM_DOM_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=" --data @data.json)
+
+AUTH_HEADER="Authorization: Basic $(echo -n "${APIM_USERNAME_DOMESTIC}:${APIM_PASS_DOMESTIC}" | base64)"
+response=$(curl -k -v -X POST --location "https://$APIM_DOM_HOST/api/portal/v1.4/applications/$NICHE_APP_ID/apikeys" --header "Content-Type: application/json" --header "$AUTH_HEADER" --data @data.json)
 export NICHE_APP_DOM_API_KEY=$(echo $response | jq -r ".id")
 vault kv patch kv/${env}/apigateway/apimanager_domestic apikey_NicheApp=${NICHE_APP_DOM_API_KEY}
 bash +x apim.sh app import -u $APIM_USERNAME_DOMESTIC -p $APIM_PASS_DOMESTIC -h $APIM_DOM_HOST -port 443 -c ../env/dri/domestic/apps/application_SystemApp.json
 export SYSTEM_APP_ID=$(bash +x apim.sh app get -u $APIM_USERNAME_INTERPOL -p $APIM_PASS_INTERPOL -h $APIM_DOM_HOST -port 443 -n SystemApp | grep SystemApp | awk '{print $2}')
 SYSTEM_APP_ID=$(echo $SYSTEM_APP_ID |awk '{print $3}')
-response=$(curl -k -v -X POST --location "https://$APIM_DOM_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "Authorization: Basic Y2dpYWRtaW46Y2hhbmdlbWU=" --data @data.json)
+AUTH_HEADER="Authorization: Basic $(echo -n "${APIM_USERNAME_DOMESTIC}:${APIM_PASS_DOMESTIC}" | base64)"
+response=$(curl -k -v -X POST --location "https://$APIM_DOM_HOST/api/portal/v1.4/applications/$SYSTEM_APP_ID/apikeys" --header "Content-Type: application/json" --header "$AUTH_HEADER" --data @data.json)
 export SYSTEM_APP_DOM_API_KEY=$(echo $response | jq -r ".id")
 vault kv patch kv/${env}/apigateway/apimanager_domestic apikey_SystemApp=${SYSTEM_APP_DOM_API_KEY}
 
