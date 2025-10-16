@@ -18,6 +18,7 @@ variables:
       - "SSG-PTR01"
       - "SSG-INT01"
       - "Dev02AXGW02"
+      - "Dev02AXGW01"
   
   GRP_SGN: apigw-schengen
   GRP_IPL: apigw-interpol
@@ -112,6 +113,16 @@ default:
           export APIM_EPL_PORT=8075
           export APIM_DOM_PORT=8175
           ;;
+        Dev02AXGW01)
+          export ENV_NAME="DEV01"
+          OCP_NAMESPACE="ssg-vm-dev02-axgw01"
+          OCP_NAMESPACE_HOST="ipl1dev02axgw01"
+          DOMAIN="ipolicedev.int"
+          export APIM_SGN_PORT=28075
+          export APIM_IPL_PORT=18075
+          export APIM_EPL_PORT=8075
+          export APIM_DOM_PORT=38075
+          ;;
       esac
       # Normalize ENV_NAME (lowercase unless DRI_xxx)
       if [[ ${ENV_NAME} =~ ^DRI_ ]]; then
@@ -134,7 +145,7 @@ default:
       
 
       # Build APIM hosts
-      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+      if [[ ${ENV_NAME} == 'DEV02' || ${ENV_NAME} == 'DEV01'  ]]; then
         export APIM_SGN_HOST="apimgr-schengen.${OCP_NAMESPACE_HOST}.${DOMAIN}"
       export APIM_IPL_HOST="apimgr-interpol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
       export APIM_EPL_HOST="apimgr-europol.${OCP_NAMESPACE_HOST}.${DOMAIN}"
@@ -167,7 +178,7 @@ default:
     - export KPS_PASSWORD=$(vault kv get kv/${env}/apigateway/kps | grep password | awk '{print $2}')
     - cd automation_tools/kps-import
     - |
-      if [[ ${ENV_NAME} == 'DEV02' ]]; then
+      if [[ ${ENV_NAME} == 'DEV02'|| ${ENV_NAME} == 'DEV01']]; then
         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_SGN} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_IPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
         python3 load_kps_config_entries.py -e ${OCP_NAMESPACE} -g ${DEV02_GRP_EPL} -u "$KPS_USERNAME" -p "$KPS_PASSWORD"
@@ -235,6 +246,8 @@ default:
     - |
       if [[ ${ENV_NAME} == 'DEV02' ]]; then
         sh ../../bash-scripts/sgn-apim-dev02-ssg-import.sh
+      elif [[ ${ENV_NAME} == 'DEV01' ]]; then
+        sh ../../bash-scripts/sgn-apim-dev01-ssg-import.sh  
       else
         sh ../../bash-scripts/ssg/sgn-apim-ssg-import.sh
         sh ../../bash-scripts/ssg/ipl-apim-ssg-import.sh
@@ -269,7 +282,7 @@ import_apimconfig_ssg:
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   extends: .automation_apim_scripts_ssg_template
   rules:
-    - if: '$APIGW_ENV == "Dev02AXGW02" || $APIGW_ENV == "SSG-PTR01" || $APIGW_ENV == "SSG-INT01"'
+    - if: '$APIGW_ENV == "Dev02AXGW02" || $APIGW_ENV == "Dev02AXGW01" || $APIGW_ENV == "SSG-PTR01" || $APIGW_ENV == "SSG-INT01"'
       when: manual
     - when: never   # don’t run for others
 
@@ -279,6 +292,6 @@ import_apimconfig_dri:
   image: $DOCKER_REGISTRY/executors/ubi8-apigateway-config:1.0.1
   extends: .automation_apim_scripts_dri_template
   rules:
-    - if: '$APIGW_ENV != "Dev02AXGW02" && $APIGW_ENV != "SSG-PTR01" && $APIGW_ENV != "SSG-INT01"'
+    - if: '$APIGW_ENV != "Dev02AXGW02" && $APIGW_ENV != "Dev02AXGW01" && $APIGW_ENV != "SSG-PTR01" && $APIGW_ENV != "SSG-INT01"'
       when: manual
     - when: never
